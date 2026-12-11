@@ -2,9 +2,9 @@
 
 # 🍲 Cơm Ơi!
 
-**Học nấu 11 món Việt theo công thức của đầu bếp, ngay trên trình duyệt. Làm sai đâu, trừ điểm đó, và biết vì sao.**
+**Học nấu 16 món Việt theo công thức của đầu bếp, ngay trên trình duyệt. Làm sai đâu, trừ điểm đó, và biết vì sao.**
 
-**Learn to cook 11 Vietnamese dishes from professional recipes, in 3D, in the browser. Every mistake costs points and tells you why.**
+**Learn to cook 16 Vietnamese dishes from professional recipes, in 3D, in the browser. Every mistake costs points and tells you why.**
 
 [![CI](https://github.com/pdz1804/com-oi/actions/workflows/ci.yml/badge.svg)](https://github.com/pdz1804/com-oi/actions/workflows/ci.yml)
 [![Deploy](https://github.com/pdz1804/com-oi/actions/workflows/deploy.yml/badge.svg)](https://github.com/pdz1804/com-oi/actions/workflows/deploy.yml)
@@ -15,7 +15,7 @@
 
 ### [▶ Chơi ngay / Play it: pdz1804.github.io/com-oi](https://pdz1804.github.io/com-oi/)
 
-![The menu: a steaming bowl of phở in 3D, with its cooking time, servings, difficulty and the other ten dishes below](docs/media/menu-desktop.jpg)
+![The menu: a steaming bowl of phở in 3D, with its cooking time, servings, difficulty and the other dishes below](docs/media/menu-desktop.jpg)
 
 <table>
   <tr>
@@ -35,19 +35,24 @@
 
 ## The menu
 
-|                                                                   | Dish                                   | Recipe by                                       | Source                                                                                                                   |
-| ----------------------------------------------------------------- | -------------------------------------- | ----------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------ |
-| <img src="public/mon/pho-bo.webp" width="72" alt="" />            | **Phở bò** · beef noodle soup          | Andrea Nguyen, _Into the Vietnamese Kitchen_    | [vietworldkitchen.com](https://www.vietworldkitchen.com/blog/2008/10/pho-beef-noodle-soup.html)                          |
-| <img src="public/mon/banh-xeo.webp" width="72" alt="" />          | **Bánh xèo** · sizzling crepe          | Andrea Nguyen, _Vietnamese Food Any Day_        | [splendidtable.org](https://www.splendidtable.org/story/2019/02/25/sizzling-rice-crepes)                                 |
-| <img src="public/mon/bun-cha.webp" width="72" alt="" />           | **Bún chả** · grilled pork and noodles | Helen Lê                                        | [helenrecipes.com](https://helenrecipes.com/recipe-43-bun-cha/)                                                          |
-| <img src="public/mon/thit-kho-trung.webp" width="72" alt="" />    | **Thịt kho trứng** · braised pork, egg | Diep Tran, Food Network Kitchen                 | [foodnetwork.com](https://www.foodnetwork.com/recipes/food-network-kitchen/thit-kho-trung-12154096)                      |
-| <img src="public/mon/ca-kho-to.webp" width="72" alt="" />         | **Cá kho tộ** · caramelized fish       | Helen Lê                                        | [helenrecipes.com](https://helenrecipes.com/recipe-34-ca-kho-vietnamese-caramelized-fish/)                               |
-| <img src="public/mon/canh-chua-ca.webp" width="72" alt="" />      | **Canh chua cá** · sour fish soup      | Andrea Nguyen, Saveur                           | [saveur.com](https://www.saveur.com/article/Recipes/Classic-Sour-Fish-Soup)                                              |
-| <img src="public/mon/rau-muong-xao-toi.webp" width="72" alt="" /> | **Rau muống xào tỏi** · water spinach  | Chef Tu David Phu                               | [cheftu.com](https://cheftu.com/recipelibrary/raumuong)                                                                  |
-| <img src="public/mon/goi-cuon.webp" width="72" alt="" />          | **Gỏi cuốn** · fresh spring rolls      | Helen Lê                                        | [helenrecipes.com](https://helenrecipes.com/recipe-13-goi-cuon-fresh-spring-rolls/)                                      |
-| <img src="public/mon/nuoc-mam-cham.webp" width="72" alt="" />     | **Nước mắm chấm** · dipping sauce      | Andrea Nguyen                                   | [vietworldkitchen.com](https://www.vietworldkitchen.com/blog/2008/11/basic-vietnamese-dipping-sauce-nuoc-cham.html)      |
-| <img src="public/mon/ca-phe-sua-da.webp" width="72" alt="" />     | **Cà phê sữa đá** · iced milk coffee   | CoffeeGeek (a coffee site, not a chef)          | [coffeegeek.com](https://coffeegeek.com/guides/howtos/how-to-make-vietnamese-iced-coffee/)                               |
-| <img src="public/mon/ca-phe-trung.webp" width="72" alt="" />      | **Cà phê trứng** · egg coffee          | Sofitel Legend Metropole Hà Nội, Michelin Guide | [guide.michelin.com](https://guide.michelin.com/vn/en/article/dining-in/how-to-make-vietnam-egg-coffee-the-michelin-way) |
+|                                                                    | Dish                                              | Recipe by                                       | Source                                                                                                                                 |
+| ------------------------------------------------------------------ | ------------------------------------------------- | ----------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------- |
+| <img src="public/mon/pho-bo.webp" width="72" alt="" />             | **Phở bò** · beef noodle soup                     | Andrea Nguyen, _Into the Vietnamese Kitchen_    | [vietworldkitchen.com](https://www.vietworldkitchen.com/blog/2008/10/pho-beef-noodle-soup.html)                                        |
+| <img src="public/mon/banh-xeo.webp" width="72" alt="" />           | **Bánh xèo** · sizzling crepe                     | Andrea Nguyen, _Vietnamese Food Any Day_        | [splendidtable.org](https://www.splendidtable.org/story/2019/02/25/sizzling-rice-crepes)                                               |
+| <img src="public/mon/bun-cha.webp" width="72" alt="" />            | **Bún chả** · grilled pork and noodles            | Helen Lê                                        | [helenrecipes.com](https://helenrecipes.com/recipe-43-bun-cha/)                                                                        |
+| <img src="public/mon/thit-kho-trung.webp" width="72" alt="" />     | **Thịt kho trứng** · braised pork, egg            | Diep Tran, Food Network Kitchen                 | [foodnetwork.com](https://www.foodnetwork.com/recipes/food-network-kitchen/thit-kho-trung-12154096)                                    |
+| <img src="public/mon/ca-kho-to.webp" width="72" alt="" />          | **Cá kho tộ** · caramelized fish                  | Helen Lê                                        | [helenrecipes.com](https://helenrecipes.com/recipe-34-ca-kho-vietnamese-caramelized-fish/)                                             |
+| <img src="public/mon/canh-chua-ca.webp" width="72" alt="" />       | **Canh chua cá** · sour fish soup                 | Andrea Nguyen, Saveur                           | [saveur.com](https://www.saveur.com/article/Recipes/Classic-Sour-Fish-Soup)                                                            |
+| <img src="public/mon/rau-muong-xao-toi.webp" width="72" alt="" />  | **Rau muống xào tỏi** · water spinach             | Chef Tu David Phu                               | [cheftu.com](https://cheftu.com/recipelibrary/raumuong)                                                                                |
+| <img src="public/mon/goi-cuon.webp" width="72" alt="" />           | **Gỏi cuốn** · fresh spring rolls                 | Helen Lê                                        | [helenrecipes.com](https://helenrecipes.com/recipe-13-goi-cuon-fresh-spring-rolls/)                                                    |
+| <img src="public/mon/bun-bo-hue.webp" width="72" alt="" />         | **Bún bò Huế** · Huế beef noodle soup             | Andrea Nguyen, _Into the Vietnamese Kitchen_    | [explorepartsunknown.com](https://explorepartsunknown.com/vietnam/recipe-bun-bo-hue/)                                                  |
+| <img src="public/mon/banh-mi.webp" width="72" alt="" />            | **Bánh mì thịt nướng** · grilled pork sandwich    | Andrea Nguyen, _The Banh Mi Handbook_           | [vietworldkitchen.com](https://www.vietworldkitchen.com/blog/2025/07/banh-mi-recipe-for-making-vietnamese-sandwiches-anytime.html)     |
+| <img src="public/mon/com-tam-suon-nuong.webp" width="72" alt="" /> | **Cơm tấm sườn nướng** · broken rice, pork chop   | Steve Dunn, America's Test Kitchen              | [americastestkitchen.com](https://www.americastestkitchen.com/recipes/16852-vietnamese-grilled-lemongrass-pork-chops-with-broken-rice) |
+| <img src="public/mon/banh-cuon.webp" width="72" alt="" />          | **Bánh cuốn** · steamed rice rolls                | Helen Lê                                        | [helenrecipes.com](https://helenrecipes.com/recipe-30-banh-cuon-vietnamese-steamed-rice-rollscrepes/)                                  |
+| <img src="public/mon/bun-dau-mam-tom.webp" width="72" alt="" />    | **Bún đậu mắm tôm** · tofu, noodles, shrimp paste | Helen Lê                                        | [helenrecipes.com](https://helenrecipes.com/recipe-55-bun-dau-mam-tom-fermented-shrimp-paste-with-fried-tofu-and-rice-vermicelli/)     |
+| <img src="public/mon/nuoc-mam-cham.webp" width="72" alt="" />      | **Nước mắm chấm** · dipping sauce                 | Andrea Nguyen                                   | [vietworldkitchen.com](https://www.vietworldkitchen.com/blog/2008/11/basic-vietnamese-dipping-sauce-nuoc-cham.html)                    |
+| <img src="public/mon/ca-phe-sua-da.webp" width="72" alt="" />      | **Cà phê sữa đá** · iced milk coffee              | CoffeeGeek (a coffee site, not a chef)          | [coffeegeek.com](https://coffeegeek.com/guides/howtos/how-to-make-vietnamese-iced-coffee/)                                             |
+| <img src="public/mon/ca-phe-trung.webp" width="72" alt="" />       | **Cà phê trứng** · egg coffee                     | Sofitel Legend Metropole Hà Nội, Michelin Guide | [guide.michelin.com](https://guide.michelin.com/vn/en/article/dining-in/how-to-make-vietnam-egg-coffee-the-michelin-way)               |
 
 Each dish follows **one** source. The amounts, order, heat and times come from that page; the wording is our own.
 What the game added, and what still needs a cook's eye, is listed in [docs/recipes.md](docs/recipes.md).
@@ -86,7 +91,7 @@ motion.
 
 ```mermaid
 flowchart LR
-  DATA["data/<br/>11 recipes"] --> ENGINE["engine/<br/>session, score, progress"]
+  DATA["data/<br/>16 recipes"] --> ENGINE["engine/<br/>session, score, progress"]
   ENGINE <--> UI["ui/<br/>menu, cooking, score sheet"]
   UI -->|"commands only"| STAGE["scene/<br/>3D stage"]
   ENGINE <--> SAVE[("localStorage")]
@@ -96,7 +101,7 @@ flowchart LR
   is tested in milliseconds.
 - **The 3D stage only takes orders.** It never holds the state of the game. Without WebGL the same game runs with flat
   pictures, and CI plays all of it that way.
-- **Every model is made by code.** No model files and no textures are downloaded: 77 ingredients, 11 finished dishes and the
+- **Every model is made by code.** No model files and no textures are downloaded: 125 ingredients, 16 finished dishes and the
   kitchen are sculpted, painted and lit when the page opens. See [docs/art.md](docs/art.md).
 
 More in [docs/architecture.md](docs/architecture.md).
@@ -132,7 +137,7 @@ which hold for people and coding agents alike. Adding a dish is mostly data: see
 ```text
 com-oi/
 ├── src/
-│   ├── data/       The 11 recipes and their types
+│   ├── data/       The 16 recipes and their types
 │   ├── engine/     Scoring, one game, saved progress (no DOM, no 3D)
 │   ├── scene/      3D stage: sculpting, material, light, food, vessels, kitchen
 │   └── ui/         Screens, the eight kinds of action, sound, style

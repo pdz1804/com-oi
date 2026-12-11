@@ -1,7 +1,7 @@
 {
   "name": "com-oi",
   "private": true,
-  "version": "0.1.0",
+  "version": "0.2.0",
   "type": "module",
   "description": "Cơm Ơi! A 3D cooking game that teaches 11 Vietnamese dishes from professional recipes, with a score for every mistake (three.js + TypeScript)",
   "license": "MIT",
