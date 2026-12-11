@@ -14,21 +14,17 @@ concurrency:
 permissions:
   contents: read
 
-env:
-  SITE_URL: https://pdz1804.github.io/com-oi/
-
 jobs:
-  deploy:
-    name: GitHub Pages
+  # A job of its own: GitHub needs a moment before a fresh upload can be found by the job that publishes it.
+  build:
+    name: Build the site
     if: github.event.workflow_run.conclusion == 'success' && github.event.workflow_run.event == 'push'
     runs-on: ubuntu-latest
     permissions:
       contents: read
-      pages: write
-      id-token: write
-    environment:
-      name: github-pages
-      url: ${{ steps.pages.outputs.page_url }}
+      pages: read
+    outputs:
+      checksums: ${{ steps.checksums.outputs.list }}
     steps:
       - uses: actions/checkout@v7
         with:
@@ -40,23 +36,46 @@ jobs:
           cache: pnpm
       - run: pnpm install --frozen-lockfile
       - run: pnpm build
+      - id: checksums
+        working-directory: web-build
+        run: |
+          {
+            echo 'list<<END'
+            sha256sum index.html assets/com-oi.js assets/index.css mon/pho-bo.webp
+            echo END
+          } >> "$GITHUB_OUTPUT"
       - uses: actions/configure-pages@v6
       - uses: actions/upload-pages-artifact@v5
         with:
           path: web-build
+
+  deploy:
+    name: GitHub Pages
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.pages.outputs.page_url }}
+    steps:
       - id: pages
         uses: actions/deploy-pages@v5
 
       # Compare content, not status codes: the live files must be the ones that were just built.
       - name: Smoke test
+        env:
+          SITE_URL: https://pdz1804.github.io/com-oi/
+          CHECKSUMS: ${{ needs.build.outputs.checksums }}
         run: |
           set -euo pipefail
           for attempt in $(seq 1 12); do
             ok=1
-            for file in index.html assets/com-oi.js assets/index.css mon/pho-bo.webp; do
+            while read -r built file; do
               live=$(curl -sf --max-time 30 "$SITE_URL$file?v=$GITHUB_RUN_ID-$attempt" | sha256sum | cut -d' ' -f1 || true)
-              [ "$live" = "$(sha256sum < "web-build/$file" | cut -d' ' -f1)" ] || { ok=0; echo "waiting for $file"; break; }
-            done
+              [ "$live" = "$built" ] || { ok=0; echo "waiting for $file"; break; }
+            done <<< "$CHECKSUMS"
             [ "$ok" = 1 ] && { echo "Live site matches this build"; exit 0; }
             sleep 10
           done
