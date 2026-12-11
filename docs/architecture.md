@@ -7,7 +7,7 @@ in [game-design.md](game-design.md), and how the food is made is in [art.md](art
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="media/diagrams/modules-dark.svg">
-  <img src="media/diagrams/modules.svg" alt="Module map: ui/ (menu, cook, result) calls engine/ to play and save and sends commands to scene/; engine/ (session, store, scoring) and scene/ (stage, models, toolkit) both import data/" width="820">
+  <img src="media/diagrams/modules.svg" alt="Module map: ui/ (menu, cook, result) calls engine/ to play and save and sends commands to scene/; engine/ (session, store, scoring) and scene/ (stage, models, toolkit) both import data/" width="900">
 </picture>
 
 | Rule                                                      | Why                                                                  |
@@ -24,7 +24,7 @@ Text on the screen is Vietnamese, and so are ids of dishes, states and modes and
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="media/diagrams/one-check-dark.svg">
-  <img src="media/diagrams/one-check.svg" alt="One check: the player holds pour, ui/actions measures the stage, the player stops at 110 ml, ui/actions calls finishStep, engine/session computes lossOf and returns the points left, and the player sees what they did, what is right and why" width="820">
+  <img src="media/diagrams/one-check.svg" alt="One check: the player holds pour, ui/actions measures the stage, the player stops at 110 ml, ui/actions calls finishStep, engine/session computes lossOf and returns the points left, and the player sees what they did, what is right and why" width="900">
 </picture>
 
 A step holds one or more **checks**. There are five kinds, and each has one function in `ui/actions/`:
@@ -87,7 +87,7 @@ played in its no-WebGL mode, and one test tagged `@3d` runs on software renderin
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="media/diagrams/delivery-dark.svg">
-  <img src="media/diagrams/delivery.svg" alt="Delivery: a push or pull request runs CI; green CI on main deploys GitHub Pages and a smoke test; a v* tag runs release checks that need green CI on main, a matching package.json version and pnpm check, then publishes the GitHub release" width="900">
+  <img src="media/diagrams/delivery.svg" alt="Delivery: a push or pull request runs CI; green CI on main deploys GitHub Pages and a smoke test; a v* tag runs release checks that need green CI on main, a matching package.json version and pnpm check, then publishes the GitHub release" width="840">
 </picture>
 
 CodeQL, gitleaks and dependency review run next to CI. To release, raise `version` in `package.json`, write
