@@ -38,8 +38,9 @@ const paintLeaf = (key: string, shape: BladeShape, tone: LeafTone): THREE.Buffer
     d.shade = 0.86 + 0.14 * smoothstep(0, 0.4, Math.abs(u)) + noise(p.x * 9, p.z * 9, 3) * 0.1;
   });
 
-export type LeafKind = 'spinach' | 'mint' | 'perilla' | 'cilantro' | 'ricepaddy' | 'basil' | 'lettuce' | 'butter';
-/** Water spinach, mint, perilla, cilantro, rice paddy herb, basil, and two lettuces. */
+export type LeafKind =
+  'spinach' | 'mint' | 'perilla' | 'cilantro' | 'ricepaddy' | 'basil' | 'balm' | 'lettuce' | 'butter';
+/** Water spinach, mint, perilla, cilantro, rice paddy herb, basil, Vietnamese balm, and two lettuces. */
 export function leafShape(k: LeafKind): THREE.BufferGeometry {
   switch (k) {
     case 'spinach':
@@ -111,6 +112,21 @@ export function leafShape(k: LeafKind): THREE.BufferGeometry {
         k,
         { length: 0.24, width: 0.13, outline: oval, fold: 0.5, droop: 0.4, along: 12, across: 6 },
         { base: '#2f7d2a', vein: '#93c46a', veins: 6 },
+      );
+    case 'balm':
+      // pale green and saw-toothed, longer than mint
+      return paintLeaf(
+        k,
+        {
+          length: 0.23,
+          width: 0.125,
+          outline: (t) => Math.pow(oval(t), 1.1) * (0.88 + 0.12 * Math.abs(Math.sin(t * 34))),
+          fold: 0.28,
+          frill: [0.006, 7],
+          along: 34,
+          across: 6,
+        },
+        { base: '#4a8c33', vein: '#93bf62', veins: 7 },
       );
     case 'lettuce':
     case 'butter':
@@ -269,7 +285,7 @@ export function saladPlate(): THREE.Group {
 }
 
 /** Sprigs fanned out on the board. */
-export function sprigs(k: 'cilantro' | 'ricepaddy' | 'basil' | 'mint', n: number, seed = 1): THREE.Group {
+export function sprigs(k: 'cilantro' | 'ricepaddy' | 'basil' | 'mint' | 'balm', n: number, seed = 1): THREE.Group {
   const g = group();
   const r = rng(seed * 97 + n);
   const ends: [number, number][] = [];
@@ -288,7 +304,7 @@ export function sprigs(k: 'cilantro' | 'ricepaddy' | 'basil' | 'mint', n: number
       0.013,
       0.007,
       '#b4d37c',
-      k === 'basil' ? '#7a4a6a' : '#7cb54a',
+      k === 'basil' ? '#7a4a6a' : k === 'balm' ? '#8a5a6a' : '#7cb54a',
     );
     g.add(mesh(s, stemSkin()));
   }
@@ -306,6 +322,69 @@ export function sprigs(k: 'cilantro' | 'ricepaddy' | 'basil' | 'mint', n: number
         o.scale.setScalar(0.75 + q() * 0.5);
       },
       seed,
+    ),
+  );
+  return g;
+}
+
+/** Whole scallions, roots towards the cook. */
+export function scallionBunch(n = 9): THREE.Group {
+  const g = group();
+  const r = rng(21);
+  for (let i = 0; i < n; i++) {
+    const x = (i / (n - 1) - 0.5) * 0.42;
+    const y = 0.045 + (i % 2) * 0.06;
+    const fan = x * 0.5 + (r() - 0.5) * 0.08;
+    const s = sculpt(
+      `scallionstalk${i}`,
+      limb(
+        [
+          [x * 0.8, y, 0.56],
+          [x * 0.75, y + 0.005, 0.36],
+          [x * 0.8, y + 0.02, 0.05],
+          [x + fan, y + 0.04, -0.34],
+          [x + fan * 2.1, y + 0.015, -0.66],
+        ],
+        (t) => (t < 0.1 ? 0.02 + t * 0.26 : t < 0.2 ? 0.046 - (t - 0.1) * 0.16 : 0.03 - (t - 0.2) * 0.02),
+        46,
+        14,
+      ),
+      (p, _n, d, u, v) => {
+        d.c.copy(ink('#f7f8e8'));
+        over(d, '#b9d98a', smoothstep(0.22, 0.42, u));
+        over(d, '#3f8f2c', smoothstep(0.36, 0.62, u + noise(v * 6, u * 3, i) * 0.06));
+        over(d, '#2c6f22', smoothstep(0.8, 1, u) * 0.6);
+        d.push = noise(v * 14, u * 2, i) * 0.002;
+        if (u > 0.5) p.y += Math.sin(v * TAU) * 0.004; // the green tubes are slightly crushed
+      },
+    );
+    g.add(mesh(s, stemSkin()));
+  }
+  const root = sculpt(
+    'scallionroot',
+    limb(
+      [
+        [0, 0, 0],
+        [0.012, -0.012, 0.05],
+        [-0.006, -0.03, 0.1],
+      ],
+      () => 0.003,
+      8,
+      5,
+    ),
+    (_p, _n, d) => d.c.copy(ink('#e9dfc2')),
+  );
+  g.add(
+    scatter(
+      root,
+      stemSkin(),
+      n * 6,
+      (i, o, q) => {
+        const k = i % n;
+        o.position.set((k / (n - 1) - 0.5) * 0.42 * 0.8 + (q() - 0.5) * 0.03, 0.045 + (k % 2) * 0.06, 0.555);
+        o.rotation.set((q() - 0.5) * 0.9, (q() - 0.5) * 1.2, 0);
+      },
+      3,
     ),
   );
   return g;

@@ -505,6 +505,81 @@ export function carrot(seed = 1): THREE.Group {
   return group(o);
 }
 
+/** White radish: thick, smooth, green at the shoulder, with stubs of leaf stalk. */
+export function daikon(): THREE.Group {
+  const root = sculpt(
+    'daikon',
+    limb(
+      [
+        [0.56, 0.17, 0.05],
+        [0.2, 0.18, 0.03],
+        [-0.2, 0.17, -0.01],
+        [-0.46, 0.14, -0.05],
+        [-0.66, 0.1, -0.1],
+      ],
+      (t) => 0.172 * Math.pow(Math.max(0, Math.sin(Math.min(1, t * 0.86 + 0.1) * Math.PI)), 0.42) * (1 - t * 0.3),
+      90,
+      44,
+    ),
+    (p, _n, d, u, v) => {
+      d.c.copy(ink('#faf9ee'));
+      over(d, '#b6cf7c', smoothstep(0.24, 0.04, u + noise(v * 5, 2) * 0.05) * 0.75);
+      const ring = Math.pow(Math.abs(Math.sin(u * 30 + noise(v * 5, u * 5) * 2)), 18);
+      const pit = ring * smoothstep(0.12, 0.45, noise(v * 7, u * 12, 3));
+      over(d, '#cfc7a4', pit * 0.8 + smoothstep(0.85, 1, u) * 0.4);
+      d.push = -pit * 0.006 + noise(p.x * 4, p.y * 4, p.z * 4) * 0.012;
+    },
+  );
+  const stub = sculpt(
+    'daikonstub',
+    limb(
+      [
+        [0, 0, 0],
+        [0.07, 0.012, 0],
+        [0.15, 0.05, 0],
+      ],
+      (t) => 0.026 - t * 0.006,
+      10,
+      9,
+    ),
+    (_p, _n, d, u) => {
+      d.c.copy(ink('#b9d47e'));
+      over(d, '#6f9f3e', u);
+    },
+  );
+  const g = group(mesh(root, rind({ rough: 0.3, coat: 0.45, soft: 0.9, relief: 0.06, tint: '#eef0da' })));
+  for (let i = 0; i < 7; i++)
+    g.add(
+      mesh(stub, thinLeaf(), [0.55, 0.17 + Math.cos(i * 0.9) * 0.04, 0.05 + Math.sin(i * 0.9) * 0.05], undefined, [
+        Math.cos(i * 0.9) * -0.4,
+        (i - 3) * -0.18,
+        0.12 + Math.cos(i * 0.9) * 0.4,
+      ]),
+    );
+  g.rotation.y = 0.28;
+  return group(g);
+}
+
+/** Round slice of tomato: flesh walls, jelly and seeds. */
+export function tomatoSlice(): THREE.Mesh {
+  const g = sculpt(
+    'tomslice',
+    puck((a) => 0.2 * (1 + 0.03 * Math.cos(a * 5)), 0.04, 30, 84, 0.2),
+    (p, _n, d, u, v) => {
+      const k = v > 1 ? 2 - v : v;
+      const wall = smoothstep(0.34, 0.46, 0.5 - saw(u * 6) + 0.02 / Math.max(0.1, k));
+      const jelly = (1 - wall) * smoothstep(0.24, 0.34, k) * smoothstep(0.82, 0.74, k);
+      d.c.copy(ink('#ee6248'));
+      over(d, '#f6a58a', smoothstep(0.3, 0, k) * 0.7);
+      over(d, '#e2462a', jelly);
+      over(d, '#f7dc94', jelly * smoothstep(0.22, 0.4, noise(p.x * 42, 1, p.z * 42)));
+      over(d, '#c41a10', smoothstep(0.92, 0.98, k));
+      d.push = -jelly * 0.005;
+    },
+  );
+  return mesh(g, rind({ rough: 0.14, coat: 1, soft: 0.9, relief: 0.03 }));
+}
+
 export function carrotCoin(): THREE.Mesh {
   const g = sculpt(
     'carrotcoin',

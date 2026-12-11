@@ -23,6 +23,15 @@ export const SOURCE: Record<string, [string, string, 'liquid' | 'powder' | 'drop
   'Si-rô vani': ['Si-rô vani', '#6b3417', 'liquid'],
   'Dầu hào': ['Dầu hào', '#3a1a0c', 'liquid'],
   'Tương hoisin': ['Tương hoisin', '#5b2410', 'liquid'],
+  'Dầu nóng': ['Dầu ăn', '#f0bb1c', 'liquid'],
+  Giấm: ['Giấm', '#f3edc9', 'liquid'],
+  'Nước nấu cơm': ['Nước ấm', '#cfeef8', 'liquid'],
+  'Bột mỗi lá': ['Nước ấm', '#fbf8ee', 'liquid'],
+  'Mắm tôm': ['Mắm tôm', '#8d6576', 'powder'],
+  'Mắm ruốc': ['Mắm ruốc', '#7a4636', 'powder'],
+  'Sả băm': ['Sả băm', '#dfe0a4', 'powder'],
+  'Thịt nướng': ['Thịt nướng sả', '#8f4a20', 'drop'],
+  'Đồ chua': ['Đồ chua', '#f3e9d2', 'drop'],
   'Bột cho một cái': ['Nước ấm', '#f3c64c', 'liquid'],
   Đường: ['Đường', '#ffffff', 'powder'],
   Muối: ['Muối', '#ffffff', 'powder'],
@@ -65,6 +74,12 @@ export const thermometer = () => {
   o.userData.hand = hand;
   return o;
 };
+/** Folded kitchen cloth for drying food before it meets hot oil. */
+export const cloth = () =>
+  group(
+    mesh(new THREE.BoxGeometry(0.9, 0.07, 0.62, 6, 1, 6), mat('#f4efe4', { rough: 0.95 }), [0, 0, 0]),
+    mesh(new THREE.BoxGeometry(0.9, 0.072, 0.07), mat('#2f6f8f', { rough: 0.95 }), [0, 0, 0.18]),
+  );
 /** Long steel spoon for tall glasses. */
 export const spoonThin = () => {
   const g = group(
@@ -75,7 +90,12 @@ export const spoonThin = () => {
 };
 /** Whatever is tipped over the bowl in a pouring step, with its stream. */
 export const pourPot = (fx: Fx) => {
-  const c = fx.v === 'soup' ? '#c08a36' : fx.v === 'cup' && fx.has?.includes('Kem trứng') ? '#fbe7a8' : '#d8f0f7',
+  const c =
+      (fx.v === 'soup' || fx.v === 'pot') && fx.liq
+        ? fx.liq
+        : fx.v === 'cup' && fx.has?.includes('Kem trứng')
+          ? '#fbe7a8'
+          : '#d8f0f7',
     o = fx.v === 'soup' ? group(ladle()) : makeProp('Nước ấm');
   const s = mesh(cyl(0.05, 0.03, 1.3, 12), wet(c));
   s.name = 'dong';
