@@ -76,10 +76,11 @@ const items: THREE.Object3D[] =
 const cost = items.map((o) => {
   let n = 0;
   o.traverse((c) => {
-    if (c instanceof THREE.Mesh)
-      n +=
-        (((c.geometry.index ?? c.geometry.attributes.position).count as number) / 3) *
-        (c instanceof THREE.InstancedMesh ? c.count : 1);
+    if (!(c instanceof THREE.Mesh)) return;
+    const { geometry } = c as THREE.Mesh;
+    n +=
+      ((geometry.index ?? geometry.getAttribute('position')).count / 3) *
+      (c instanceof THREE.InstancedMesh ? c.count : 1);
   });
   return [o.name, Math.round(n)] as const;
 });
@@ -105,7 +106,7 @@ sun.shadow.bias = -0.0006;
 sun.shadow.normalBias = 0.02;
 s.add(sun);
 
-const h = rows * gap * 0.36 + 0.2;
+const h = rows * gap * 0.39 + 0.75;
 const cam = new THREE.OrthographicCamera((-h * W) / H, (h * W) / H, h, -h, 0.1, 100);
 cam.position.set(0, 24, 19);
 cam.lookAt(0, 0, 0);

@@ -19,7 +19,7 @@ const ids = RECIPES.map((d) => d.id),
   sound = new Sound(),
   root = document.getElementById('ui')!;
 sound.on = store.file.opts.sound;
-// Nhãn chai lọ vẽ bằng phông riêng nên cần phông xong mới dựng cảnh, nhưng không chờ quá lâu.
+// Bottle and can labels are painted with the web fonts, so the scene waits for them, but not for long.
 await Promise.race([
   Promise.all([
     document.fonts.load('40px "Dela Gothic One"', 'Nước mắm ƯỚẮ'),
@@ -55,7 +55,7 @@ const app: App = {
 for (const e of ['pointerdown', 'keydown'] as const) addEventListener(e, () => sound.unlock());
 addEventListener('resize', () => stage.resize());
 openMenu(app);
-// Chờ giao diện báo chỗ trống và khung hình 3D đầu tiên vẽ xong mới mở màn.
+// Open the curtain only once the UI has reported its free area and the first 3D frame is drawn.
 const frame = () => new Promise((r) => requestAnimationFrame(r));
 await frame();
 await frame();

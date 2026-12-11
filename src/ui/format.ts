@@ -1,10 +1,10 @@
-// Số, đơn vị và lời giải thích hiện cho người chơi.
+// Numbers, units and explanations shown to the player.
 import { HEAT } from '../data/recipes.ts';
 import type { Check, Cue, Dish, Num, PickResult } from '../data/types.ts';
 import type { Line } from '../engine/scoring.ts';
 
 export const isTime = (u: string) => u === 'giây' || u === 'phút' || u === 'giờ';
-/** Bước nhảy khi đong, đủ mịn để luôn chỉnh được đúng lượng chuẩn. */
+/** Measuring increment, fine enough to always reach the exact target. */
 export function stepOf(c: Num): number {
   switch (c.unit) {
     case 'ml':
@@ -27,7 +27,7 @@ export function stepOf(c: Num): number {
       return 1;
   }
 }
-/** Số lớn nhất chọn được: vượt qua khoảng đúng nhưng không lộ khoảng đúng. */
+/** Largest value on offer: goes past the right range without giving it away. */
 export function maxOf(c: Num): number {
   const s = stepOf(c),
     m = Math.min(c.bad[1], c.ok[1] * 2.6);
@@ -45,9 +45,9 @@ export function num(v: number, unit = ''): string {
 }
 export const UNIT_NOTE: Record<string, string> = { mc: 'muỗng canh (15 ml)', mcf: 'muỗng cà phê (5 ml)' };
 export const unitName = (u: string) => (u === 'mc' ? 'muỗng canh' : u === 'mcf' ? 'muỗng cà phê' : u);
-/** Dấu hiệu đang ở mức nào. Nói điều nhìn thấy, không nói đúng hay sai. */
+/** Which look the cue is at. Says what is seen, never whether it is right. */
 export const lookOf = (c: Cue, v: number) => c.looks[v < c.ok[0] ? 0 : v > c.ok[1] && c.looks[2] ? 2 : 1]!;
-/** Chỉ hạ chữ đầu, giữ nguyên các ký hiệu như °C. */
+/** Lower only the first letter and keep symbols such as °C. */
 const low = (s: string) => s.charAt(0).toLowerCase() + s.slice(1);
 export function say(c: Check, r: unknown): string {
   switch (c.k) {
@@ -97,7 +97,7 @@ export function explain(d: Dish, l: Line): { title: string; got: string; want: s
           ? l.label
           : c.k === 'heat'
             ? `${l.label}: lửa`
-            : `${l.label}: ${c.what!.charAt(0).toLowerCase()}${c.what!.slice(1)}`,
+            : `${l.label}: ${c.what.charAt(0).toLowerCase()}${c.what.slice(1)}`,
       got: say(c, l.got),
       want: goal(c),
       why: l.why,
@@ -107,7 +107,7 @@ export function explain(d: Dish, l: Line): { title: string; got: string; want: s
     typeof l.got === 'number' && ['wrong-order', 'hint', 'peek'].includes(l.type) ? `${l.got} lần` : String(l.got);
   return {
     title: l.label,
-    got: l.type === 'unsafe-cap' ? `đang được ${l.got}` : times,
+    got: l.type === 'unsafe-cap' ? `đang được ${String(l.got)}` : times,
     want: String(l.target).charAt(0).toLowerCase() + String(l.target).slice(1),
     why: l.why,
   };

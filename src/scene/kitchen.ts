@@ -117,7 +117,7 @@ const reedMat = (bump: boolean) =>
 /** Grout lines of the wall tiles, pressed in. */
 const grout = (repeat: [number, number]) =>
   tex(
-    `grout${repeat}`,
+    `grout${repeat.join()}`,
     256,
     256,
     (g, w) => {

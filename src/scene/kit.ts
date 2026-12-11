@@ -1,4 +1,4 @@
-// Vật liệu, vân bề mặt và khối cơ bản. Mọi thứ vẽ bằng code, không tải tệp ngoài.
+// Materials, surface patterns and basic solids. Everything is drawn by code, no file is loaded.
 import * as THREE from 'three';
 import { mergeVertices } from 'three/examples/jsm/utils/BufferGeometryUtils.js';
 import { Surface, type SurfaceDetail } from './surface.ts';
@@ -6,7 +6,7 @@ import { RoundedBoxGeometry } from 'three/examples/jsm/geometries/RoundedBoxGeom
 
 export const TAU = Math.PI * 2;
 export const V = (x = 0, y = 0, z = 0) => new THREE.Vector3(x, y, z);
-/** Số ngẫu nhiên cố định theo hạt giống: cùng một món luôn bày giống nhau. */
+/** Repeatable random numbers from a seed: the same dish is always laid out the same way. */
 export const rng = (seed: number) => () => {
   seed = (seed + 0x6d2b79f5) | 0;
   let t = Math.imul(seed ^ (seed >>> 15), 1 | seed);
@@ -21,7 +21,7 @@ export const hash = (s: string) => {
 export const clamp = (v: number, a = 0, b = 1) => Math.min(b, Math.max(a, v));
 export const ease = (t: number) => 1 - Math.pow(1 - clamp(t), 3);
 
-// ---- Vật liệu ----
+// ---- Materials ----
 type MatOpts = {
   rough?: number;
   metal?: number;
@@ -77,7 +77,7 @@ export const metal = (c = '#cfd4d8', rough = 0.28) => mat(c, { metal: 0.92, roug
 export const glass = (c = '#cfe3e6', opacity = 0.12) =>
   mat(c, { rough: 0.04, coat: 1, opacity, side: THREE.DoubleSide });
 
-// ---- Vân vẽ bằng canvas ----
+// ---- Patterns painted on a canvas ----
 const texCache = new Map<string, THREE.CanvasTexture>();
 export function tex(
   key: string,
@@ -171,10 +171,10 @@ export const wood = (key: string, base: string, dark: string, repeat: [number, n
     },
     repeat,
   );
-/** Gạch bông: hoa tám cánh trong ô vuông. */
+/** Encaustic cement tile: an eight-petal flower in a square. */
 export const cementTile = (a: string, b: string, c: string, repeat: [number, number]) =>
   tex(
-    `tile-${a}${b}${c}${repeat}`,
+    `tile-${a}${b}${c}${repeat.join()}`,
     512,
     512,
     (g, w) => {
@@ -218,7 +218,7 @@ export const cementTile = (a: string, b: string, c: string, repeat: [number, num
     },
     repeat,
   );
-/** Nhãn chai, lon. */
+/** Label for bottles and cans. */
 export const label = (text: string, bg: string, ink: string, accent = ink, aspect = 3) =>
   tex(`lb-${text}${bg}${aspect}`, 1024, Math.round(1024 / aspect), (g, w, h) => {
     g.fillStyle = bg;
@@ -239,7 +239,7 @@ export const label = (text: string, bg: string, ink: string, accent = ink, aspec
       lines.forEach((t, i) => g.fillText(t, cx, h * 0.515 + (i - (lines.length - 1) / 2) * size * 1.12));
   });
 
-// ---- Khối ----
+// ---- Solids ----
 export function mesh(
   geo: THREE.BufferGeometry,
   m: THREE.Material,
@@ -248,8 +248,10 @@ export function mesh(
   r?: [number, number, number],
 ): THREE.Mesh {
   const o = new THREE.Mesh(geo, m);
-  if (p) Array.isArray(p) ? o.position.set(...p) : o.position.copy(p);
-  if (s !== undefined) typeof s === 'number' ? o.scale.setScalar(s) : o.scale.set(...s);
+  if (Array.isArray(p)) o.position.set(...p);
+  else if (p) o.position.copy(p);
+  if (typeof s === 'number') o.scale.setScalar(s);
+  else if (s) o.scale.set(...s);
   if (r) o.rotation.set(...r);
   o.castShadow = o.receiveShadow = true;
   return o;
@@ -276,11 +278,14 @@ export const geo = <T extends THREE.BufferGeometry>(key: string, f: () => T): T 
 };
 export const sphere = (seg = 28) => geo(`sph${seg}`, () => new THREE.SphereGeometry(1, seg, Math.round(seg * 0.7)));
 export const cyl = (a: number, b: number, h: number, seg = 32, open = false) =>
-  geo(`cy${[a, b, h, seg, open]}`, () => new THREE.CylinderGeometry(a, b, h, seg, 1, open));
+  geo(`cy${[a, b, h, seg, open].join()}`, () => new THREE.CylinderGeometry(a, b, h, seg, 1, open));
 export const box = (x: number, y: number, z: number, r = 0.06, seg = 4) =>
-  geo(`bx${[x, y, z, r, seg]}`, () => new RoundedBoxGeometry(x, y, z, seg, Math.min(r, x / 2.01, y / 2.01, z / 2.01)));
+  geo(
+    `bx${[x, y, z, r, seg].join()}`,
+    () => new RoundedBoxGeometry(x, y, z, seg, Math.min(r, x / 2.01, y / 2.01, z / 2.01)),
+  );
 export const torus = (R: number, r: number, arc = TAU) =>
-  geo(`to${[R, r, arc]}`, () => new THREE.TorusGeometry(R, r, 14, 56, arc));
+  geo(`to${[R, r, arc].join()}`, () => new THREE.TorusGeometry(R, r, 14, 56, arc));
 export const lathe = (key: string, pts: [number, number][], seg = 64) =>
   geo(
     `la-${key}`,
@@ -320,7 +325,7 @@ export const tube = (key: string, pts: [number, number, number][], r: number, se
         closed,
       ),
   );
-/** Khối tròn méo tự nhiên: củ, miếng thịt, viên bột. */
+/** A naturally uneven round solid: a root, a piece of meat, a ball of dough. */
 export const blob = (key: string, amp = 0.12, freq = 2.2, detail = 10): THREE.BufferGeometry =>
   geo(`bl-${key}${amp}${freq}`, () => {
     const g = new THREE.IcosahedronGeometry(1, detail),
@@ -337,7 +342,7 @@ export const blob = (key: string, amp = 0.12, freq = 2.2, detail = 10): THREE.Bu
     }
     return smooth(g);
   });
-/** Đống hạt: gò thấp, mặt lổn nhổn. */
+/** A heap of grains: a low mound with a bumpy surface. */
 export const mound = (key: string, rough = 0.03) =>
   geo(`mo-${key}${rough}`, () => {
     const g = new THREE.SphereGeometry(1, 48, 20, 0, TAU, 0, Math.PI / 2),
@@ -350,7 +355,7 @@ export const mound = (key: string, rough = 0.03) =>
     g.computeVertexNormals();
     return g;
   });
-/** Tấm phẳng có hình viền tùy ý, hơi cong: lá, lát thịt, vỏ bánh. */
+/** A flat sheet with any outline, slightly curved: leaf, slice of meat, pastry. */
 export const slab = (key: string, outline: [number, number][], thick = 0.05, bevel = 0.02): THREE.BufferGeometry =>
   geo(`sl-${key}${thick}`, () => {
     const s = new THREE.Shape();
@@ -374,7 +379,7 @@ export const slab = (key: string, outline: [number, number][], thick = 0.05, bev
       uv.setXY(i, (p.getX(i) - b.min.x) / (b.max.x - b.min.x), (p.getZ(i) - b.min.z) / (b.max.z - b.min.z));
     return smooth(g);
   });
-/** Gộp đỉnh trùng để mặt cong mịn, không gãy góc. */
+/** Weld duplicate vertices so curved surfaces shade smoothly. */
 export const smooth = (g: THREE.BufferGeometry) => {
   g.deleteAttribute('normal');
   const m = mergeVertices(g, 1e-4);
@@ -396,7 +401,7 @@ export function bend(g: THREE.BufferGeometry, key: string, f: (v: THREE.Vector3)
   });
 }
 export type Place = (i: number, o: THREE.Object3D, r: () => number) => void;
-/** Rắc nhiều bản sao của một khối. */
+/** Scatter many copies of one solid. */
 export function scatter(
   g: THREE.BufferGeometry,
   m: THREE.Material,
@@ -419,7 +424,7 @@ export function scatter(
   return im;
 }
 
-// ---- Chất lỏng ----
+// ---- Liquids ----
 export interface Liquid extends THREE.Mesh {
   material: THREE.MeshPhysicalMaterial;
   userData: { u: { uTime: { value: number }; uBoil: { value: number } } };
@@ -448,7 +453,7 @@ export function liquid(color: string, radius: number, opts: { opacity?: number; 
       float hh(vec2 p){ return fract(sin(dot(p, vec2(41.3, 289.1))) * 43758.5); }
       vec2 waves(vec2 p){ float t = uTime; vec2 g = vec2(0.);
         g += vec2(cos(p.x*7.+t*1.6), 0.)*.5; g += vec2(0., cos(p.y*8.-t*1.3))*.5; vec2 d = vec2(.7,.7); g += d*cos(dot(p,d)*13.+t*2.4)*.45;
-        // bọt: vòng tròn nở ra rồi vỡ, mỗi ô một nhịp riêng
+        // bubbles: rings that grow and burst, each cell on its own beat
         for(int i=0;i<2;i++){ float s = 5. + float(i)*4.; vec2 c = floor(p*s); vec2 f = fract(p*s)-.5; float k = hh(c+float(i)*7.); float life = fract(t*(.5+k*.9)+k*9.);
           vec2 o = f - (vec2(hh(c+1.7),hh(c+4.1))-.5)*.5; float r = length(o); float R = .36*life; float ring = smoothstep(.1,.0,abs(r-R))*(1.-life)*step(1.-uBoil, hh(c+9.3)+.05);
           g += normalize(o+1e-4)*ring*9.*uBoil; }
@@ -486,7 +491,7 @@ export const stain = (c: string): THREE.MeshBasicMaterial => {
   return m;
 };
 
-/** Giải phóng hình trong nhóm, trừ khối và vật liệu dùng chung. */
+/** Free the geometry in a group, except shared solids and materials. */
 export function drop(o: THREE.Object3D | null) {
   o?.removeFromParent();
   o?.traverse((m) => {

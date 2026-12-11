@@ -1,4 +1,4 @@
-// Âm thanh tạo bằng WebAudio, không tải tệp. Chỉ bật sau lần chạm đầu tiên.
+// Sound made with WebAudio, no file is loaded. It starts only after the first touch.
 type Loop = 'sizzle' | 'boil' | 'pour' | 'fire';
 export class Sound {
   on = true;
@@ -101,7 +101,7 @@ export class Sound {
   win() {
     [523, 659, 784, 1047, 1319].forEach((f, i) => this.tone(f, 0.5, 'triangle', 0.17, 0, i * 0.1));
   }
-  /** Tiếng nền: 0 là tắt. */
+  /** Background sound: 0 is off. */
   loop(k: Loop, v: number) {
     this.want.set(k, v);
     const c = this.c;
@@ -128,7 +128,7 @@ export class Sound {
   quiet() {
     for (const k of ['sizzle', 'boil', 'pour', 'fire'] as const) this.loop(k, 0);
   }
-  /** Gọi mỗi khung hình: tiếng bong bóng vỡ khi nước sôi. */
+  /** Called every frame: bubbles popping while water boils. */
   frame(dt: number) {
     const b = this.want.get('boil') ?? 0;
     if (b < 0.1) return;
@@ -138,7 +138,7 @@ export class Sound {
       this.tone(160 + Math.random() * 260, 0.07, 'sine', 0.05 * b, 190);
     }
   }
-  /** Nhạc nền: gảy đàn ngũ cung, thưa và nhỏ. */
+  /** Background music: a sparse, quiet pentatonic pluck. */
   music(on: boolean) {
     this.tuneOn = on;
     if (!on) clearTimeout(this.tune);
@@ -184,6 +184,6 @@ export const buzz = (ms: number | number[]) => {
   try {
     navigator.vibrate?.(ms);
   } catch {
-    /* không hỗ trợ rung */
+    /* no vibration support */
   }
 };

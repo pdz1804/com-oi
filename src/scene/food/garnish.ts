@@ -83,14 +83,8 @@ export const onionRings = (k: 'onion' | 'shallot', n: number, place: Place, seed
   const [skin, inside, r] = k === 'onion' ? ['#e6e3b4', '#fbf9ea', 0.16] : ['#93406a', '#f1dbe2', 0.095];
   const m = juicy({ thin: 0.4, rough: 0.2 });
   return group(
-    scatter(ring(`${k}a`, skin as string, inside as string, r as number, 0.011), m, Math.ceil(n / 2), place, seed),
-    scatter(
-      ring(`${k}b`, skin as string, inside as string, (r as number) * 0.66, 0.011),
-      m,
-      Math.floor(n / 2),
-      place,
-      seed + 3,
-    ),
+    scatter(ring(`${k}a`, skin, inside, r, 0.011), m, Math.ceil(n / 2), place, seed),
+    scatter(ring(`${k}b`, skin, inside, r * 0.66, 0.011), m, Math.floor(n / 2), place, seed + 3),
   );
 };
 

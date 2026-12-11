@@ -1,4 +1,4 @@
-// Tiến độ từng món. Lưu trên máy ngay, và đồng bộ lên kho riêng của người chơi khi trang được mở trong claude.ai.
+// Progress per dish. Saved on the device at once, and synced to the player's private store when the page runs inside claude.ai.
 import type { Mode } from '../data/types.ts';
 import type { SavedRun } from './session.ts';
 import { nextState, STATES, type DishState, type Score } from './scoring.ts';
@@ -20,6 +20,9 @@ export interface SaveFile {
 }
 
 const KEY = 'com-oi:v1';
+/** Data from outside: the right keys, but any value. */
+type Loose<T> = { [K in keyof T]?: unknown };
+
 export const emptyDish = (): DishProgress => ({
   state: 'chua-nau',
   best: {},
@@ -33,26 +36,29 @@ const emptyFile = (): SaveFile => ({ v: 1, dishes: {}, resume: null, opts: { sou
 const int = (x: unknown, max = 1e6) => Math.min(max, Math.max(0, Math.trunc(Number(x) || 0)));
 const isMode = (m: unknown): m is Mode => m === 'hoc' || m === 'luyen' || m === 'thi';
 
-/** Nhận bất cứ thứ gì và trả về tiến độ hợp lệ. */
+/** Accept anything and return valid progress. */
 export function readDish(x: unknown): DishProgress {
-  const p = (x && typeof x === 'object' ? x : {}) as Record<string, any>,
+  const p = (x && typeof x === 'object' ? x : {}) as Loose<DishProgress>,
     o = emptyDish();
   if (typeof p.state === 'string' && p.state in STATES) o.state = p.state as DishState;
-  for (const m of ['luyen', 'thi'] as const) if (Number.isFinite(p.best?.[m])) o.best[m] = int(p.best[m], 100);
+  for (const m of ['luyen', 'thi'] as const) {
+    const score = (p.best as Loose<DishProgress['best']> | undefined)?.[m];
+    if (Number.isFinite(score)) o.best[m] = int(score, 100);
+  }
   o.stars = int(p.stars, 3);
   o.plays = int(p.plays);
-  // Kho đồng bộ không nhận mảng lồng mảng nên điểm gần đây có thể ở dạng "thi:88".
+  // The synced store does not take nested arrays, so recent scores may arrive as "thi:88".
   if (Array.isArray(p.last))
-    for (const e of p.last.slice(-10)) {
-      const [m, v] = typeof e === 'string' ? e.split(':') : Array.isArray(e) ? e : [];
+    for (const e of (p.last as unknown[]).slice(-10)) {
+      const [m, v] = (typeof e === 'string' ? e.split(':') : Array.isArray(e) ? e : []) as unknown[];
       if (isMode(m)) o.last.push([m, int(v, 100)]);
     }
   if (p.missed && typeof p.missed === 'object')
-    for (const k of Object.keys(p.missed)) if (/^\d+$/.test(k)) o.missed[k] = int(p.missed[k]);
+    for (const [k, n] of Object.entries(p.missed)) if (/^\d+$/.test(k)) o.missed[k] = int(n);
   o.at = typeof p.at === 'string' ? p.at : '';
   return o;
 }
-/** Gộp hai bản của cùng một món (máy này và máy khác): không bao giờ mất thành tích. */
+/** Merge two copies of one dish (this device and another): an achievement is never lost. */
 export function mergeDish(a: DishProgress, b: DishProgress): DishProgress {
   const newer = a.at >= b.at ? a : b,
     best: DishProgress['best'] = {};
@@ -73,15 +79,16 @@ export function mergeDish(a: DishProgress, b: DishProgress): DishProgress {
 export function parseFile(raw: string | null): SaveFile {
   const f = emptyFile();
   if (!raw) return f;
-  const j = JSON.parse(raw);
-  if (j?.v !== 1) throw new Error('khác phiên bản');
+  const j = JSON.parse(raw) as Loose<SaveFile> | null;
+  if (j?.v !== 1) throw new Error('unknown save version');
   for (const [id, p] of Object.entries(j.dishes ?? {})) f.dishes[id] = readDish(p);
-  if (j.resume && typeof j.resume === 'object') f.resume = j.resume;
-  f.opts = { sound: j.opts?.sound !== false, calm: j.opts?.calm === true };
+  if (j.resume && typeof j.resume === 'object') f.resume = j.resume as SavedRun;
+  const opts = j.opts as Loose<SaveFile['opts']> | undefined;
+  f.opts = { sound: opts?.sound !== false, calm: opts?.calm === true };
   return f;
 }
 
-/** Ghi kết quả một ván vào tiến độ. Ván Học không ghi kỷ lục. */
+/** Record a finished game. Learn games never set a record. */
 export function applyRun(prev: DishProgress, mode: Mode, r: Score, now: string): DishProgress {
   const p: DishProgress = {
     ...prev,
@@ -106,6 +113,24 @@ interface Cloud {
   set(id: string, p: DishProgress): void;
 }
 
+/** The part of the claude.ai page runtime that this game uses. It is absent on every other host. */
+interface ClaudeHost {
+  use?(capability: string): Promise<unknown>;
+}
+interface CloudUser {
+  id(): Promise<string | null>;
+}
+interface CloudSnapshot {
+  metadata?: { fromCache?: boolean };
+  docs: { id: string; data(): unknown }[];
+}
+interface CloudDb {
+  collection(path: string): {
+    doc(id: string): { set(value: unknown): Promise<void> };
+    onSnapshot(next: (snap: CloudSnapshot) => void, error: () => void): () => void;
+  };
+}
+
 export class Store {
   file: SaveFile;
   sync: SyncState = 'local';
@@ -119,25 +144,25 @@ export class Store {
       raw = ls?.getItem(KEY) ?? null;
       this.file = parseFile(raw);
     } catch {
-      // Bản lưu hỏng: cất sang khoá khác rồi bắt đầu mới, không xoá.
+      // Broken save: move it to another key and start fresh, never delete it.
       this.file = emptyFile();
       this.corrupt = raw !== null;
       try {
         if (raw) ls?.setItem(`${KEY}:hong`, raw);
       } catch {
-        /* hết chỗ lưu */
+        /* storage is full */
       }
     }
     if (!ls) this.sync = 'memory';
     else
       globalThis.addEventListener?.('storage', (e) => {
-        if ((e as StorageEvent).key === KEY) {
+        if (e.key === KEY) {
           this.pull();
           this.onChange();
         }
       });
   }
-  /** Đọc lại bản trên máy trước khi ghi: một tab khác có thể vừa lưu. */
+  /** Read the saved copy again before writing: another tab may have just saved. */
   private pull() {
     try {
       const raw = this.ls?.getItem(KEY);
@@ -150,7 +175,7 @@ export class Store {
       this.file.resume = f.resume;
       this.file.opts = f.opts;
     } catch {
-      /* bản trên máy hỏng: giữ bản đang có */
+      /* the saved copy is broken: keep the one in memory */
     }
   }
   dish(id: string): DishProgress {
@@ -189,18 +214,19 @@ export class Store {
       this.onChange();
     }
   }
-  /** Tiến độ cả thực đơn, 0-100. */
+  /** Progress over the whole menu, 0 to 100. */
   percent(ids: string[]): number {
     return Math.round(ids.reduce((a, id) => a + STATES[this.dish(id).state], 0) / ids.length);
   }
 
-  /** Nối với kho riêng của người xem trên claude.ai. Không có thì giữ nguyên bản trên máy. */
+  /** Connect to the viewer's private store on claude.ai. Without one, the local copy is used as is. */
   async connect(ids: string[]): Promise<void> {
-    const c = (globalThis as any).claude;
+    const c = (globalThis as { claude?: ClaudeHost }).claude;
     if (!c?.use) return;
     try {
-      const [db, user] = await Promise.all([c.use('db'), c.use('user')]);
-      const uid = db && user ? await user.id() : null;
+      const [db, user] = (await Promise.all([c.use('db'), c.use('user')])) as [CloudDb | null, CloudUser | null];
+      if (!db || !user) return;
+      const uid = await user.id();
       if (!uid) return;
       const col = db.collection(`data/users/${uid}`);
       const pack = (p: DishProgress) => ({
@@ -222,15 +248,15 @@ export class Store {
           this.setSync('cloud');
         } catch {
           this.setSync('local');
-          setTimeout(() => void drain(), 15000); /* mất mạng: bản trên máy vẫn còn, lát nữa gửi lại */
+          setTimeout(() => void drain(), 15000); /* offline: the local copy is safe, send it again later */
         } finally {
           busy = false;
         }
         if (queue.size && this.sync === 'cloud') void drain();
       };
-      const off = col.onSnapshot(
-        (snap: any) => {
-          if (snap.metadata?.fromCache) return; // chỉ tin dữ liệu đã đọc thật từ kho
+      col.onSnapshot(
+        (snap) => {
+          if (snap.metadata?.fromCache) return; // only trust data that was really read from the store
           const remote: Record<string, DishProgress> = {};
           for (const d of snap.docs) if (ids.includes(d.id)) remote[d.id] = readDish(d.data());
           this.pull();
@@ -247,19 +273,18 @@ export class Store {
             const mine = this.file.dishes[id],
               theirs = remote[id];
             if (theirs) this.file.dishes[id] = mine ? mergeDish(mine, theirs) : theirs;
-            // Kho thiếu gì so với bản đã gộp thì gửi lên, kể cả khi máy khác vừa ghi đè.
+            // Send whatever the store lacks compared with the merged copy, even when another device has just overwritten it.
             if (mine && JSON.stringify(theirs) !== JSON.stringify(this.file.dishes[id]))
-              this.cloud!.set(id, this.file.dishes[id]!);
+              this.cloud.set(id, this.file.dishes[id]!);
           }
           this.write();
         },
         () => {
-          /* đọc lỗi: giữ bản trên máy */
+          /* read failed: keep the local copy */
         },
       );
-      void off;
     } catch {
-      /* không có kho: giữ bản trên máy */
+      /* no store: keep the local copy */
     }
   }
 }

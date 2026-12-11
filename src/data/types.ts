@@ -38,9 +38,9 @@ export interface Cue {
   target: number;
   ok: Band;
   bad: Band;
-  /** [chưa tới, vừa đúng, quá tay]. Làm thêm không hại thì looks[2] = null. */
+  /** [not yet, just right, too far]. When doing more does no harm, looks[2] is null. */
   looks: [string, string, string | null];
-  /** Đọc kim nhiệt kế thay vì nhìn màu món. */
+  /** Read a thermometer instead of judging by colour. */
   probe?: true;
   id?: string;
   core?: boolean;
@@ -73,7 +73,7 @@ export type VesselId =
   | 'sheet'
   | 'tray';
 
-/** Cảnh 3D của một bước. Mỗi bước tự mô tả đủ, nên mở lại ván dở ở bước nào cũng dựng đúng hình. */
+/** The 3D scene of one step. Every step describes itself in full, so a saved game can resume at any step. */
 export interface Fx {
   v: VesselId;
   has?: string[];
@@ -81,7 +81,7 @@ export interface Fx {
   liq?: string;
   lvl?: number;
   to?: string;
-  /** Màu chạy theo dấu hiệu 0 → 50 → 100 */
+  /** Colours that follow the cue at 0, 50 and 100. */
   tint?: { on: 'liq' | 'food'; c: [string, string, string] };
   cue?: 'foam' | 'oil' | 'wilt' | 'dissolve' | 'boil' | 'color';
   hot?: boolean;
@@ -89,15 +89,15 @@ export interface Fx {
 
 export interface Step {
   g: number;
-  /** Chỉ số các bước phải xong trước. Bỏ trống: mọi bước có g nhỏ hơn. */
+  /** Indexes of the steps that must come first. When omitted: every step with a smaller g. */
   need?: number[];
   verb: VerbId;
-  /** Tên việc, không lộ con số. */
+  /** Name of the job, without giving away any number. */
   label: string;
-  /** Hướng dẫn đầy đủ, hiện ở chế độ Học và trong công thức. */
+  /** Full instruction, shown in Learn mode and on the recipe sheet. */
   how: string;
   why: string;
-  /** Lời nhắc an toàn, hiện ở mọi chế độ. */
+  /** Food-safety note, shown in every mode. */
   warn?: string;
   checks: Check[];
   fx: Fx;

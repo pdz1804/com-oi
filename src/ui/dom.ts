@@ -1,6 +1,9 @@
-// Tạo phần tử ngắn gọn. Chữ luôn đi qua textContent nên không có mã lạ lọt vào trang.
+// Short element builder. Text always goes through textContent, so no foreign markup can get into the page.
 type Kid = Node | string | number | null | undefined | false;
-type Props = { class?: string; on?: Record<string, (e: any) => void>; style?: string; [k: string]: unknown };
+type Attribute = string | number | boolean | null | undefined;
+// Method syntax on purpose: a handler may ask for a narrower event, such as PointerEvent.
+type Handlers = { [K in keyof HTMLElementEventMap]?: { bivarianceHack(e: Event): void }['bivarianceHack'] };
+type Props = { on?: Handlers; [attribute: string]: Attribute | Handlers };
 export function h<K extends keyof HTMLElementTagNameMap>(
   tag: K,
   p: Props = {},
@@ -9,9 +12,8 @@ export function h<K extends keyof HTMLElementTagNameMap>(
   const e = document.createElement(tag);
   for (const [k, v] of Object.entries(p)) {
     if (v === undefined || v === null || v === false) continue;
-    if (k === 'class') e.className = v as string;
-    else if (k === 'on') for (const [n, f] of Object.entries(v as object)) e.addEventListener(n, f);
-    else if (k === 'style') e.style.cssText = v as string;
+    if (typeof v === 'object') for (const [n, f] of Object.entries(v)) e.addEventListener(n, f);
+    else if (k === 'style') e.style.cssText = String(v);
     else e.setAttribute(k, v === true ? '' : String(v));
   }
   e.append(
@@ -43,7 +45,7 @@ const ICON: Record<string, string> = {
   check:
     '<path d="M5 12.500l4.600 4.600L19.200 7.200" fill="none" stroke="currentColor" stroke-width="3.200" stroke-linecap="round" stroke-linejoin="round"/>',
 };
-export function icon(n: keyof typeof ICON | string, size = 22): SVGSVGElement {
+export function icon(n: keyof typeof ICON, size = 22): SVGSVGElement {
   const s = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
   s.setAttribute('viewBox', '0 0 24 24');
   s.setAttribute('width', String(size));
@@ -65,7 +67,7 @@ export const stars = (n: number, size = 20) =>
 export const thumb = (id: string, alt = '') =>
   h('img', { src: `mon/${id}.webp`, alt, width: 160, height: 160, draggable: 'false' });
 
-/** Hộp thoại toàn trang, tự giữ tiêu điểm nhờ <dialog>. */
+/** Full-page sheet. <dialog> keeps the focus inside by itself. */
 export function sheet(cls: string, build: (close: () => void) => Kid[], onClose?: () => void): HTMLDialogElement {
   const d = h('dialog', { class: `to ${cls}` }),
     close = () => d.close();
@@ -91,7 +93,7 @@ export const wait = (ms: number, sig?: AbortSignal) =>
       'abort',
       () => {
         clearTimeout(t);
-        no(new DOMException('thoát', 'AbortError'));
+        no(new DOMException('left the kitchen', 'AbortError'));
       },
       { once: true },
     );

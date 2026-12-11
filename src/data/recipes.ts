@@ -1,7 +1,7 @@
-// Nguồn dữ liệu duy nhất của thực đơn.
-// target lấy từ trang nguồn của món. Khoảng ok / bad là chỉnh cho game.
-// Điểm (pts) của mọi lần chấm trong một món cộng lại đúng 100, mỗi món có đúng một lần chấm cốt lõi (core).
-// hazards: cộng giá trị các lần chấm có id trong ids, nhỏ hơn min là lỗi an toàn (mức min do game đặt).
+// The only source of menu data.
+// `target` comes from the dish's source page. The `ok` and `bad` ranges are tuned for the game.
+// Points (`pts`) of all checks in one dish add up to exactly 100, and each dish has exactly one `core` check.
+// hazards: the values of the checks named in `ids` are added up; a sum below `min` is a food-safety failure (`min` is set by the game).
 import type { Act, Band, Cue, Dish, Fx, Gesture, Heat, Num, Pick, Step, VerbId } from './types.ts';
 
 type X = { id?: string; core?: boolean; probe?: true };

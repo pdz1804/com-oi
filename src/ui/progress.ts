@@ -1,4 +1,4 @@
-// Sổ bếp: tiến độ từng món, 10 ván gần nhất, bước hay sai.
+// Kitchen log: progress per dish, the last 10 games, the steps that go wrong most often.
 import { RECIPES } from '../data/recipes.ts';
 import { STATE_NAME, STATES } from '../engine/scoring.ts';
 import { Session } from '../engine/session.ts';
@@ -8,7 +8,7 @@ import { openCook } from './cook.ts';
 import { h, sheet, stars, thumb } from './dom.ts';
 import { MODES } from './menu.ts';
 
-/** Cột điểm các ván gần nhất. Màu theo chế độ, vạch ngang là mốc đạt 60. */
+/** Score bars of recent games. Colour shows the mode, the line marks the pass score of 60. */
 const bars = (p: DishProgress) =>
   h(
     'div',

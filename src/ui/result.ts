@@ -1,4 +1,4 @@
-// Bảng điểm: món đã nấu và phiếu ghi từng khoản bị trừ.
+// Score sheet: the finished dish and a receipt with every deduction.
 import { STATE_NAME, type Score } from '../engine/scoring.ts';
 import { Session } from '../engine/session.ts';
 import type { DishProgress } from '../engine/store.ts';

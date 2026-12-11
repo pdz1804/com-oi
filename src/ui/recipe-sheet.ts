@@ -3,7 +3,7 @@ import type { Dish } from '../data/types.ts';
 import { h, sheet } from './dom.ts';
 import { goal, minutes } from './format.ts';
 
-/** Tờ công thức đầy đủ để đọc, hoặc mang vào bếp thật. */
+/** The full recipe, to read here or to take to a real kitchen. */
 export function openRecipe(d: Dish, onClose?: () => void) {
   return sheet(
     'cong-thuc',

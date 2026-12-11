@@ -1,4 +1,4 @@
-// Luật chấm điểm và tiến độ. Thuần tính toán, không đụng giao diện.
+// Scoring and progress rules. Pure calculation, never touches the UI.
 import type { Band, Check, Dish, Mode, PickResult, Results } from '../data/types.ts';
 
 export const RULES = {
@@ -23,7 +23,7 @@ export interface Events {
   peeks?: number;
 }
 export type PenaltyType = 'wrong-order' | 'hint' | 'peek' | 'unsafe' | 'unsafe-cap' | 'floor';
-/** Một dòng trừ điểm: bạn làm gì (got), đúng là gì (target), vì sao (why), trừ bao nhiêu (lost). */
+/** One deduction: what you did (got), what is right (target), why, and how many points it cost (lost). */
 export interface Line {
   type: 'step' | PenaltyType;
   step?: number;
@@ -71,7 +71,7 @@ export const STATE_NAME: Record<DishState, string> = {
   'da-thuoc': 'Đã thuộc',
 };
 
-/** Trong khoảng ok: đủ điểm. Từ mép ok ra giới hạn bad: giảm đều về 0. */
+/** Inside the ok range: full points. From the edge of ok to the bad limit: falls evenly to 0. */
 export function bandShare(v: number, ok: Band, bad: Band): number {
   if (!Number.isFinite(v)) return 0;
   if (v >= ok[0] && v <= ok[1]) return 1;
@@ -79,7 +79,7 @@ export function bandShare(v: number, ok: Band, bad: Band): number {
   return v < ok[0] ? (v - bad[0]) / (ok[0] - bad[0]) : (bad[1] - v) / (bad[1] - ok[1]);
 }
 
-/** Kết quả thiếu hoặc hỏng luôn thành "chưa làm", không bao giờ thành điểm tốt và không làm sập bảng điểm. */
+/** A missing or broken result always becomes "not done", never a good score, and never breaks the score sheet. */
 function cleanOne(c: Check, r: unknown): PickResult | number | boolean {
   if (c.k === 'pick') {
     const p = r as PickResult | undefined;
@@ -89,7 +89,7 @@ function cleanOne(c: Check, r: unknown): PickResult | number | boolean {
   return typeof r === 'number' && Number.isFinite(r) ? r : NaN;
 }
 
-/** Số điểm nguyên bị mất ở một lần chấm. */
+/** Whole points lost on one check. */
 export function lossOf(c: Check, raw: unknown): number {
   const r = cleanOne(c, raw);
   if (c.k === 'pick') {
@@ -110,13 +110,13 @@ export function hazardsOf(dish: Dish, results: Results) {
       if (c.id) val[c.id] = cleanOne(c, results?.[i]?.[j]) as number;
     }),
   );
-  // Viết dạng phủ định để giá trị thiếu hoặc NaN luôn bị coi là không an toàn.
+  // Written as a negation so that a missing value or NaN always counts as unsafe.
   return dish.hazards.filter(
     (h) => !(h.ids.reduce((a, id) => a + val[id]!, 0) >= h.min) || (h.heat !== undefined && !(val[h.heat]! >= 1)),
   );
 }
 
-/** lines: mọi khoản bị trừ, xếp từ nhiều đến ít. 100 - tổng(lines.lost) luôn bằng total. */
+/** lines: every deduction, largest first. 100 - sum(lines.lost) always equals total. */
 export function scoreDish(dish: Dish, results: Results, events: Events = {}): Score {
   const n = (k: keyof Events) => Math.max(0, Math.trunc(Number(events[k]) || 0));
   const lines: Line[] = [];
@@ -150,14 +150,14 @@ export function scoreDish(dish: Dish, results: Results, events: Events = {}): Sc
   unsafe.forEach((h) => add('unsafe', RULES.unsafe, h.msg));
   const raw = 100 - lines.reduce((a, l) => a + l.lost, 0);
   if (unsafe.length && raw > RULES.unsafeCap) add('unsafe-cap', raw - RULES.unsafeCap, raw);
-  if (raw < 0) add('floor', raw, raw); // trả lại phần âm để tổng không dưới 0
+  if (raw < 0) add('floor', raw, raw); // give back the negative part so the total never drops below 0
   lines.sort((a, b) => b.lost - a.lost);
   const total = 100 - lines.reduce((a, l) => a + l.lost, 0);
   const stars = total >= RULES.great ? 3 : total >= RULES.good ? 2 : total >= RULES.pass ? 1 : 0;
   return { total, stars, lines, safe: unsafe.length === 0, coreOk, clean: !n('wrongOrder') && !n('peeks') };
 }
 
-/** Trạng thái món sau một ván đã nấu xong. Không bao giờ tụt hạng. */
+/** Status of a dish after a finished game. It never moves down. */
 export function nextState(prev: DishState, mode: Mode, r: Score): DishState {
   let s: DishState = 'da-thu';
   if (mode === 'hoc') s = 'da-hoc';

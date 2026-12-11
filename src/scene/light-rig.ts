@@ -50,8 +50,9 @@ export function kitchenLight(r: THREE.WebGLRenderer): THREE.Texture {
   const map = g.fromScene(scene, 0.015).texture;
   scene.traverse((o) => {
     if (o instanceof THREE.Mesh) {
-      o.geometry.dispose();
-      (o.material as THREE.Material).dispose();
+      const { geometry, material } = o as THREE.Mesh<THREE.BufferGeometry, THREE.Material>;
+      geometry.dispose();
+      material.dispose();
     }
   });
   g.dispose();

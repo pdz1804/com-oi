@@ -1,4 +1,4 @@
-// Thực đơn: món đang xoay ở giữa, dải món ở dưới, chọn chế độ rồi vào bếp.
+// Menu: the turning dish in the middle, the strip of dishes below; pick a mode and enter the kitchen.
 import { RECIPES, dishById } from '../data/recipes.ts';
 import type { Cat, Dish, Mode } from '../data/types.ts';
 import { STATE_NAME } from '../engine/scoring.ts';
@@ -94,7 +94,7 @@ export function openMenu(app: App, id?: string) {
           { class: 'nac', 'aria-hidden': 'true' },
           [1, 2, 3].map((i) => h('i', { class: i > d.level ? 'tat' : '' })),
         ),
-        ['Dễ', 'Vừa', 'Khó'][d.level - 1]!,
+        ['Dễ', 'Vừa', 'Khó'][d.level - 1],
       ),
     );
     const best = Math.max(p.best.thi ?? -1, p.best.luyen ?? -1);
@@ -228,19 +228,16 @@ export function openMenu(app: App, id?: string) {
     h('section', { class: 'chon' }, chips, strip, h('footer', {}, sync, h('p', {}, 'Phu Nguyen — HCMC, VN'))),
   );
   let x0 = 0,
-    moved = 0,
     down = false;
   frame.addEventListener('pointerdown', (e) => {
     down = true;
     x0 = e.clientX;
-    moved = 0;
     frame.setPointerCapture(e.pointerId);
   });
   frame.addEventListener('pointermove', (e) => {
     if (!down) return;
     const dx = e.clientX - x0;
     x0 = e.clientX;
-    moved += dx;
     stage.turn(dx);
   });
   frame.addEventListener('pointerup', () => {

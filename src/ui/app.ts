@@ -7,11 +7,11 @@ export interface App {
   store: Store;
   sound: Sound;
   root: HTMLElement;
-  /** Thay màn hình. Trả về hàm dọn dẹp của màn cũ. */
+  /** Replace the screen. `cleanup` runs when this screen is left. */
   show(el: HTMLElement, leave?: () => void): void;
   menu(id?: string): void;
 }
-/** Khung trống cho vật chính 3D: theo dõi vị trí của một phần tử và báo cho sân khấu. */
+/** Free area for the 3D subject: follow the position of an element and report it to the stage. */
 export function followFrame(app: App, el: HTMLElement, pad = 0): () => void {
   const f = () => {
     const r = el.getBoundingClientRect();

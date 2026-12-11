@@ -1,4 +1,4 @@
-// Một ván nấu: bước nào làm được, đã làm gì, bị phạt gì. Không đụng giao diện.
+// One game: which steps are open, what was done, what was penalised. Never touches the UI.
 import type { CheckResult, Dish, Mode, Results } from '../data/types.ts';
 import { scoreDish, type Events, type Score } from './scoring.ts';
 
@@ -17,7 +17,7 @@ export const needsOf = (dish: Dish, i: number): number[] =>
 export class Session {
   readonly dish: Dish;
   readonly mode: Mode;
-  /** Chỉ tập lại vài bước: không tính điểm, không lưu. */
+  /** Practise only these steps: no score, nothing saved. */
   readonly practice: number[] | null;
   done: number[] = [];
   results: Results;
@@ -44,19 +44,19 @@ export class Session {
   available(): number[] {
     return this.remaining().filter((i) => this.canDo(i));
   }
-  /** Bước còn thiếu khiến bước i chưa làm được. */
+  /** Unfinished steps that keep step i closed. */
   blockers(i: number): number[] {
     return needsOf(this.dish, i).filter((k) => !this.done.includes(k));
   }
 
-  /** Tối đa 3 thẻ việc: luôn có ít nhất một việc làm được, phần còn lại là việc của lúc sau. */
+  /** At most 3 job cards: at least one can be done now, the others belong to later. */
   choices(rand: () => number = Math.random): number[] {
     const can = this.available(),
       later = this.remaining().filter((i) => !can.includes(i));
     const out = [...can.slice(0, 2), ...later.slice(0, 4).sort(() => rand() - 0.5)].slice(0, 3);
     return out.sort(() => rand() - 0.5);
   }
-  /** Chọn một việc. Sai thứ tự thì ghi phạt và trả về false. */
+  /** Choose a job. A wrong order is recorded as a penalty and returns false. */
   choose(i: number): boolean {
     if (this.canDo(i)) return true;
     if (!this.practice) this.events.wrongOrder++;
@@ -70,7 +70,7 @@ export class Session {
   score(): Score {
     return scoreDish(this.dish, this.results, this.events);
   }
-  /** Điểm còn lại tính tới lúc này: coi các bước chưa làm là chưa mất điểm. */
+  /** Points still in hand: steps not done yet count as nothing lost. */
   running(): number {
     const full = this.score().lines.filter((l) =>
       l.type === 'step'
@@ -102,7 +102,7 @@ export class Session {
     const run = new Session(dish, s.mode);
     for (const i of s.done) {
       if (!Number.isInteger(i) || !dish.steps[i] || !Array.isArray(s.results?.[i])) return null;
-      run.finishStep(i, s.results[i]!);
+      run.finishStep(i, s.results[i]);
     }
     for (const k of ['wrongOrder', 'hints', 'peeks'] as const)
       run.events[k] = Math.max(0, Math.trunc(Number(s.events?.[k]) || 0));
