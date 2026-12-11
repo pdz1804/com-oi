@@ -374,6 +374,27 @@ const BUILD: Record<VesselId, () => Vessel> = {
         over(d, '#7e8488', smoothstep(0.25, 0.5, noise(q * 46, 1, 2)) * 0.35 * smoothstep(1.05, 0.8, q));
       },
     );
+    // steel socket and wooden handle on one axis, rising away from the rim
+    const grip = group(
+      mesh(cyl(0.05, 0.065, 0.36, 18), metal('#8d949b'), [0.14, 0, 0], undefined, [0, 0, -Math.PI / 2]),
+      mesh(
+        geo('panh', () => new THREE.CapsuleGeometry(0.085, 0.95, 8, 22)),
+        mat('#8f5227', {
+          rough: 0.5,
+          coat: 0.45,
+          grain: 26,
+          stretch: [4, 0.35, 4],
+          mottle: 0.75,
+          tint: '#5c3014',
+          relief: 0.1,
+        }),
+        [0.83, 0, 0],
+        undefined,
+        [0, 0, -Math.PI / 2],
+      ),
+    );
+    grip.position.set(1.23, 0.29, 0.36);
+    grip.rotation.set(0, -0.28, 0.2, 'YZX');
     const g = group(
       mesh(
         steel,
@@ -390,22 +411,7 @@ const BUILD: Record<VesselId, () => Vessel> = {
         }),
       ),
       rimRing(1.3, 0.32, 0.018, metal('#8d949b', 0.35)),
-      mesh(
-        geo('panh', () => new THREE.CapsuleGeometry(0.085, 0.95, 8, 22)),
-        mat('#8f5227', {
-          rough: 0.5,
-          coat: 0.45,
-          grain: 26,
-          stretch: [4, 0.35, 4],
-          mottle: 0.75,
-          tint: '#5c3014',
-          relief: 0.1,
-        }),
-        [1.72, 0.5, 0.62],
-        undefined,
-        [0.35, 0, -1.2],
-      ),
-      mesh(cyl(0.05, 0.06, 0.3, 18), metal('#8d949b'), [1.32, 0.34, 0.32], undefined, [0.35, 0, -1.2]),
+      grip,
     );
     return { g, inner: 1.0, y0: 0.05, h: 0.24, station: 'stove', r: 1.4, top: 0.33 };
   },

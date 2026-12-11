@@ -1,5 +1,5 @@
-// Sân khấu 3D: thực đơn xoay, căn bếp, từng bước nấu và món hoàn chỉnh.
-// Chỉ nhận lệnh từ giao diện. Không biết gì về điểm số.
+// The 3D stage: the turning menu, the kitchen, every cooking step and the finished dish.
+// It only takes orders from the UI and knows nothing about scores.
 import * as THREE from 'three';
 import type { Dish, Check, Fx, Gesture, Num, Step } from '../data/types.ts';
 import { makeHero } from './dishes.ts';
@@ -66,7 +66,7 @@ const WHITE = new THREE.Color('#ffffff');
 
 const isTime = (u: string) => ['giây', 'phút', 'giờ'].includes(u);
 const col = (a: string | THREE.Color) => new THREE.Color(a);
-/** Màu ba chặng theo dấu hiệu 0 → 50 → 100. */
+/** Three colours that follow the cue at 0, 50 and 100. */
 const three3 = (c: [string, string, string], v: number) =>
   v < 50 ? col(c[0]).lerp(col(c[1]), clamp(v / 50)) : col(c[1]).lerp(col(c[2]), clamp((v - 50) / 50));
 
@@ -84,7 +84,7 @@ export class Stage {
   private W = 1;
   private H = 1;
   private frame: Frame = { x: 0, y: 0, w: 1, h: 1 };
-  private view = V(); // khung trống dành cho vật chính
+  private view = V(); // free area kept for the main subject
   private mode: 'menu' | 'cook' = 'menu';
   private camT = { p: V(), w: 3.4, h: 2.6, el: 0.7, az: 0 };
   private camC = { p: V(), d: 14, el: 0.7, az: 0, ox: 0, oy: 0 };
@@ -172,7 +172,7 @@ export class Stage {
       this.kit.sun.target,
       this.kit.fill,
       this.kit.glow,
-    ); // đèn luôn ở ngoài cùng: số đèn đổi là mọi shader phải dựng lại
+    ); // lights stay at the top level: a changed light count makes every shader compile again
     this.shadowFloor = mesh(
       new THREE.PlaneGeometry(60, 60).rotateX(-Math.PI / 2),
       new THREE.ShadowMaterial({ opacity: 0.34 }),
@@ -209,7 +209,8 @@ export class Stage {
       passive: true,
     });
     document.addEventListener('visibilitychange', () => {
-      document.hidden ? this.stop() : this.start();
+      if (document.hidden) this.stop();
+      else this.start();
     });
     this.resize();
     this.setMode('menu');
@@ -239,7 +240,7 @@ export class Stage {
     this.cam.aspect = this.W / this.H;
     this.snap = true;
   }
-  /** Phần màn hình không bị giao diện che: vật chính luôn nằm gọn trong đó. */
+  /** The part of the screen the UI does not cover: the main subject always fits inside it. */
   setFrame(f: Frame) {
     if (this.frame.w <= 1) this.snap = true;
     const moved =
@@ -256,12 +257,12 @@ export class Stage {
     return { x: ((v.x + 1) / 2) * this.W, y: ((1 - v.y) / 2) * this.H };
   }
 
-  // ---- Dựng shader trước để không khựng lúc chơi ----
+  // ---- Compile shaders early so that play never stutters ----
   private keep: THREE.Object3D[] = [];
   private async warm(o: THREE.Object3D) {
     await this.r.compileAsync(o, this.cam, this.s);
   }
-  /** Trước khi mở màn: món đầu tiên. Sau đó chạy nền: căn bếp, rồi từng món theo thứ tự gần món đang xem. */
+  /** Before the curtain: the first dish. Then in the background: the kitchen, then the dishes nearest to the one on show. */
   async ready() {
     if (this.ok) {
       await this.warm(this.s);
@@ -299,7 +300,7 @@ export class Stage {
     for (const t of [knife, ladle, spatula, whisk, spoonThin]) await once(t.name || String(t), t);
   }
 
-  // ---- Thực đơn và món hoàn chỉnh ----
+  // ---- Menu and finished dish ----
   private heroOf(id: string) {
     let h = this.heroes.get(id);
     if (!h) {
@@ -363,7 +364,7 @@ export class Stage {
       });
       ring.add(q);
       return {
-        o: q as THREE.Object3D,
+        o: q,
         a: (i / floats.length) * TAU + 0.35 + r() * 0.3,
         y: 0.55 + r() * 1.15,
         r: 1.95 + r() * 0.35,
@@ -382,7 +383,7 @@ export class Stage {
     this.yaw += dx * 0.009;
     this.spinning = false;
   }
-  /** Chụp ảnh nhỏ của món, nền trong suốt. Dùng lúc tạo ảnh cho thực đơn. */
+  /** Render a small transparent picture of a dish. Used to make the menu thumbnails. */
   thumb(id: string, size = 320): string {
     const t = new THREE.WebGLRenderer({ antialias: true, alpha: true, preserveDrawingBuffer: true });
     t.setSize(size, size);
@@ -414,7 +415,7 @@ export class Stage {
     return u;
   }
 
-  // ---- Một bước nấu ----
+  // ---- One cooking step ----
   private clearStep() {
     for (const f of this.foods) {
       f.mats.forEach((m) => m.m.dispose());
@@ -662,7 +663,7 @@ export class Stage {
       }
   }
 
-  /** Bắt đầu một lần chấm: dọn dụng cụ cũ, đưa dụng cụ mới vào. */
+  /** Start a check: clear the old tool and bring in the new one. */
   beginCheck(c: Check, j: number) {
     if (!this.ok || !this.step) return;
     this.clearSource();
@@ -714,7 +715,7 @@ export class Stage {
     this.steam.amount = level * 0.16;
     this.lapse = 0;
   }
-  /** Nồi đang trên bếp ở các bước hẹn giờ, canh dấu hiệu. */
+  /** The pot on the stove for steps that are timed or watched. */
   simmer(level = 0.5) {
     if (!this.fx?.hot) return;
     this.heatTo = level;
@@ -740,7 +741,7 @@ export class Stage {
     v.g.add(gr);
     this.src = { o, stream, grains: gr, kind, on: 0, pour: false, top };
   }
-  /** Đang đong: frac là phần so với lượng chuẩn. */
+  /** Measuring: frac is the share of the target amount. */
   measure(c: Num, frac: number, pouring: boolean) {
     if (!this.ok || !this.vessel) return;
     if (this.src) this.src.pour = pouring;
@@ -757,7 +758,7 @@ export class Stage {
       this.lvlTo = (this.fx!.lvl ?? 0.5) * (0.35 + 0.65 * clamp((k + Math.min(1.35, frac)) / nums.length, 0, 1.25));
   }
   time(v: number, target: number, p: number) {
-    // p: 0-1 phần đã tua, v: giá trị người chơi đặt
+    // p: how much of the fast-forward has passed, 0 to 1. v: the value the player set
     if (!this.ok || !this.fx) return;
     this.lapse = Math.sin(clamp(p) * Math.PI);
     const at = clamp((v * p) / target, 0, 2) * 50;
@@ -817,7 +818,7 @@ export class Stage {
     return { o: q, g, a: 0, lift: 0, p: 0, vis: 0 };
   }
   private needle = 0;
-  /** Đưa dụng cụ vào tay. Gọi sau khi người chơi đã chọn cách làm, để dụng cụ không lộ đáp án. */
+  /** Put the tool in hand. Called after the player has chosen a method, so the tool never gives away the answer. */
   openTool(g: Gesture) {
     if (!this.ok || !this.vessel) return;
     if (this.tool) drop(this.tool.o);
@@ -841,10 +842,10 @@ export class Stage {
     else this.tool = { o: group(), g, a: 0, lift: 0, p: 0, vis: 0 };
     if (g === 'wash') {
       const s = mesh(cyl(0.07, 0.05, 2.6, 14), mat('#cfeef8', { rough: 0.05, coat: 1, opacity: 0.6 }));
-      s.position.set(0, this.vessel!.top + 1.1, -0.1);
+      s.position.set(0, this.vessel.top + 1.1, -0.1);
       this.tool.o = group(s);
       this.tool.o.scale.setScalar(0.001);
-      this.vessel!.g.add(this.tool.o);
+      this.vessel.g.add(this.tool.o);
     }
   }
   gesture(p: number, moving: boolean) {
@@ -861,7 +862,7 @@ export class Stage {
     if (this.tool.g === 'chop' && d > 0) this.tool.lift = 1;
   }
 
-  // ---- Khay chọn nguyên liệu ----
+  // ---- Ingredient tray ----
   tray(names: string[]) {
     if (!this.ok) return;
     if (this.mode !== 'cook') this.setMode('cook');
@@ -872,7 +873,7 @@ export class Stage {
         plate = mesh(
           geo('tplate', () => new THREE.CylinderGeometry(0.66, 0.6, 0.06, 48)),
           glaze('#ffffff'),
-        ) as THREE.Mesh;
+        );
       plate.scale.setScalar(0.001);
       this.root.add(o, plate);
       o.scale.setScalar(0.001);
@@ -953,7 +954,7 @@ export class Stage {
     this.tickConf(dt);
     this.onTick?.(dt);
     this.r.render(this.s, this.cam);
-    // Máy yếu thì giảm độ phân giải thay vì giật.
+    // On a slow machine, lower the resolution instead of stuttering.
     if (dt > 0.028) this.slow += dt;
     else this.slow = Math.max(0, this.slow - dt * 0.5);
     if (this.slow > 2.5 && this.pixelMax > 1) {
@@ -987,7 +988,10 @@ export class Stage {
         f.o.rotation.set(Math.sin(t * 0.5 + i) * 0.25, t * 0.25 + i, Math.cos(t * 0.4 + i) * 0.2);
         const q2 = this.project(this.tmp.position.copy(f.o.position)),
           b = this.frame,
-          clear = q2.y > b.y + 26 && q2.x > b.x + 26 && q2.x < b.x + b.w - 20 ? 1 : 0;
+          // As the camera sees it: an ingredient drifting across the dish would look like part of it.
+          up = f.o.position.y * Math.cos(this.camT.el) - f.o.position.z * Math.sin(this.camT.el),
+          overDish = Math.hypot(f.o.position.x / 1.75, (up - 0.25) / 1.15) < 1,
+          clear = !overDish && q2.y > b.y + 44 && q2.x > b.x + 26 && q2.x < b.x + b.w - 20 ? 1 : 0;
         f.v += (clear - f.v) * k(7);
         f.o.scale.setScalar(Math.max(0.001, f.s * o2 * f.v));
       });
@@ -1250,7 +1254,7 @@ export class Stage {
       q.o.position.set(0.02, v.top + 0.1 + (1 - Math.min(1, q.p * 2)) * 0.8, -0.3);
       q.o.rotation.set(0.35, 0, -0.3);
       (q.o.children[0]!.userData.hand as THREE.Object3D).rotation.z = 1.08 - this.needle * 0.0375;
-    } // vạch xanh trùng khoảng 40-64 của thang chấm
+    } // the green band matches 40 to 64 on the scoring scale
     else if (q.g === 'wash') {
       q.o.scale.setScalar(q.lift ? 1 : 0.001);
     }
@@ -1304,7 +1308,7 @@ export class Stage {
     if (c.every((p) => p.l <= 0)) this.confP = [];
   }
 }
-/** Bán kính mặt nước ở độ cao y trong từng loại đồ đựng. */
+/** Radius of the liquid surface at height y, for each kind of vessel. */
 function rimAt(id: Fx['v'], v: Vessel, y: number) {
   const f = clamp((y - v.y0) / v.h);
   return id === 'pot'

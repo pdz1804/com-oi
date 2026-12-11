@@ -1,4 +1,4 @@
-/* Giao diện "đồ sắt tráng men": mặt trắng, viền lam, đỏ ớt và vàng nghệ. */
+/* The "enamelware" look: white face, blue rim, chilli red and turmeric yellow. */
 :root {
   --men: #fdfcf4;
   --men2: #eef1ea;
@@ -118,7 +118,7 @@ html:not(.mo-man) #san-khau {
   display: none;
 }
 
-/* ---- Nút ---- */
+/* ---- Buttons ---- */
 .nut {
   --n: var(--men);
   --d: #c9cfc4;
@@ -202,14 +202,13 @@ html:not(.mo-man) #san-khau {
   padding-inline: 44px;
 }
 
-/* ---- Thực đơn ---- */
+/* ---- Menu ---- */
 .thuc-don {
   color: var(--ink);
   display: grid;
-  grid-template: 'dau dau' auto 'ten khung' minmax(0, 1.15fr) 'lam khung' minmax(0, 1fr) 'chon chon' auto / minmax(
-      340px,
-      40%
-    ) 1fr;
+  grid-template:
+    'dau dau' auto 'ten khung' minmax(min-content, 1.15fr) 'lam khung' minmax(min-content, 1fr) 'chon chon' auto /
+    minmax(340px, 40%) 1fr;
   padding: calc(16px + var(--t)) calc(24px + var(--r)) calc(10px + var(--b)) calc(24px + var(--l));
   transition: color 0.4s;
 }
@@ -490,7 +489,7 @@ html:not(.mo-man) #san-khau {
   color: inherit;
   font-size: 13px;
   padding: 4px 56px 0 0;
-} /* chừa góc phải cho nút nổi của trang chứa */
+} /* leave the right corner free for the host page's floating button */
 .khong-3d .khung {
   background: center / contain no-repeat;
 }
@@ -508,7 +507,7 @@ claude-share {
   }
 }
 
-/* ---- Đang nấu ---- */
+/* ---- Cooking ---- */
 .nau {
   display: grid;
   grid-template: 'dau' auto 'khung' minmax(0, 1fr) 'bang' auto / 100%;
@@ -1044,7 +1043,7 @@ claude-share {
   }
 }
 
-/* ---- Hộp thoại ---- */
+/* ---- Dialogs ---- */
 dialog.to {
   border: 0;
   padding: 28px 32px 32px;
@@ -1240,7 +1239,7 @@ dialog.to::backdrop {
   accent-color: var(--lam);
 }
 
-/* ---- Kết quả ---- */
+/* ---- Result ---- */
 .ket-qua {
   display: grid;
   grid-template-columns: 1fr minmax(400px, 500px);
@@ -1354,7 +1353,7 @@ footer {
   text-align: center;
 }
 
-/* ---- Sổ bếp ---- */
+/* ---- Kitchen log ---- */
 dialog.so-bep {
   width: min(900px, calc(100vw - 24px));
 }
@@ -1484,7 +1483,7 @@ i.thi {
   margin-top: 20px;
 }
 
-/* Máy tính: bếp chiếm phần lớn, bảng điều khiển đứng bên phải */
+/* Desktop: the kitchen takes most of the screen, the control panel stands on the right */
 @media (min-width: 1000px) {
   .nau {
     grid-template: 'dau dau' auto 'khung bang' minmax(0, 1fr) / minmax(0, 1fr) 420px;
@@ -1540,7 +1539,7 @@ i.thi {
     left: calc((100vw - 440px) / 2);
   }
 }
-/* ---- Điện thoại ---- */
+/* ---- Phone ---- */
 @media (max-width: 759px) {
   .thuc-don {
     grid-template: 'dau' auto 'ten' auto 'khung' minmax(120px, 1fr) 'lam' auto 'chon' auto / 100%;
@@ -1601,8 +1600,10 @@ i.thi {
   }
   .mui {
     position: static;
-    grid-area: lam;
-    align-self: start;
+    z-index: 1;
+    grid-area: khung;
+    align-self: end;
+    margin-bottom: 14px;
     width: 44px;
     min-height: 44px;
   }
@@ -1639,6 +1640,7 @@ i.thi {
   }
   .chon footer {
     font-size: 11px;
+    white-space: nowrap;
   }
   .nau {
     padding: calc(8px + var(--t)) 8px calc(8px + var(--b));
@@ -1841,7 +1843,24 @@ i.thi {
     display: block;
   }
 }
-/* Màn thấp nằm ngang: bảng điều khiển đứng bên phải */
+/* Small laptops: the browser's own bars leave about 630 px */
+@media (min-width: 760px) and (max-height: 720px) {
+  .thuc-don .lam {
+    padding-top: 12px;
+    gap: 10px;
+  }
+  .thuc-don .chinh,
+  .thuc-don .lam .vien {
+    min-height: 50px;
+  }
+  .thuc-don .cap {
+    margin-bottom: 12px;
+  }
+  .mon img {
+    height: 56px;
+  }
+}
+/* Short landscape screens: the control panel stands on the right */
 @media (min-width: 760px) and (max-height: 620px) {
   .thuc-don {
     padding-block: calc(8px + var(--t)) calc(4px + var(--b));
