@@ -60,10 +60,14 @@ export async function measure(kitchen: Kitchen, s: Step, c: Num, n: number): Pro
   const verb = ['quả', 'tép', 'cánh', 'cái'].includes(c.unit)
       ? 'Thêm một'
       : c.unit === 'cm'
-        ? 'Giữ để nặn'
-        : ['g', 'mc', 'mcf'].includes(c.unit) && !/nước|mắm|dầu|sữa|me|tương/i.test(c.what)
-          ? 'Giữ để múc'
-          : 'Giữ để rót',
+        ? /viên/i.test(c.what)
+          ? 'Giữ để nặn'
+          : 'Giữ để chỉnh cỡ'
+        : /^(thịt|đồ chua)/i.test(c.what)
+          ? 'Giữ để gắp'
+          : /^mắm /i.test(c.what) || (['g', 'mc', 'mcf'].includes(c.unit) && !/nước|dầu|sữa|me|tương/i.test(c.what))
+            ? 'Giữ để múc'
+            : 'Giữ để rót',
     count = verb === 'Thêm một';
   const pour = h('button', { class: 'nut rot', id: 'rot' }, verb);
   let last = 0;

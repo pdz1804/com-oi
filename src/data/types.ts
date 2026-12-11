@@ -18,6 +18,8 @@ export interface Num {
   target: number;
   ok: Band;
   bad: Band;
+  /** The source only gives a minimum, so waiting longer is never wrong. ok[1] is then just the end of the slider. */
+  atLeast?: true;
   id?: string;
   core?: boolean;
 }
@@ -56,7 +58,7 @@ export interface Act {
 }
 export type Check = Pick | Num | Heat | Cue | Act;
 
-export type Gesture = 'stir' | 'chop' | 'wash' | 'flip' | 'roll' | 'drop' | 'pour' | 'probe';
+export type Gesture = 'stir' | 'chop' | 'wash' | 'flip' | 'roll' | 'drop' | 'pour' | 'probe' | 'spread' | 'dry';
 export type VesselId =
   | 'basin'
   | 'board'
