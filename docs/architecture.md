@@ -116,4 +116,5 @@ flowchart LR
 ```
 
 CodeQL, gitleaks and dependency review run next to CI. To release, raise `version` in `package.json`, write
-`docs/releases/v<version>.md`, merge, then push the tag.
+`docs/releases/v<version>.md`, merge, wait for a green CI run, then push the tag. The release workflow refuses any
+other commit.
