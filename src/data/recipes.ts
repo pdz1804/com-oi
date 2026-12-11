@@ -488,7 +488,7 @@ export const RECIPES: Dish[] = [
       ['Muối, đường (bóp củ cải)', '1 mcf, 2 mcf'],
       ['Nước ngâm chua', '300 ml giấm trắng, 240 ml nước ấm, 120 ml đường'],
       ['Mayonnaise hoặc bơ', 'phết hai mặt'],
-      ['Nước tương', 'vài giọt'],
+      ['Maggi', 'vài giọt'],
       ['Dưa leo, ớt, ngò', '4-6 thanh, 3-4 lát, 1-2 mc mỗi ổ'],
     ],
     hazards: [
@@ -542,8 +542,8 @@ export const RECIPES: Dish[] = [
         2,
         'dong',
         'Ướp thịt',
-        'Thịt thái miếng dày khoảng 1,25 cm. Trộn 3 mc sả băm, hành tím, tỏi, 1½ mc nước mắm, 1½-2 mc đường, hắc xì dầu, tiêu, dầu. Ướp 30 phút ở nhiệt độ phòng, hoặc để tủ lạnh tới 24 giờ.',
-        'Sả phải băm thật nhỏ mới bám vào thịt. Đường và hắc xì dầu cho màu nâu bóng khi nướng.',
+        'Thịt thái miếng dày khoảng 1,25 cm. Trộn 3 mc sả băm, hành tím, tỏi, 1½ mc nước mắm, 1½-2 mc đường, hắc xì dầu, tiêu, dầu. Ướp 30 phút ở nhiệt độ phòng, hoặc để tủ lạnh tới 24 giờ rồi lấy ra khoảng 45 phút trước khi nướng.',
+        'Sả phải băm thật nhỏ mới bám vào thịt.',
         [
           num(5, 'Sả băm', 'mc', 3, [2.5, 3.5], [1, 7]),
           num(5, 'Nước mắm', 'mc', 1.5, [1.25, 2], [0.5, 4]),
@@ -618,7 +618,7 @@ export const RECIPES: Dish[] = [
         7,
         'cho',
         'Phết và ráp bánh',
-        'Phết mayonnaise sát mép cả hai mặt, nhỏ vài giọt nước tương, xếp 90-120 g thịt, 60 ml đồ chua, rồi ớt, dưa leo và ngò.',
+        'Phết mayonnaise sát mép cả hai mặt, nhỏ vài giọt Maggi, xếp 90-120 g thịt, 60 ml đồ chua, rồi ớt, dưa leo và ngò.',
         'Lớp béo phủ kín giữ cho ruột bánh không bị ướt. Rau phải ít nhất bằng phần thịt thì ăn mới không ngấy.',
         [
           act(6, 'Phết sát mép cả hai mặt bánh', ['Phết một vệt ở giữa'], 'spread'),
@@ -913,7 +913,7 @@ export const RECIPES: Dish[] = [
     source:
       'https://www.americastestkitchen.com/recipes/16852-vietnamese-grilled-lemongrass-pork-chops-with-broken-rice',
     tag: 'Sườn ướp sả qua buổi, nướng lửa lớn chỉ vài phút.',
-    note: 'Tác giả dọn sườn với mỡ hành, nước chấm, cà chua và dưa leo. Bì, chả trứng và đồ chua là phần thêm quen thuộc ở quán Sài Gòn. Trang gốc nướng tới 68-71 °C, cao hơn mốc an toàn 63 °C của USDA để thịt quanh xương mềm.',
+    note: 'Tác giả dọn sườn với mỡ hành, nước chấm, cà chua và dưa leo. Bì, chả trứng và đồ chua là phần thêm quen thuộc ở quán Sài Gòn. Trang gốc nướng tới 68-71 °C, cao hơn mốc an toàn 63 °C của USDA.',
     bg: '#4c6b2f',
     ink: '#fff8dd',
     ing: [
@@ -1798,7 +1798,7 @@ export const RECIPES: Dish[] = [
     from: "Helen's Recipes",
     source: 'https://helenrecipes.com/recipe-30-banh-cuon-vietnamese-steamed-rice-rollscrepes/',
     tag: 'Một vá bột, một phút đậy nắp, một lá bánh mỏng trong.',
-    note: 'Tác giả tráng bằng chảo chống dính có nắp thay cho nồi hấp căng vải. Nồi hấp vải thì lá bánh mỏng hơn và chín nhanh hơn. Trang gốc không có công thức nước chấm, bạn dùng món Nước mắm chấm trong game.',
+    note: 'Tác giả tráng bằng chảo chống dính có nắp thay cho nồi hấp căng vải. Trang gốc không có công thức nước chấm, bạn dùng món Nước mắm chấm trong game.',
     bg: '#8fb8a8',
     ink: '#12261f',
     ing: [
@@ -1964,7 +1964,7 @@ export const RECIPES: Dish[] = [
       ['Dầu nóng (vừa chiên đậu)', '1-2 mc'],
       ['Chanh hoặc quất', '1 quả'],
       ['Ớt', 'tùy độ cay'],
-      ['Thịt ba chỉ đã luộc chín', '300 g, tùy chọn'],
+      ['Thịt ba chỉ đã luộc chín', '300 g (trang gốc ghi tùy chọn)'],
       ['Dưa leo', '1 quả'],
       ['Kinh giới, húng', 'ăn kèm'],
       ['Dầu ăn', 'đủ ngập đậu'],
@@ -1976,7 +1976,7 @@ export const RECIPES: Dish[] = [
         'chon',
         'Chọn nguyên liệu',
         'Lấy đậu phụ, mắm tôm, bún, thịt luộc, dưa leo, kinh giới, chanh, ớt và dầu ăn.',
-        'Kinh giới và chanh làm dịu mùi mắm tôm. Thiếu hai thứ này thì mắm rất gắt.',
+        'Đậu, bún và mắm tôm là ba thứ chính. Rau thơm, dưa leo và chanh ăn kèm cho đỡ ngấy.',
         [
           pick(
             12,
@@ -2004,7 +2004,7 @@ export const RECIPES: Dish[] = [
         'lua',
         'Đun dầu',
         'Đổ dầu đủ ngập đậu, đun lửa vừa-lớn tới khoảng 200 °C.',
-        'Dầu đủ nóng thì mặt đậu se lại ngay, trong còn mềm và ít ngấm dầu.',
+        'Dầu đủ nóng thì mặt đậu se lại ngay và ít ngấm dầu.',
         [heat(6, 3), cue(8, 'Dầu', ['Lặng, đầu đũa không sủi', 'Gợn sóng, đầu đũa sủi bọt', 'Bốc khói'])],
         { v: 'pan', liq: '#f3c94c', lvl: 0.5, hot: true, cue: 'oil' },
         [1],
@@ -2045,13 +2045,14 @@ export const RECIPES: Dish[] = [
         'tay',
         'Rưới dầu nóng, đánh mắm',
         'Rưới 1-2 mc dầu nóng vừa chiên đậu vào mắm, vắt 1 quả chanh hoặc quất, khuấy liên tục tới khi sủi bọt.',
-        'Dầu nóng làm mắm dậy mùi và bớt nồng. Chanh gặp mắm khi khuấy nhanh thì bông lên.',
+        'Dầu nóng làm mắm dậy mùi và bớt nồng. Khuấy liên tục cho dầu, chanh và mắm quyện vào nhau.',
         [
           num(6, 'Dầu nóng', 'mc', 1.5, [1, 2], [0.25, 5]),
           cue(12, 'Mặt mắm', ['Phẳng, đặc sệt', 'Sủi bọt, bông nhẹ', null]),
         ],
         { v: 'dip', liq: '#8d6576', lvl: 0.42, cue: 'foam', tint: { on: 'liq', c: ['#8d6576', '#b592a0', '#c3a3ae'] } },
         [3, 4],
+        'Mắm có nước, dầu nóng gặp nước sẽ bắn. Dùng bát chịu nhiệt, rưới từng chút một, đứng lùi ra.',
       ),
       st(
         6,
