@@ -162,6 +162,12 @@ Cooks are as welcome as programmers: if a step would fail in a real kitchen, ple
 [open an issue](https://github.com/pdz1804/com-oi/issues/new/choose). See [CONTRIBUTING.md](CONTRIBUTING.md) and the
 [Code of Conduct](CODE_OF_CONDUCT.md). Report vulnerabilities privately as described in [SECURITY.md](SECURITY.md).
 
+## Acknowledgements
+
+The game was designed and planned with the agent skills of [Game-Anything](https://github.com/HKUDS/Game-Anything) by
+HKUDS (MIT). Its game-design references (MDA, product rules) and its accessibility, audio, art-direction and
+screen-flow skills shaped the rules, the controls and the look. No Game-Anything code ships in the game.
+
 ## License
 
 [MIT](LICENSE) © 2026 Nguyen Quang Phu
