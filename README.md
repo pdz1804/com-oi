@@ -89,13 +89,10 @@ motion.
 
 ## How it works
 
-```mermaid
-flowchart LR
-  DATA["data/<br/>16 recipes"] --> ENGINE["engine/<br/>session, score, progress"]
-  ENGINE <--> UI["ui/<br/>menu, cooking, score sheet"]
-  UI -->|"commands only"| STAGE["scene/<br/>3D stage"]
-  ENGINE <--> SAVE[("localStorage")]
-```
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/media/diagrams/overview-dark.svg">
+  <img src="docs/media/diagrams/overview.svg" alt="data/ hands 16 recipes to engine/; engine/ and ui/ exchange choices and points; ui/ sends only commands to scene/, which never sees points; engine/ saves and loads progress in localStorage" width="930">
+</picture>
 
 - **The rules know nothing about the screen.** `engine/` is plain TypeScript with no DOM and no three.js, so every rule
   is tested in milliseconds.
@@ -164,6 +161,12 @@ store. On any other site that code does nothing.)
 Cooks are as welcome as programmers: if a step would fail in a real kitchen, please
 [open an issue](https://github.com/pdz1804/com-oi/issues/new/choose). See [CONTRIBUTING.md](CONTRIBUTING.md) and the
 [Code of Conduct](CODE_OF_CONDUCT.md). Report vulnerabilities privately as described in [SECURITY.md](SECURITY.md).
+
+## Acknowledgements
+
+The game was designed and planned with the agent skills of [Game-Anything](https://github.com/HKUDS/Game-Anything) by
+HKUDS (MIT). Its game-design references (MDA, product rules) and its accessibility, audio, art-direction and
+screen-flow skills shaped the rules, the controls and the look. No Game-Anything code ships in the game.
 
 ## License
 

@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" class="dg" viewBox="0 0 840 724" width="840" height="724" role="img">
+<defs>
+<marker id="ma" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto" markerUnits="userSpaceOnUse"><path d="M0,0 L10,4 L0,8 z" fill="#7ea8f5"/></marker>
+<marker id="mq" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto" markerUnits="userSpaceOnUse"><path d="M0,0 L10,4 L0,8 z" fill="#9aa4b0"/></marker>
+</defs>
+<rect width="840" height="724" fill="#0d1117"/>
+<text x="50" y="44" font-family="'Segoe UI', 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="15" font-weight="700" text-anchor="start" fill="#a2acb8">Every push and pull request</text>
+<text x="510" y="44" font-family="'Segoe UI', 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="15" font-weight="700" text-anchor="start" fill="#a2acb8">Tag a release</text>
+<rect class="node" x="50" y="66" width="280" height="84" rx="12" fill="#1c2128" stroke="#a2acb8" stroke-width="1.6"/>
+<rect x="64" y="80" width="30" height="30" rx="8" fill="#a2acb8"/>
+<path d="M75,88 l10,7 l-10,7 z" fill="none" stroke="#161b22" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="104" y="101" font-family="'Segoe UI', 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="17" font-weight="700" text-anchor="start" fill="#e6edf3">push or PR</text>
+<text x="66" y="132" font-family="'Segoe UI', 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="14" font-weight="400" text-anchor="start" fill="#a2acb8">to main</text>
+<rect class="node" x="50" y="200" width="280" height="140" rx="12" fill="#152241" stroke="#7ea8f5" stroke-width="1.6"/>
+<rect x="64" y="214" width="30" height="30" rx="8" fill="#7ea8f5"/>
+<circle cx="79" cy="229" r="8" fill="none" stroke="#161b22" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M75,229 l3,3 l5,-6" fill="none" stroke="#161b22" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="104" y="235" font-family="'Segoe UI', 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="17" font-weight="700" text-anchor="start" fill="#e6edf3">CI</text>
+<text x="66" y="266" font-family="'Segoe UI', 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="14" font-weight="400" text-anchor="start" fill="#a2acb8">format, lint, types,</text>
+<text x="66" y="286" font-family="'Segoe UI', 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="14" font-weight="400" text-anchor="start" fill="#a2acb8">unit tests, end-to-end, build;</text>
+<text x="66" y="306" font-family="'Segoe UI', 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="14" font-weight="400" text-anchor="start" fill="#a2acb8">next to it: CodeQL, gitleaks,</text>
+<text x="66" y="326" font-family="'Segoe UI', 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="14" font-weight="400" text-anchor="start" fill="#a2acb8">dependency review</text>
+<rect class="node" x="50" y="390" width="280" height="120" rx="12" fill="#132a1a" stroke="#6fc373" stroke-width="1.6"/>
+<rect x="64" y="404" width="30" height="30" rx="8" fill="#6fc373"/>
+<circle cx="79" cy="419" r="8" fill="none" stroke="#161b22" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M71,419 h16 M79,411 q-6,8 0,16 q6,-8 0,-16" fill="none" stroke="#161b22" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="104" y="425" font-family="'Segoe UI', 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="17" font-weight="700" text-anchor="start" fill="#e6edf3">Deploy</text>
+<text x="66" y="456" font-family="'Segoe UI', 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="14" font-weight="400" text-anchor="start" fill="#a2acb8">GitHub Pages, after a</text>
+<text x="66" y="476" font-family="'Segoe UI', 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="14" font-weight="400" text-anchor="start" fill="#a2acb8">green CI run on main</text>
+<rect class="node" x="50" y="560" width="280" height="100" rx="12" fill="#132a1a" stroke="#6fc373" stroke-width="1.6"/>
+<rect x="64" y="574" width="30" height="30" rx="8" fill="#6fc373"/>
+<circle cx="77" cy="587" r="6" fill="none" stroke="#161b22" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M81.5,591.5 l5,5" fill="none" stroke="#161b22" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="104" y="595" font-family="'Segoe UI', 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="17" font-weight="700" text-anchor="start" fill="#e6edf3">Smoke test</text>
+<text x="66" y="626" font-family="'Segoe UI', 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="14" font-weight="400" text-anchor="start" fill="#a2acb8">live files = built files</text>
+<path class="edge" d="M190,150 V198" fill="none" stroke="#7ea8f5" stroke-width="2" marker-end="url(#ma)"/>
+<path class="edge" d="M190,340 V388" fill="none" stroke="#7ea8f5" stroke-width="2" marker-end="url(#ma)"/>
+<text class="el" x="202" y="369" font-family="'Segoe UI', 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="13.5" font-weight="500" text-anchor="start" fill="#a2acb8">green on main</text>
+<path class="edge" d="M190,510 V558" fill="none" stroke="#7ea8f5" stroke-width="2" marker-end="url(#ma)"/>
+<rect class="node" x="510" y="66" width="280" height="104" rx="12" fill="#2b2210" stroke="#f2b632" stroke-width="1.6"/>
+<rect x="524" y="80" width="30" height="30" rx="8" fill="#f2b632"/>
+<path d="M531,88 h9 l7,7 l-8,8 l-8,-8 z" fill="none" stroke="#161b22" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="535" cy="92" r="1.2" fill="#161b22"/>
+<text x="564" y="101" font-family="'Segoe UI', 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="17" font-weight="700" text-anchor="start" fill="#e6edf3">tag v*</text>
+<text x="526" y="132" font-family="'Segoe UI', 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="14" font-weight="400" text-anchor="start" fill="#a2acb8">after the version bump</text>
+<text x="526" y="152" font-family="'Segoe UI', 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="14" font-weight="400" text-anchor="start" fill="#a2acb8">and the release notes</text>
+<rect class="node" x="510" y="200" width="280" height="140" rx="12" fill="#2b2210" stroke="#f2b632" stroke-width="1.6"/>
+<rect x="524" y="214" width="30" height="30" rx="8" fill="#f2b632"/>
+<circle cx="539" cy="229" r="4" fill="none" stroke="#161b22" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M539,220 v3 M539,235 v3 M530,229 h3 M545,229 h3 M533,223 l2,2 M543,233 l2,2 M545,223 l-2,2 M533,235 l2,-2" fill="none" stroke="#161b22" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="564" y="235" font-family="'Segoe UI', 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="17" font-weight="700" text-anchor="start" fill="#e6edf3">Release checks</text>
+<text x="526" y="266" font-family="'Segoe UI', 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="14" font-weight="400" text-anchor="start" fill="#a2acb8">CI passed on main</text>
+<text x="526" y="286" font-family="'Segoe UI', 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="14" font-weight="400" text-anchor="start" fill="#a2acb8">for this commit?</text>
+<text x="526" y="306" font-family="'Segoe UI', 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="14" font-weight="400" text-anchor="start" fill="#a2acb8">tag = package.json version?</text>
+<text x="526" y="326" font-family="'Segoe UI', 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="14" font-weight="400" text-anchor="start" fill="#a2acb8">pnpm check</text>
+<rect class="node" x="510" y="390" width="280" height="120" rx="12" fill="#2b2210" stroke="#f2b632" stroke-width="1.6"/>
+<rect x="524" y="404" width="30" height="30" rx="8" fill="#f2b632"/>
+<path d="M531,415 h16 v11 h-16 z M533,411 h12 l2,4 h-16 z M537,419 h4" fill="none" stroke="#161b22" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="564" y="425" font-family="'Segoe UI', 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="17" font-weight="700" text-anchor="start" fill="#e6edf3">GitHub release</text>
+<text x="526" y="456" font-family="'Segoe UI', 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="14" font-weight="400" text-anchor="start" fill="#a2acb8">notes from docs/releases/</text>
+<text x="526" y="476" font-family="'Segoe UI', 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="14" font-weight="400" text-anchor="start" fill="#a2acb8">+ the game as a zip</text>
+<rect class="node" x="510" y="560" width="280" height="100" rx="12" fill="#2a2312" stroke="#a8842f" stroke-width="1.2"/>
+<text x="650" y="600" font-family="'Segoe UI', 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="15" font-weight="700" text-anchor="middle" fill="#e6edf3">Any check fails:</text>
+<text x="650" y="624" font-family="'Segoe UI', 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="14" font-weight="400" text-anchor="middle" fill="#a2acb8">no release, nothing is published.</text>
+<path class="edge" d="M650,170 V198" fill="none" stroke="#7ea8f5" stroke-width="2" marker-end="url(#ma)"/>
+<path class="edge" d="M650,340 V388" fill="none" stroke="#7ea8f5" stroke-width="2" marker-end="url(#ma)"/>
+<text class="el" x="662" y="369" font-family="'Segoe UI', 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="13.5" font-weight="500" text-anchor="start" fill="#a2acb8">all pass</text>
+<path class="edge" d="M330,270 H508" fill="none" stroke="#9aa4b0" stroke-width="2" stroke-dasharray="6 5" marker-end="url(#mq)"/>
+<text class="el" x="420" y="260" font-family="'Segoe UI', 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="13.5" font-weight="500" text-anchor="middle" fill="#a2acb8">needs green CI</text>
+<text x="50" y="706" font-family="'Segoe UI', 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="14" font-weight="400" text-anchor="start" fill="#a2acb8">Solid arrows: what starts what. Dashed: a check on an earlier result.</text>
+</svg>
