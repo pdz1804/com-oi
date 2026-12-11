@@ -1,0 +1,10 @@
+node_modules/
+web-build/
+coverage/
+test-results/
+playwright-report/
+.claude/
+*.log
+.DS_Store
+Thumbs.db
+*.blend1
