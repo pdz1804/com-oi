@@ -4,7 +4,15 @@ import { flesh, group, scatter, TAU, type Place } from '../kit.ts';
 import { noise, smoothstep } from '../noise.ts';
 import { ball, chunk, over, puck, sculpt, ink } from '../sculpt.ts';
 import { peanut, peppercorn } from './staples.ts';
-import { carrotCoin, cucumberCoin, kohlrabiCoin, okraCoin, pineapplePiece, tomatoWedge } from './vegetables.ts';
+import {
+  carrotCoin,
+  cucumberCoin,
+  kohlrabiCoin,
+  okraCoin,
+  pineapplePiece,
+  tomatoSlice,
+  tomatoWedge,
+} from './vegetables.ts';
 
 const juicy = (o: Parameters<typeof flesh>[0] = {}) =>
   flesh({ rough: 0.24, coat: 0.65, soft: 0.8, grain: 40, relief: 0.06, mottle: 0.12, ...o });
@@ -17,6 +25,18 @@ export const strew =
     const a = r() * TAU;
     const q = Math.sqrt(r());
     t.position.set(Math.cos(a) * q * R, y + r() * h + dome * Math.sqrt(1 - q * q * 0.96), Math.sin(a) * q * R);
+    t.rotation.set((r() - 0.5) * tilt, r() * TAU, (r() - 0.5) * tilt);
+    t.scale.setScalar(size[0] + r() * (size[1] - size[0]));
+  };
+
+/** An even, domed pile of n copies: no hole in the middle, whatever the seed. */
+export const mounded =
+  (n: number, R: number, h: number, o: { tilt?: number; size?: [number, number] } = {}): Place =>
+  (i, t, r) => {
+    const { tilt = 0.8, size = [0.85, 1.2] } = o;
+    const a = i * 2.39996;
+    const q = Math.sqrt((i + 0.5) / n);
+    t.position.set(Math.cos(a) * q * R, 0.025 + h * (1 - q * q) * (0.35 + r() * 0.65), Math.sin(a) * q * R);
     t.rotation.set((r() - 0.5) * tilt, r() * TAU, (r() - 0.5) * tilt);
     t.scale.setScalar(size[0] + r() * (size[1] - size[0]));
   };
@@ -95,8 +115,14 @@ const stick = (key: string, c: string, light: string) =>
     over(d, light, smoothstep(-0.1, 0.5, noise(p.x * 6, p.y * 40, p.z * 40)) * 0.7);
     p.y += Math.sin(p.x * 7) * 0.014;
   });
-export const sticks = (k: 'ginger' | 'carrot', n: number, place: Place, seed = 3): THREE.InstancedMesh =>
-  scatter(k === 'ginger' ? stick(k, '#e2bb63', '#f6dfa0') : stick(k, '#e8741a', '#f9a94a'), juicy(), n, place, seed);
+const STICK = {
+  ginger: ['#e2bb63', '#f6dfa0'],
+  carrot: ['#e8741a', '#f9a94a'],
+  daikon: ['#f3f2e2', '#ffffff'],
+  cucumber: ['#cfe39a', '#f2f6d4'],
+} as const;
+export const sticks = (k: keyof typeof STICK, n: number, place: Place, seed = 3): THREE.InstancedMesh =>
+  scatter(stick(k, STICK[k][0], STICK[k][1]), juicy(), n, place, seed);
 
 const of = (o: THREE.Mesh, n: number, place: Place, seed: number) =>
   scatter(o.geometry, o.material as THREE.Material, n, place, seed);
@@ -107,6 +133,8 @@ export const coins = (
   seed = 5,
 ): THREE.InstancedMesh =>
   of({ carrot: carrotCoin, kohlrabi: kohlrabiCoin, cucumber: cucumberCoin, okra: okraCoin }[k](), n, place, seed);
+export const tomatoSlices = (n: number, place: Place, seed = 5): THREE.InstancedMesh =>
+  of(tomatoSlice(), n, place, seed);
 export const wedges = (k: 'tomato' | 'pineapple', n: number, place: Place, seed = 5): THREE.InstancedMesh =>
   of(k === 'tomato' ? tomatoWedge() : pineapplePiece(), n, place, seed);
 

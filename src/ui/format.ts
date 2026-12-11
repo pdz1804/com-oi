@@ -29,6 +29,7 @@ export function stepOf(c: Num): number {
 }
 /** Largest value on offer: goes past the right range without giving it away. */
 export function maxOf(c: Num): number {
+  if (c.atLeast) return c.ok[1];
   const s = stepOf(c),
     m = Math.min(c.bad[1], c.ok[1] * 2.6);
   return Math.max(Math.ceil(m / s) * s, c.ok[1] + s * 2);
@@ -74,6 +75,7 @@ export function goal(c: Check): string {
     case 'pick':
       return `đủ ${c.need.length} món, không thừa`;
     case 'num':
+      if (c.atLeast) return `ít nhất ${num(c.ok[0], c.unit)} ${c.unit}`;
       return c.ok[0] === c.ok[1]
         ? `${num(c.target, c.unit)} ${c.unit}`
         : `${num(c.ok[0], c.unit)}-${num(c.ok[1], c.unit)} ${c.unit}`;

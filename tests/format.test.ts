@@ -11,7 +11,10 @@ describe('measuring and display', () => {
         it(`${d.id}: ${c.what} can reach the exact target`, () => {
           const s = stepOf(c);
           expect(snap(c.target, s)).toBe(c.target);
-          expect(maxOf(c)).toBeGreaterThan(c.ok[1]);
+          if (c.atLeast) {
+            expect(maxOf(c)).toBe(c.ok[1]);
+            expect(goal(c)).toMatch(/^ít nhất/);
+          } else expect(maxOf(c)).toBeGreaterThan(c.ok[1]);
           let hits = 0;
           for (let v = 0; v <= maxOf(c) + 1e-9; v = snap(v + s, s)) if (lossOf(c, v) === 0) hits++;
           expect(hits).toBeGreaterThan(0);

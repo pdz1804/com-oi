@@ -7,12 +7,14 @@ import {
   glass,
   glaze,
   group,
+  liquid,
   lathe,
   latheSharp,
   mat,
   mesh,
   rng,
   scatter,
+  sphere,
   TAU,
   tex,
   torus,
@@ -21,11 +23,14 @@ import {
 } from '../kit.ts';
 import { fbm, noise, ridge, smoothstep } from '../noise.ts';
 import { ball, chunk, over, puck, sculpt, ink } from '../sculpt.ts';
+import { riceMound } from './doughs.ts';
+import { chiliCoins, strew } from './garnish.ts';
+import { annattoSeeds, chiliFlakes, mincedLemongrass } from './larder.ts';
 import { palmSugar, peppercorn } from './staples.ts';
 
 // ---- Printed labels ----
 
-type Emblem = 'fish' | 'drop' | 'leaf' | 'cup' | 'cow' | 'nut' | 'star' | 'grain' | 'palm';
+type Emblem = 'fish' | 'shrimp' | 'drop' | 'leaf' | 'cup' | 'cow' | 'nut' | 'star' | 'grain' | 'palm';
 function emblem(g: CanvasRenderingContext2D, k: Emblem, x: number, y: number, s: number): void {
   g.save();
   g.translate(x, y);
@@ -37,6 +42,14 @@ function emblem(g: CanvasRenderingContext2D, k: Emblem, x: number, y: number, s:
       g.moveTo(0.42, 0);
       g.lineTo(0.95, -0.34);
       g.lineTo(0.95, 0.34);
+      break;
+    case 'shrimp':
+      // a curled body with a fanned tail
+      g.arc(0, 0, 0.72, -2.5, 1.5);
+      g.lineTo(-0.34, 0.92);
+      g.lineTo(-0.3, 0.42);
+      g.arc(0, 0, 0.3, 1.5, -2.5, true);
+      g.closePath();
       break;
     case 'drop':
       g.moveTo(0, -0.8);
@@ -531,6 +544,45 @@ const coffee = (c: string, light: string, seed: number) =>
     ),
   );
 
+/** Loose bits heaped over a pile in an enamel dish. */
+const heaped = (key: string, look: Pile, bits: (place: ReturnType<typeof strew>) => THREE.Object3D): THREE.Group =>
+  group(enamelDish(), pile(key, look), bits(strew(0.33, 0.1, { dome: 0.2, h: 0.03, tilt: 1.6, size: [0.8, 1.3] })));
+const annatto = () =>
+  heaped('annatto', { c: '#8f2a16', light: '#b8482a', dark: '#4a120a', grain: 30, relief: 0.4, h: 0.4 }, (p) =>
+    annattoSeeds(230, p),
+  );
+const driedChili = () =>
+  heaped('chiliflakes', { c: '#a3180f', light: '#d0401c', dark: '#560c07', grain: 40, relief: 0.4, h: 0.4 }, (p) =>
+    chiliFlakes(260, p),
+  );
+const lemongrassDish = () =>
+  heaped('lemongrass', { c: '#dcd9aa', light: '#f4f1cc', dark: '#a9ad6c', grain: 40, relief: 0.4, h: 0.4 }, (p) =>
+    mincedLemongrass(260, p),
+  );
+/** Shrimp paste beaten pale and foamy with sugar, lime and hot oil, chilli on top. */
+const shrimpPasteBowl = () => {
+  const l = liquid('#9a7080', 0.4, { rough: 0.5 });
+  l.position.y = 0.2;
+  const foam = scatter(
+    sphere(6),
+    mat('#c8aab4', { rough: 0.3, coat: 0.6 }),
+    70,
+    (_i, o, r) => {
+      const a = r() * TAU;
+      const d = Math.sqrt(r()) * 0.34;
+      o.position.set(Math.cos(a) * d, 0.205, Math.sin(a) * d);
+      o.scale.setScalar(0.008 + r() * r() * 0.02);
+    },
+    4,
+  );
+  return group(enamelDish(), l, foam, chiliCoins(5, 0.2, 0.21, 6));
+};
+const brokenRice = () => {
+  const rice = riceMound(0.37, 0.24, 900, false);
+  rice.position.y = 0.1;
+  return group(enamelDish(), rice);
+};
+
 function rockSugar(): THREE.Group {
   const g = enamelDish();
   const r = rng(5);
@@ -836,6 +888,12 @@ export const PANTRY: Record<string, () => THREE.Group> = {
     jar({ text: 'ĐẬU\nPHỘNG', bg: '#fff0d2', ink: '#8a4b12', accent: '#c8372d', mark: 'nut' }, '#b97a36'),
   'Cà phê hòa tan': () =>
     jar({ text: 'CÀ PHÊ\nHÒA TAN', bg: '#e0cca8', ink: '#4a2614', accent: '#6b3a1e', mark: 'cup' }, '#4a2614'),
+  'Mắm tôm': () =>
+    jar({ text: 'MẮM\nTÔM', bg: '#f3e3ea', ink: '#5a2746', accent: '#7c3a62', mark: 'shrimp' }, '#8d6576'),
+  'Mắm ruốc': () =>
+    jar({ text: 'MẮM\nRUỐC', bg: '#f7dcb4', ink: '#7a2412', accent: '#b3401e', mark: 'shrimp' }, '#7a4636'),
+  Mayonnaise: () =>
+    jar({ text: 'MAYON\nNAISE', bg: '#fdfbf0', ink: '#1f5c8f', accent: '#e8b422', mark: 'drop' }, '#f8efcf'),
   'Sữa đặc': () => can({ text: 'SỮA\nĐẶC', bg: '#1f4fa8', ink: '#ffffff', accent: '#f6c12c', mark: 'cow' }),
   'Nước cốt dừa': () => can({ text: 'CỐT\nDỪA', bg: '#fbfdf8', ink: '#23703a', accent: '#2f8f4e', mark: 'palm' }),
   'Sữa tươi': carton,
@@ -848,6 +906,12 @@ export const PANTRY: Record<string, () => THREE.Group> = {
   'Bột gạo': () => bag({ text: 'BỘT\nGẠO', bg: '#fbf6e9', ink: '#b3261e', accent: '#c62828', mark: 'grain' }),
   'Bột bắp': () => bag({ text: 'BỘT\nBẮP', bg: '#f7df86', ink: '#7a5600', accent: '#a87800', mark: 'grain' }),
   'Bột mì': () => bag({ text: 'BỘT\nMÌ', bg: '#e6d0ab', ink: '#5d4022', accent: '#7a5630', mark: 'grain' }),
+  'Bột năng': () => bag({ text: 'BỘT\nNĂNG', bg: '#e4efe6', ink: '#1f5c3a', accent: '#2f8f4e', mark: 'leaf' }),
+  'Hạt điều màu': annatto,
+  'Ớt khô': driedChili,
+  'Sả băm': lemongrassDish,
+  'Gạo tấm': brokenRice,
+  'Bát mắm tôm': shrimpPasteBowl,
   'Đường phèn': rockSugar,
   'Đường thốt nốt': palmSugarDish,
   'Nước ấm': jug,

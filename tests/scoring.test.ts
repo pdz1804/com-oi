@@ -3,6 +3,7 @@ import { RECIPES } from '../src/data/recipes.ts';
 import type { Dish, Results } from '../src/data/types.ts';
 import { bandShare, lossOf, nextState, RULES, scoreDish, type Score } from '../src/engine/scoring.ts';
 import { needsOf, Session } from '../src/engine/session.ts';
+import { maxOf } from '../src/ui/format.ts';
 
 export const perfect = (d: Dish): Results =>
   d.steps.map((s) =>
@@ -65,6 +66,10 @@ describe.each(RECIPES.map((d) => [d.id, d] as const))('recipe data of %s', (_, d
         expect(nextState('chua-nau', 'thi', x)).toBe('da-thu');
       }
     }
+  });
+  it('never takes points for waiting longer when the source only gives a minimum', () => {
+    for (const c of all)
+      if (c.k === 'num' && c.atLeast) expect([lossOf(c, c.ok[0]), lossOf(c, maxOf(c))], c.what).toEqual([0, 0]);
   });
   it('treats an underdone safety cue as unsafe, always', () => {
     for (const h of d.hazards)

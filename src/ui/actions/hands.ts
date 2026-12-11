@@ -1,4 +1,4 @@
-// Do the work by hand: choose the right method, then stir, chop, wash, flip, roll, drop, pour or probe.
+// Do the work by hand: choose the right method, then stir, chop, wash, flip, roll, drop, pour, spread, dry or probe.
 import type { Act, CheckResult, Step } from '../../data/types.ts';
 import { h } from '../dom.ts';
 import { buzz } from '../sound.ts';
@@ -59,6 +59,8 @@ export async function workByHand(kitchen: Kitchen, s: Step, c: Act, n: number): 
     drop: 'Chạm để thả vào',
     pour: 'Giữ để rót',
     probe: 'Giữ để cắm nhiệt kế',
+    spread: 'Vuốt qua lại để phết',
+    dry: 'Vuốt qua lại để thấm khô',
   };
   let p = 0,
     holding = false,

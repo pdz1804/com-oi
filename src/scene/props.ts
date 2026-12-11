@@ -5,7 +5,31 @@
  */
 import * as THREE from 'three';
 import { driedShrimp, fishSteak, shrimp } from './food/seafood.ts';
-import { saladPlate, scallions, sprigs, tie, waterSpinach } from './food/greens.ts';
+import { chops, beefShank, hockRound, porkRoll, rollSlices, shankSlices, shoulder } from './food/cuts.ts';
+import {
+  dryThickBun,
+  loaf,
+  loafOpen,
+  pressedBun,
+  riceMound,
+  rollFilling,
+  steamedRolls,
+  steamedSheet,
+  tofuBlock,
+  tofuCube,
+  tofuPile,
+} from './food/doughs.ts';
+import { coins, strew, tomatoSlices } from './food/garnish.ts';
+import { saladPlate, scallionBunch, scallions, sprigs, tie, waterSpinach } from './food/greens.ts';
+import {
+  carrotSticks,
+  choppedEar,
+  cucumberSticks,
+  daikonSticks,
+  friedShallots,
+  pickles,
+  woodEar,
+} from './food/larder.ts';
 import {
   boiledSlices,
   brisket,
@@ -36,6 +60,7 @@ import {
   carrot,
   chili,
   cucumber,
+  daikon,
   garlicSet,
   ginger,
   kohlrabi,
@@ -117,6 +142,33 @@ const PROPS: Record<string, () => THREE.Group> = {
     return group(herbs, at(scallions(34, 0.2, 0.02, 4, 0.06), 0.3, 0, 0.2));
   },
 
+  'Hành lá': () => group(scallionBunch(), tie(0.3, 0.2, 0.08, 0.1)),
+  'Ngò rí': () => sprigs('cilantro', 9, 5),
+  'Kinh giới': () => sprigs('balm', 8, 4),
+  'Củ cải trắng': daikon,
+  'Củ cải que': () => daikonSticks(),
+  'Cà rốt que': () => carrotSticks(),
+  'Đồ chua': () => pickles(),
+  'Dưa leo thanh': () => cucumberSticks(),
+  'Dưa leo lát': () => group(coins('cucumber', 9, strew(0.3, 0.05, { h: 0.08, tilt: 0.7, size: [1.1, 1.4] }))),
+  'Cà chua lát': () => group(tomatoSlices(5, strew(0.26, 0.06, { h: 0.1, tilt: 0.6, size: [0.95, 1.1] }))),
+  'Giá đỗ chần': () => sprouts(40, 0.4),
+  'Mộc nhĩ': woodEar,
+  'Mộc nhĩ băm': () => choppedEar(),
+  'Hành phi': () => friedShallots(96, 0.36, 0.2),
+  'Mỡ hành': () => scallions(110, 0.36, 0.03, 4, 0.08),
+
+  'Bắp bò': () => beefShank('raw'),
+  'Bắp bò chín': () => beefShank('done'),
+  'Bắp bò thái': () => shankSlices(),
+  'Giò heo': () => group(at(hockRound('raw', 1), -0.14, 0, -0.1), at(hockRound('raw', 2, 0.3), 0.24, 0.1, 0.2, 1.2)),
+  'Giò heo chín': () => hockRound('done', 1),
+  'Vai heo': () => shoulder('raw'),
+  'Thịt nướng sả': () => shoulder('grilled'),
+  'Sườn cốt lết': () => chops('raw'),
+  'Sườn nướng': () => chops('grilled'),
+  'Chả lụa': porkRoll,
+  'Chả lụa lát': () => rollSlices(),
   'Xương bò': () => group(at(marrowBone(0.36, 1), -0.02, 0, -0.16, 0.12), at(marrowBone(0.3, 2), 0.06, 0, 0.24, 0.75)),
   'Nạm bò': brisket,
   'Nạm thái': cookedBeef,
@@ -153,6 +205,19 @@ const PROPS: Record<string, () => THREE.Group> = {
   'Bánh tráng': ricePaperStack,
   'Bánh tráng ướt': wetRicePaper,
   'Vỏ bánh xèo': () => group(crepe(false)),
+  'Bún sợi to': dryThickBun,
+  'Bánh mì': loaf,
+  'Bánh mì xẻ': loafOpen,
+  'Đậu phụ': tofuBlock,
+  'Đậu phụ miếng': () => group(tofuCube('raw', 0.5, 1)),
+  'Đậu rán': () => tofuPile(),
+  'Bún lá': () => pressedBun(),
+  'Gạo tấm ướt': () => riceMound(1, 0.16, 1900, false),
+  'Cơm tấm nồi': () => riceMound(1, 0.34, 2300, true),
+  'Cơm tấm': () => riceMound(0.48, 0.3, 1100, true),
+  'Lá bánh cuốn': steamedSheet,
+  'Nhân bánh cuốn': () => rollFilling(),
+  'Bánh cuốn': () => steamedRolls(),
   Phin: phin,
   'Đá viên': iceCubes,
   'Hồi quế đinh hương': spices,

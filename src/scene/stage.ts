@@ -27,7 +27,7 @@ import {
   stain,
 } from './kit.ts';
 import { knife, ladle, makeKitchen, spatula, STATION, STOVE_TOP, whisk, type Kitchen } from './kitchen.ts';
-import { pourPot, SOURCE, spoonThin, thermometer } from './hand-tools.ts';
+import { cloth, pourPot, SOURCE, spoonThin, thermometer } from './hand-tools.ts';
 import { kitchenLight, ROOM_LIGHT } from './light-rig.ts';
 import { makeProp } from './props.ts';
 import { isPrepared, makePrepared } from './prepared.ts';
@@ -61,7 +61,45 @@ export interface TrayItem {
 
 /** Vessels whose liquid is a thin broth, and the few liquids in them that are thick all the same. */
 const CLEAR_IN: Fx['v'][] = ['pot', 'soup', 'dip', 'basin'];
-const CLOUDY = ['#5b2a16', '#cdbda4'];
+const CLOUDY = ['#5b2a16', '#cdbda4', '#8d6576', '#f7f3e6'];
+/** Thin sheets that cover the whole vessel and are rolled up around their filling. */
+const SHEETS = ['Bánh tráng ướt', 'Lá bánh cuốn'];
+/** Pieces cut larger than the vessel's share would make them, except on the grill, which has its own size. */
+const SIZE: Record<string, number> = { 'Vai heo': 1.5, 'Sườn cốt lết': 1.6, 'Bánh mì': 1.7 };
+/**
+ * Plated dishes: when the food that names the layout is there, each named food takes its own place: x, z and size in units of the
+ * vessel's inner radius, and the height above its floor.
+ */
+const PLATED: Record<string, Record<string, [x: number, z: number, y: number, s: number]>> = {
+  'Bánh mì xẻ': {
+    'Bánh mì xẻ': [0, 0, 0, 1.75],
+    'Thịt nướng sả': [-0.5, 0.02, 0.3, 0.62],
+    'Đồ chua': [0.06, 0.06, 0.32, 0.6],
+    'Dưa leo thanh': [0.5, 0.1, 0.34, 0.5],
+    'Ngò rí': [0.3, -0.16, 0.36, 0.5],
+  },
+  'Cơm tấm': {
+    'Cơm tấm': [-0.3, -0.12, 0, 1.3],
+    'Sườn nướng': [0.36, 0.02, 0.02, 1.05],
+    'Mỡ hành': [0.36, 0.02, 0.2, 0.6],
+    'Cà chua lát': [0.02, 0.62, 0.01, 0.6],
+    'Dưa leo lát': [-0.42, 0.58, 0.01, 0.6],
+  },
+  'Bánh cuốn': {
+    'Bánh cuốn': [0, -0.16, 0, 1.05],
+    'Chả lụa lát': [-0.56, -0.5, 0, 0.8],
+    'Giá đỗ chần': [0.56, 0.56, 0, 0.56],
+    'Hành phi': [0, -0.16, 0.17, 0.66],
+  },
+  'Đậu rán': {
+    'Bát mắm tôm': [0, 0, 0, 0.55],
+    'Bún lá': [-0.46, -0.3, 0, 0.75],
+    'Đậu rán': [0.46, -0.3, 0, 0.7],
+    'Thịt luộc': [0.46, 0.34, 0.02, 0.65],
+    'Dưa leo lát': [-0.44, 0.38, 0, 0.7],
+    'Kinh giới': [-0.05, -0.66, 0, 0.6],
+  },
+};
 const WHITE = new THREE.Color('#ffffff');
 
 const isTime = (u: string) => ['giây', 'phút', 'giờ'].includes(u);
@@ -297,7 +335,7 @@ export class Stage {
         }
       }
     }
-    for (const t of [knife, ladle, spatula, whisk, spoonThin]) await once(t.name || String(t), t);
+    for (const t of [knife, ladle, spatula, whisk, spoonThin, cloth]) await once(t.name || String(t), t);
   }
 
   // ---- Menu and finished dish ----
@@ -578,14 +616,19 @@ export class Stage {
     const v = this.vessel!,
       fx = this.fx!,
       special = new Set([
+        ...SHEETS,
         'Phin',
-        'Bánh tráng ướt',
         'Vỏ bánh xèo',
         'Kem trứng',
         'Bánh phở',
         'Bún',
+        'Bún sợi to',
         'Nạm thái',
         'Bò tái',
+        'Bắp bò thái',
+        'Giò heo chín',
+        'Gạo tấm ướt',
+        'Cơm tấm nồi',
       ]);
     const loose = this.foods.filter((f) => !special.has(f.o.name)),
       n = loose.length,
@@ -595,7 +638,7 @@ export class Stage {
     // whatever its size, about a third of each piece shows above the liquid
     const floor = (f: Food, size: number) => (deep ? Math.max(v.y0 + 0.01, surf - f.tall * size * 0.64) : base);
     const crepe = this.foods.some((f) => f.o.name === 'Vỏ bánh xèo'),
-      paper = this.foods.some((f) => f.o.name === 'Bánh tráng ướt');
+      paper = this.foods.some((f) => SHEETS.includes(f.o.name));
     const s = v.inner * ([0.95, 0.95, 0.74, 0.66, 0.62, 0.56, 0.52, 0.48][Math.min(n, 7)] ?? 0.46) * (crepe ? 0.86 : 1);
     loose.forEach((f, i) => {
       const a = i * 2.399 + 0.5,
@@ -616,6 +659,7 @@ export class Stage {
         f.home.set(Math.cos(a) * 0.12, surf - 0.1 + i * 0.1, Math.sin(a) * 0.12);
         f.s = 0.4;
       }
+      if (fx.v !== 'grill') f.s *= SIZE[f.o.name] ?? 1;
       if (paper) {
         f.home.set([0, 0, -0.28, 0.28][i] ?? 0, 0.2 + i * 0.05, 0.42 - (i > 1 ? 0.06 : 0));
         f.s = i === 0 ? 0.62 : i === 1 ? 0.62 : 0.42;
@@ -628,7 +672,8 @@ export class Stage {
           f.s = fx.v === 'glass' ? 1.36 : 1.4;
           break;
         case 'Bánh tráng ướt':
-          f.home.set(0, fx.v === 'basin' ? surf + 0.01 : v.y0 - 0.02, 0);
+        case 'Lá bánh cuốn':
+          f.home.set(0, fx.v === 'basin' ? surf + 0.01 : fx.v === 'pan' ? v.y0 + 0.01 : v.y0 - 0.02, 0);
           f.s = v.inner * 1.02;
           break;
         case 'Vỏ bánh xèo':
@@ -640,6 +685,7 @@ export class Stage {
           f.s = v.inner / 0.4;
           break;
         case 'Bánh phở':
+        case 'Bún sợi to':
         case 'Bún': {
           if (paper) break;
           const k = this.foods.filter((x) => x.o.name === f.o.name).indexOf(f);
@@ -647,6 +693,17 @@ export class Stage {
           f.home.set(k * 0.24 - (n ? 0 : 0.1), floor(f, f.s) + (fx.v === 'soup' ? 0.1 : 0), k * 0.2);
           break;
         }
+        case 'Gạo tấm ướt':
+        case 'Cơm tấm nồi':
+          f.home.set(0, v.y0, 0);
+          f.s = v.inner;
+          f.o.rotation.y = 0;
+          break;
+        case 'Giò heo chín':
+          f.home.set(0.3, surf + 0.02, 0.12);
+          f.s = 1.25;
+          break;
+        case 'Bắp bò thái':
         case 'Nạm thái':
           f.home.set(-0.34, surf + 0.14, -0.34);
           f.s = 1.12;
@@ -655,6 +712,14 @@ export class Stage {
           f.home.set(0.32, surf + 0.14, 0.1);
           f.s = 1.12;
           break;
+      }
+    const plate = Object.entries(PLATED).find(([k]) => this.foods.some((f) => f.o.name === k))?.[1];
+    if (plate)
+      for (const f of this.foods) {
+        const at = plate[f.o.name];
+        if (!at) continue;
+        f.home.set(at[0] * v.inner, v.y0 + at[2], at[1] * v.inner);
+        f.s = at[3] * v.inner;
       }
     for (const f of this.foods)
       if (paper && f.o.name === 'Bún') {
@@ -837,7 +902,11 @@ export class Stage {
               ? pourPot(this.fx!)
               : g === 'probe'
                 ? thermometer()
-                : null;
+                : g === 'spread'
+                  ? spatula()
+                  : g === 'dry'
+                    ? cloth()
+                    : null;
     if (o) this.tool = this.addTool(o, g);
     else this.tool = { o: group(), g, a: 0, lift: 0, p: 0, vis: 0 };
     if (g === 'wash') {
@@ -1130,7 +1199,7 @@ export class Stage {
       }
       if (this.tool?.g === 'roll' && this.tool.p > 0) {
         const p = this.tool.p;
-        if (f.o.name === 'Bánh tráng ướt') {
+        if (SHEETS.includes(f.o.name)) {
           f.o.scale.set(f.s * (1 - clamp(p * 2.2) * 0.38), f.s, f.s * (1 - clamp((p - 0.4) * 1.7) * 0.66));
           f.o.position.z = 0.42 * clamp((p - 0.4) * 1.7);
         } else {
@@ -1241,6 +1310,9 @@ export class Stage {
     } else if (q.g === 'flip') {
       q.o.position.set(0.15, v.y0 + 0.12 + Math.abs(Math.sin(a)) * 0.35, 0.4);
       q.o.rotation.set(-0.15, 0.35, 0);
+    } else if (q.g === 'spread' || q.g === 'dry') {
+      q.o.position.set(Math.sin(a * 0.9) * v.inner * 0.6, v.y0 + (q.g === 'dry' ? 0.42 : 0.3), 0.12);
+      q.o.rotation.set(q.g === 'dry' ? 0 : -0.15, 0.35, 0);
     } else if (q.g === 'pour') {
       const u = clamp(q.p * 1.6);
       q.o.position.set(-0.92, v.top + 0.75, -0.1);

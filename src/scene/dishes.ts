@@ -1,4 +1,4 @@
-/** The eleven finished dishes, shown on the menu, in thumbnails and on the results screen. About 1.4 units in radius. */
+/** The finished dishes, shown on the menu, in thumbnails and on the results screen. About 1.4 units in radius. */
 import * as THREE from 'three';
 import {
   chiliCoins,
@@ -10,10 +10,14 @@ import {
   pepperGrains,
   sticks,
   strew,
+  tomatoSlices,
   wedges,
 } from './food/garnish.ts';
 import { leaves, leafOf, saladPlate, scallions, sprigs } from './food/greens.ts';
-import { beefSlice, patty, porkCube, rasher } from './food/meat.ts';
+import { beefSlice, boiledSlices, patty, porkCube, rasher } from './food/meat.ts';
+import { chops, hockRound, rollSlices, shankSlices, shoulder } from './food/cuts.ts';
+import { loaf, loafOpen, pressedBun, riceMound, steamedRolls, thickBun, tofuPile } from './food/doughs.ts';
+import { chiliFlakes, cucumberSticks, friedShallots, pickles } from './food/larder.ts';
 import { fishSteak, shrimp } from './food/seafood.ts';
 import { anise, bean, bun, crepe, egg, foamCap, iceCube, oilDrops, phin, pho } from './food/staples.ts';
 import { carrotCoin, chili, garlic, kohlrabiCoin, lime, limeHalf, sprouts } from './food/vegetables.ts';
@@ -100,6 +104,89 @@ const HERO: Record<string, () => THREE.Group> = {
     put(g, chopsticks(), 1.55, 0.02, 0.1, 0.18);
     put(g, limeHalf(0.2, [0, 0, 0]), -1.45, 0, 0.75, 0.5);
     put(g, anise(0.17), -1.5, 0.04, 0.22);
+    return g;
+  },
+
+  'bun-bo-hue'() {
+    const g = makeVessel('soup').g;
+    pool(g, '#c4552a', 1.08, 0.62, { clear: true });
+    put(g, thickBun(0.84, 10), 0, 0.44, 0.04, 0.3);
+    put(g, shankSlices(6), -0.3, 0.68, 0.34, 0.5, 1.5);
+    put(g, hockRound('done', 2), 0.42, 0.6, -0.12, 0.8, 1.25);
+    put(g, shankSlices(4), -0.36, 0.7, -0.42, 2.4, 1.4);
+    g.add(
+      oilDrops(70, 1.02, 0.628, '#e8662c', 3),
+      onionRings('onion', 9, strew(0.62, 0.8, { tilt: 0.7 }), 8),
+      scallions(80, 0.78, 0.8, 6, 0.08),
+      chiliFlakes(40, strew(0.7, 0.8, { h: 0.04 }), 4),
+    );
+    put(g, sprigs('cilantro', 4, 7), 0.04, 0.82, 0.3, 1.2, 0.7);
+    put(g, chopsticks(), 1.55, 0.02, 0.1, 0.18);
+    put(g, limeHalf(0.2, [0, 0, 0]), -1.45, 0, 0.75, 0.5);
+    put(g, chili(0.9, 3), -1.5, 0, 0.12, 1.2);
+    return g;
+  },
+
+  'banh-mi'() {
+    const g = group();
+    const b = loafOpen();
+    put(b, shoulder('grilled', 6), -0.2, 0.2, 0.02, 0.1, 0.46);
+    put(b, pickles(60), 0.12, 0.22, 0.04, 0, 0.55);
+    put(b, cucumberSticks(10), 0.3, 0.24, 0.02, 0.1, 0.6);
+    put(b, sprigs('cilantro', 4, 3), 0.32, 0.27, -0.04, 1.6, 0.42);
+    b.add(chiliCoins(5, 0.14, 0.28, 9));
+    put(g, b, -0.1, 0, 0.2, -0.35, 2.3);
+    put(g, loaf(), 0.35, 0, -0.85, -0.2, 1.9);
+    const d = makeVessel('dip').g;
+    put(d, pickles(70), 0, 0.16, 0, 0, 0.9);
+    put(g, d, 1.15, 0, 0.5, 0, 0.6);
+    return g;
+  },
+
+  'com-tam-suon-nuong'() {
+    const g = makeVessel('plate').g;
+    put(g, riceMound(0.56, 0.34, 1500, true, 9), -0.36, 0.1, -0.05);
+    put(g, chops('grilled'), 0.42, 0.12, 0.04, 0.4, 1.35);
+    put(g, scallions(60, 0.36, 0, 5, 0.06), 0.42, 0.32, 0.02);
+    put(g, tomatoSlices(4, strew(0.2, 0, { tilt: 0.3 })), -0.05, 0.14, 0.72);
+    g.add(coins('cucumber', 6, strew(0.22, 0.14, { tilt: 0.3 }), 6));
+    g.children.at(-1)!.position.set(-0.55, 0, 0.6);
+    const d = makeVessel('dip').g;
+    pool(d, '#dc9436', 0.8, 0.46, { clear: true });
+    d.add(chiliCoins(10, 0.55, 0.47, 7), garlicBits(24, strew(0.6, 0.465), 'raw', 8));
+    put(g, d, 1.3, 0, 0.9, 0, 0.5);
+    return g;
+  },
+
+  'banh-cuon'() {
+    const g = makeVessel('plate').g;
+    put(g, steamedRolls(5), -0.08, 0.1, -0.16, 0.1, 1.32);
+    put(g, friedShallots(110, 0.32, 0.08, 9), -0.06, 0.27, -0.16, 0, 1.1);
+    put(g, rollSlices(5), -0.5, 0.1, 0.72, 0.6, 1.1);
+    put(g, sprouts(30, 0.32, 4), 0.42, 0.12, 0.66);
+    const d = makeVessel('dip').g;
+    pool(d, '#e3a44c', 0.8, 0.46, { clear: true });
+    d.add(chiliCoins(8, 0.5, 0.47, 3), garlicBits(18, strew(0.55, 0.465), 'raw', 4));
+    put(g, d, 1.3, 0, 0.9, 0, 0.5);
+    return g;
+  },
+
+  'bun-dau-mam-tom'() {
+    const g = group();
+    const tray = makeVessel('board').g;
+    put(tray, pressedBun(6), -0.52, 0.2, -0.38, 0.1, 1.4);
+    put(tray, tofuPile(6), 0.56, 0.2, -0.46, 0.4, 1.1);
+    put(tray, boiledSlices(), 0.62, 0.2, 0.38, -0.3, 1.05);
+    put(tray, sprigs('balm', 5, 2), -0.62, 0.22, 0.4, 2.5, 0.9);
+    tray.add(coins('cucumber', 7, strew(0.2, 0.22, { tilt: 0.4 }), 2));
+    tray.children.at(-1)!.position.set(-0.04, 0, 0.7);
+    put(g, tray, -0.1, 0, 0, 0, 1.05);
+    const d = makeVessel('dip').g;
+    pool(d, '#9a7080', 0.8, 0.46);
+    d.add(chiliCoins(6, 0.3, 0.47, 5));
+    put(g, d, -0.08, 0.22, 0.12, 0, 0.42);
+    put(g, limeHalf(0.2, [0, 0, 0]), 1.35, 0, 0.9, 0.5);
+    put(g, chopsticks(), 1.5, 0, -0.3, 0.3, 0.8);
     return g;
   },
 

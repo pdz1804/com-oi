@@ -1,7 +1,10 @@
 /** What an ingredient looks like once it is in the pot: peeled, sliced, or down to a single piece. */
 import * as THREE from 'three';
 import { coins, garlicBits, onionRings, sticks, strew, wedges } from './food/garnish.ts';
-import { leaves } from './food/greens.ts';
+import { hockRound, porkChop, shoulder } from './food/cuts.ts';
+import { thickBun } from './food/doughs.ts';
+import { leaves, scallions } from './food/greens.ts';
+import { annattoSeeds, chiliFlakes, mincedLemongrass } from './food/larder.ts';
 import { driedShrimp } from './food/seafood.ts';
 import { chili } from './food/vegetables.ts';
 import { flesh, group, scatter, TAU, type Place } from './kit.ts';
@@ -30,6 +33,18 @@ const PREPARED: Record<string, () => THREE.Object3D> = {
   'Cá khứa': () => single('Cá khứa'),
   'Trứng luộc': () => single('Trứng luộc'),
   'Rau muống': choppedSpinach,
+  'Hành lá': () => scallions(60, 0.5, 0.03, 4, 0.06),
+  'Sả băm': () => mincedLemongrass(110, strew(0.5, 0.04, { h: 0.04, tilt: 1 })),
+  'Ớt khô': () => chiliFlakes(90, strew(0.5, 0.03, { h: 0.04, tilt: 1 })),
+  'Hạt điều màu': () => group(annattoSeeds(40, strew(0.46, 0.04, { h: 0.02 }))),
+  'Bún sợi to': () => group(thickBun()),
+  'Giò heo': () => hockRound('raw', 1),
+  'Vai heo': () => shoulder('raw', 1),
+  'Sườn cốt lết': () => {
+    const chop = porkChop('raw', 1);
+    chop.position.y = 0.06;
+    return group(chop);
+  },
   Ớt: () =>
     group(
       ...[0, 1].map((i) => {
