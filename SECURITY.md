@@ -2,7 +2,7 @@
 
 ## Supported versions
 
-Only the latest release, which is also the version on the website, receives security fixes.
+Only the version on the website, which is the latest commit on `main`, receives security fixes.
 
 ## Reporting a vulnerability
 
