@@ -164,7 +164,7 @@ const PROPS: Record<string, () => THREE.Group> = {
     ),
 };
 export function makeProp(name: string): THREE.Group {
-  const make = PROPS[name];
+  const make = hasProp(name) && PROPS[name];
   if (!make) {
     console.warn('No model for ingredient:', name);
     return group(mesh(sphere(), mat('#ff00aa'), [0, 0.3, 0], 0.3));
@@ -173,5 +173,5 @@ export function makeProp(name: string): THREE.Group {
   o.name = name;
   return o;
 }
-export const hasProp = (name: string): boolean => name in PROPS;
+export const hasProp = (name: string): boolean => Object.hasOwn(PROPS, name);
 export const PROP_NAMES = Object.keys(PROPS);

@@ -68,6 +68,7 @@ const items: THREE.Object3D[] =
             .split(';')
             .map((q) => {
               const [f, ...a] = q.split(':');
+              if (!Object.hasOwn(lab, f!)) throw new Error(`No model function called ${f}`);
               return lab[f!]!(...(a.map((x) => (Number.isNaN(+x) ? x : +x)) as never[]));
             })
         : (query.get('names')?.split(',') ?? PROP_NAMES).map(makeProp);
