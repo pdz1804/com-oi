@@ -5,23 +5,10 @@ in [game-design.md](game-design.md), and how the food is made is in [art.md](art
 
 ## Modules
 
-```mermaid
-flowchart LR
-  subgraph ui ["ui/ · DOM"]
-    menu["menu, progress"] --> cook["cook, actions/"] --> result["result"]
-  end
-  subgraph engine ["engine/ · pure"]
-    session["session<br/>steps, order"] --> scoring["scoring<br/>points, hazards"]
-    store["store<br/>saved progress"] --> scoring
-  end
-  subgraph scene ["scene/ · three.js"]
-    stage["stage"] --> models["props, dishes,<br/>vessels, kitchen"] --> kit["sculpt, surface,<br/>kit, light-rig"]
-  end
-  ui -->|"play, save"| engine
-  ui -->|"commands"| scene
-  engine --> data["data/<br/>recipes"]
-  scene --> data
-```
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="media/diagrams/modules-dark.svg">
+  <img src="media/diagrams/modules.svg" alt="Module map: ui/ (menu, cook, result) calls engine/ to play and save and sends commands to scene/; engine/ (session, store, scoring) and scene/ (stage, models, toolkit) both import data/" width="820">
+</picture>
 
 | Rule                                                      | Why                                                                  |
 | --------------------------------------------------------- | -------------------------------------------------------------------- |
@@ -35,19 +22,10 @@ Text on the screen is Vietnamese, and so are ids of dishes, states and modes and
 
 ## One check, from finger to points
 
-```mermaid
-sequenceDiagram
-  participant P as Player
-  participant A as ui/actions
-  participant G as engine/session
-  P->>A: holds "pour"
-  Note over A: stage.measure()<br/>the liquid rises
-  P->>A: "done" at 110 ml
-  A->>G: finishStep(step, [110])
-  Note over G: lossOf(check, 110)
-  G-->>A: points left
-  A-->>P: what you did, what is right, why
-```
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="media/diagrams/one-check-dark.svg">
+  <img src="media/diagrams/one-check.svg" alt="One check: the player holds pour, ui/actions measures the stage, the player stops at 110 ml, ui/actions calls finishStep, engine/session computes lossOf and returns the points left, and the player sees what they did, what is right and why" width="820">
+</picture>
 
 A step holds one or more **checks**. There are five kinds, and each has one function in `ui/actions/`:
 
@@ -107,13 +85,10 @@ played in its no-WebGL mode, and one test tagged `@3d` runs on software renderin
 
 ## Delivery
 
-```mermaid
-flowchart LR
-  PR["push or pull request"] --> CI["CI<br/>quality, unit, e2e, build"]
-  CI -->|"green on main"| PAGES["GitHub Pages"]
-  PAGES --> SMOKE["live files = built files"]
-  TAG["tag v*"] --> REL["GitHub release<br/>notes + zip"]
-```
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="media/diagrams/delivery-dark.svg">
+  <img src="media/diagrams/delivery.svg" alt="Delivery: a push or pull request runs CI; green CI on main deploys GitHub Pages and a smoke test; a v* tag runs release checks that need green CI on main, a matching package.json version and pnpm check, then publishes the GitHub release" width="900">
+</picture>
 
 CodeQL, gitleaks and dependency review run next to CI. To release, raise `version` in `package.json`, write
 `docs/releases/v<version>.md`, merge, wait for a green CI run, then push the tag. The release workflow refuses any

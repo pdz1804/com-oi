@@ -89,13 +89,10 @@ motion.
 
 ## How it works
 
-```mermaid
-flowchart LR
-  DATA["data/<br/>16 recipes"] --> ENGINE["engine/<br/>session, score, progress"]
-  ENGINE <--> UI["ui/<br/>menu, cooking, score sheet"]
-  UI -->|"commands only"| STAGE["scene/<br/>3D stage"]
-  ENGINE <--> SAVE[("localStorage")]
-```
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/media/diagrams/overview-dark.svg">
+  <img src="docs/media/diagrams/overview.svg" alt="data/ hands 16 recipes to engine/; engine/ and ui/ exchange choices and points; ui/ sends only commands to scene/, which never sees points; engine/ saves and loads progress in localStorage" width="900">
+</picture>
 
 - **The rules know nothing about the screen.** `engine/` is plain TypeScript with no DOM and no three.js, so every rule
   is tested in milliseconds.

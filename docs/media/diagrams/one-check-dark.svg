@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" class="dg" viewBox="0 0 980 548" width="980" height="548" role="img">
+<defs>
+<marker id="ma" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto" markerUnits="userSpaceOnUse"><path d="M0,0 L10,4 L0,8 z" fill="#7ea8f5"/></marker>
+<marker id="mq" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto" markerUnits="userSpaceOnUse"><path d="M0,0 L10,4 L0,8 z" fill="#9aa4b0"/></marker>
+</defs>
+<rect width="980" height="548" fill="#0d1117"/>
+<rect class="node" x="60" y="24" width="200" height="60" rx="12" fill="#361b15" stroke="#ff8f75" stroke-width="1.6"/>
+<rect x="74" y="38" width="30" height="30" rx="8" fill="#ff8f75"/>
+<circle cx="89" cy="49" r="4" fill="none" stroke="#161b22" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M82,62 q7,-10 14,0" fill="none" stroke="#161b22" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="114" y="59" font-family="'Segoe UI', 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="15" font-weight="700" text-anchor="start" fill="#e6edf3">Player</text>
+<path d="M160,84 V516" stroke="#3a424d" stroke-width="1.5" stroke-dasharray="4 5" fill="none"/>
+<rect class="node" x="390" y="24" width="200" height="60" rx="12" fill="#361b15" stroke="#ff8f75" stroke-width="1.6"/>
+<rect x="404" y="38" width="30" height="30" rx="8" fill="#ff8f75"/>
+<rect x="410" y="46" width="18" height="14" rx="2" fill="none" stroke="#161b22" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M410,50 h18" fill="none" stroke="#161b22" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="444" y="59" font-family="SFMono-Regular, Consolas, 'Liberation Mono', Menlo, monospace" font-size="15" font-weight="700" text-anchor="start" fill="#e6edf3">ui/actions</text>
+<path d="M490,84 V516" stroke="#3a424d" stroke-width="1.5" stroke-dasharray="4 5" fill="none"/>
+<rect class="node" x="720" y="24" width="200" height="60" rx="12" fill="#152241" stroke="#7ea8f5" stroke-width="1.6"/>
+<rect x="734" y="38" width="30" height="30" rx="8" fill="#7ea8f5"/>
+<circle cx="749" cy="53" r="8" fill="none" stroke="#161b22" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M745,53 l3,3 l5,-6" fill="none" stroke="#161b22" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="774" y="59" font-family="SFMono-Regular, Consolas, 'Liberation Mono', Menlo, monospace" font-size="15" font-weight="700" text-anchor="start" fill="#e6edf3">engine/session</text>
+<path d="M820,84 V516" stroke="#3a424d" stroke-width="1.5" stroke-dasharray="4 5" fill="none"/>
+<rect x="484" y="118" width="12" height="350" rx="3" fill="#ff8f75" opacity="0.35"/>
+<rect x="814" y="278" width="12" height="128" rx="3" fill="#7ea8f5" opacity="0.35"/>
+<path class="edge" d="M160,130 H482" fill="none" stroke="#7ea8f5" stroke-width="2" marker-end="url(#ma)"/>
+<text class="el" x="321" y="120" font-family="'Segoe UI', 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="500" text-anchor="middle" fill="#a2acb8">holds “pour”</text>
+<rect class="node" x="380" y="152" width="220" height="52" rx="8" fill="#2a2312" stroke="#a8842f" stroke-width="1.2"/>
+<text x="490" y="174" font-family="SFMono-Regular, Consolas, 'Liberation Mono', Menlo, monospace" font-size="13" font-weight="600" text-anchor="middle" fill="#e6edf3">stage.measure()</text>
+<text x="490" y="193" font-family="'Segoe UI', 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="400" text-anchor="middle" fill="#a2acb8">the liquid rises on screen</text>
+<path class="edge" d="M160,240 H482" fill="none" stroke="#7ea8f5" stroke-width="2" marker-end="url(#ma)"/>
+<text class="el" x="321" y="230" font-family="'Segoe UI', 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="500" text-anchor="middle" fill="#a2acb8">“done” at 110 ml</text>
+<path class="edge" d="M496,292 H812" fill="none" stroke="#7ea8f5" stroke-width="2" marker-end="url(#ma)"/>
+<text class="el" x="655" y="282" font-family="SFMono-Regular, Consolas, 'Liberation Mono', Menlo, monospace" font-size="12.5" font-weight="500" text-anchor="middle" fill="#a2acb8">finishStep(step, [110])</text>
+<rect class="node" x="720" y="316" width="200" height="40" rx="8" fill="#2a2312" stroke="#a8842f" stroke-width="1.2"/>
+<text x="820" y="341" font-family="SFMono-Regular, Consolas, 'Liberation Mono', Menlo, monospace" font-size="13" font-weight="600" text-anchor="middle" fill="#e6edf3">lossOf(check, 110)</text>
+<path class="edge" d="M814,398 H498" fill="none" stroke="#9aa4b0" stroke-width="2" stroke-dasharray="6 5" marker-end="url(#mq)"/>
+<text class="el" x="655" y="388" font-family="'Segoe UI', 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="500" text-anchor="middle" fill="#a2acb8">points left</text>
+<path class="edge" d="M484,460 H162" fill="none" stroke="#9aa4b0" stroke-width="2" stroke-dasharray="6 5" marker-end="url(#mq)"/>
+<text class="el" x="321" y="450" font-family="'Segoe UI', 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="500" text-anchor="middle" fill="#a2acb8">what you did, what is right, why</text>
+<text x="40" y="538" font-family="'Segoe UI', 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="13" font-weight="400" text-anchor="start" fill="#a2acb8">Solid arrows are calls, dashed arrows are answers.</text>
+</svg>

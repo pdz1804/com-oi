@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" class="dg" viewBox="0 0 1080 720" width="1080" height="720" role="img">
+<defs>
+<marker id="ma" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto" markerUnits="userSpaceOnUse"><path d="M0,0 L10,4 L0,8 z" fill="#7ea8f5"/></marker>
+<marker id="mq" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto" markerUnits="userSpaceOnUse"><path d="M0,0 L10,4 L0,8 z" fill="#9aa4b0"/></marker>
+</defs>
+<rect width="1080" height="720" fill="#0d1117"/>
+<rect x="40" y="40" width="1000" height="120" rx="16" fill="#361b15" fill-opacity="0.45" stroke="#ff8f75" stroke-width="1.4" stroke-dasharray="0"/>
+<text x="58" y="66" font-family="SFMono-Regular, Consolas, 'Liberation Mono', Menlo, monospace" font-size="14" font-weight="700" text-anchor="start" fill="#ff8f75">ui/ · DOM</text>
+<rect class="node" x="150" y="76" width="200" height="64" rx="10" fill="#161b22" stroke="#ff8f75" stroke-width="1.4"/>
+<text x="164" y="102" font-family="SFMono-Regular, Consolas, 'Liberation Mono', Menlo, monospace" font-size="14" font-weight="700" text-anchor="start" fill="#e6edf3">menu, progress</text>
+<text x="164" y="122" font-family="'Segoe UI', 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="400" text-anchor="start" fill="#a2acb8">pick a dish</text>
+<rect class="node" x="440" y="76" width="200" height="64" rx="10" fill="#161b22" stroke="#ff8f75" stroke-width="1.4"/>
+<text x="454" y="102" font-family="SFMono-Regular, Consolas, 'Liberation Mono', Menlo, monospace" font-size="14" font-weight="700" text-anchor="start" fill="#e6edf3">cook, actions/</text>
+<text x="454" y="122" font-family="'Segoe UI', 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="400" text-anchor="start" fill="#a2acb8">one step at a time</text>
+<rect class="node" x="730" y="76" width="200" height="64" rx="10" fill="#161b22" stroke="#ff8f75" stroke-width="1.4"/>
+<text x="744" y="102" font-family="SFMono-Regular, Consolas, 'Liberation Mono', Menlo, monospace" font-size="14" font-weight="700" text-anchor="start" fill="#e6edf3">result</text>
+<text x="744" y="122" font-family="'Segoe UI', 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="400" text-anchor="start" fill="#a2acb8">the score sheet</text>
+<path class="edge" d="M350,108 H438" fill="none" stroke="#7ea8f5" stroke-width="2" marker-end="url(#ma)"/>
+<path class="edge" d="M640,108 H728" fill="none" stroke="#7ea8f5" stroke-width="2" marker-end="url(#ma)"/>
+<rect x="40" y="240" width="480" height="280" rx="16" fill="#152241" fill-opacity="0.45" stroke="#7ea8f5" stroke-width="1.4" stroke-dasharray="0"/>
+<text x="58" y="266" font-family="SFMono-Regular, Consolas, 'Liberation Mono', Menlo, monospace" font-size="14" font-weight="700" text-anchor="start" fill="#7ea8f5">engine/ · pure TypeScript</text>
+<rect class="node" x="70" y="290" width="180" height="64" rx="10" fill="#161b22" stroke="#7ea8f5" stroke-width="1.4"/>
+<text x="84" y="316" font-family="SFMono-Regular, Consolas, 'Liberation Mono', Menlo, monospace" font-size="14" font-weight="700" text-anchor="start" fill="#e6edf3">session</text>
+<text x="84" y="336" font-family="'Segoe UI', 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="400" text-anchor="start" fill="#a2acb8">steps, order</text>
+<rect class="node" x="70" y="420" width="180" height="64" rx="10" fill="#161b22" stroke="#7ea8f5" stroke-width="1.4"/>
+<text x="84" y="446" font-family="SFMono-Regular, Consolas, 'Liberation Mono', Menlo, monospace" font-size="14" font-weight="700" text-anchor="start" fill="#e6edf3">store</text>
+<text x="84" y="466" font-family="'Segoe UI', 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="400" text-anchor="start" fill="#a2acb8">saved progress</text>
+<rect class="node" x="320" y="355" width="180" height="64" rx="10" fill="#161b22" stroke="#7ea8f5" stroke-width="1.4"/>
+<text x="334" y="381" font-family="SFMono-Regular, Consolas, 'Liberation Mono', Menlo, monospace" font-size="14" font-weight="700" text-anchor="start" fill="#e6edf3">scoring</text>
+<text x="334" y="401" font-family="'Segoe UI', 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="400" text-anchor="start" fill="#a2acb8">points, hazards</text>
+<path class="edge" d="M250,322 H285 V377 H318" fill="none" stroke="#7ea8f5" stroke-width="2" marker-end="url(#ma)"/>
+<path class="edge" d="M250,452 H285 V397 H318" fill="none" stroke="#7ea8f5" stroke-width="2" marker-end="url(#ma)"/>
+<rect x="560" y="240" width="480" height="280" rx="16" fill="#132a1a" fill-opacity="0.45" stroke="#6fc373" stroke-width="1.4" stroke-dasharray="0"/>
+<text x="578" y="266" font-family="SFMono-Regular, Consolas, 'Liberation Mono', Menlo, monospace" font-size="14" font-weight="700" text-anchor="start" fill="#6fc373">scene/ · three.js</text>
+<text x="1022" y="266" font-family="'Segoe UI', 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="400" text-anchor="end" fill="#a2acb8" font-style="italic">never sees points</text>
+<rect class="node" x="590" y="355" width="190" height="64" rx="10" fill="#161b22" stroke="#6fc373" stroke-width="1.4"/>
+<text x="604" y="381" font-family="SFMono-Regular, Consolas, 'Liberation Mono', Menlo, monospace" font-size="14" font-weight="700" text-anchor="start" fill="#e6edf3">stage</text>
+<text x="604" y="401" font-family="'Segoe UI', 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="400" text-anchor="start" fill="#a2acb8">draws a step from fx</text>
+<rect class="node" x="840" y="290" width="175" height="82" rx="10" fill="#161b22" stroke="#6fc373" stroke-width="1.4"/>
+<text x="854" y="316" font-family="SFMono-Regular, Consolas, 'Liberation Mono', Menlo, monospace" font-size="14" font-weight="700" text-anchor="start" fill="#e6edf3">models</text>
+<text x="854" y="336" font-family="'Segoe UI', 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="400" text-anchor="start" fill="#a2acb8">props, dishes,</text>
+<text x="854" y="354" font-family="'Segoe UI', 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="400" text-anchor="start" fill="#a2acb8">vessels, kitchen</text>
+<rect class="node" x="840" y="410" width="175" height="82" rx="10" fill="#161b22" stroke="#6fc373" stroke-width="1.4"/>
+<text x="854" y="436" font-family="SFMono-Regular, Consolas, 'Liberation Mono', Menlo, monospace" font-size="14" font-weight="700" text-anchor="start" fill="#e6edf3">toolkit</text>
+<text x="854" y="456" font-family="'Segoe UI', 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="400" text-anchor="start" fill="#a2acb8">sculpt, surface,</text>
+<text x="854" y="474" font-family="'Segoe UI', 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="400" text-anchor="start" fill="#a2acb8">kit, light-rig</text>
+<path class="edge" d="M780,387 H810 V331 H838" fill="none" stroke="#7ea8f5" stroke-width="2" marker-end="url(#ma)"/>
+<path class="edge" d="M927,372 V408" fill="none" stroke="#7ea8f5" stroke-width="2" marker-end="url(#ma)"/>
+<rect class="node" x="440" y="596" width="200" height="84" rx="12" fill="#2b2210" stroke="#f2b632" stroke-width="1.6"/>
+<rect x="454" y="610" width="30" height="30" rx="8" fill="#f2b632"/>
+<path d="M463,616 h8 l5,5 v13 h-13 z M466,625 h7 M466,629 h7" fill="none" stroke="#161b22" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="494" y="631" font-family="SFMono-Regular, Consolas, 'Liberation Mono', Menlo, monospace" font-size="16" font-weight="700" text-anchor="start" fill="#e6edf3">data/</text>
+<text x="456" y="662" font-family="'Segoe UI', 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="13" font-weight="400" text-anchor="start" fill="#a2acb8">16 recipes</text>
+<path class="edge" d="M280,160 V238" fill="none" stroke="#7ea8f5" stroke-width="2" marker-end="url(#ma)"/>
+<text class="el" x="292" y="204" font-family="'Segoe UI', 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="500" text-anchor="start" fill="#a2acb8">play, save</text>
+<path class="edge" d="M800,160 V238" fill="none" stroke="#7ea8f5" stroke-width="2" marker-end="url(#ma)"/>
+<text class="el" x="812" y="204" font-family="'Segoe UI', 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="500" text-anchor="start" fill="#a2acb8">commands</text>
+<path class="edge" d="M280,520 V638 H438" fill="none" stroke="#7ea8f5" stroke-width="2" marker-end="url(#ma)"/>
+<path class="edge" d="M800,520 V638 H642" fill="none" stroke="#7ea8f5" stroke-width="2" marker-end="url(#ma)"/>
+<text x="40" y="704" font-family="'Segoe UI', 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="13" font-weight="400" text-anchor="start" fill="#a2acb8">Arrows point the way imports go: ui → engine → data and ui → scene → data. No cycles.</text>
+</svg>
