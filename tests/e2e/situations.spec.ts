@@ -163,6 +163,15 @@ test('without WebGL the game says so and can still be won @flat', async ({ game 
   await (await total(game)).toHaveText('100');
 });
 
+test('when the game file gets lost, the player can load it again', async ({ page }) => {
+  await page.route('**/com-oi.js', (route) => route.abort('connectionreset'), { times: 1 });
+  await page.goto('./');
+  await expect(page.locator('#cho')).toContainText('Không tải được game');
+  await page.click('#cho button');
+  await ready(page);
+  await expect(page.locator('#vao-bep')).toBeVisible();
+});
+
 /** Time on the 3D stage is counted in drawn frames: without a graphics card one frame can take a second. */
 const frames = (page: Page, count: number) =>
   page.evaluate(async (n) => {

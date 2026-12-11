@@ -110,7 +110,7 @@ More in [docs/architecture.md](docs/architecture.md).
 | Sound     | WebAudio, synthesised, no audio files                                                  |
 | Language  | TypeScript 6 (strict)                                                                  |
 | Tooling   | Vite 8, pnpm 11, Node 24                                                               |
-| Tests     | Vitest (over 300 tests on recipes, scoring and progress), Playwright (52 scenarios)    |
+| Tests     | Vitest (over 300 tests on recipes, scoring and progress), Playwright (53 scenarios)    |
 | Quality   | ESLint (type-aware), Prettier, Husky, lint-staged, commitlint                          |
 | Delivery  | GitHub Actions: CI, CodeQL, gitleaks, dependency review, Pages                         |
 

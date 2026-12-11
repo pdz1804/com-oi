@@ -45,6 +45,8 @@
         place-content: center;
         text-align: center;
         gap: 8px;
+        padding: 24px;
+        color: #fff6df;
       }
       #cho b {
         font-size: 44px;
@@ -53,12 +55,45 @@
       #cho span {
         opacity: 0.85;
       }
+      #cho button {
+        justify-self: center;
+        margin-top: 8px;
+        min-height: 48px;
+        padding: 0 28px;
+        border: 0;
+        border-radius: 14px;
+        background: #f2b632;
+        color: #1b2430;
+        font:
+          700 17px system-ui,
+          sans-serif;
+        cursor: pointer;
+      }
     </style>
   </head>
   <body>
     <canvas id="san-khau" aria-hidden="true"></canvas>
     <div id="cho"><b>Cơm Ơi!</b><span>Đang nhóm bếp…</span></div>
     <div id="ui"></div>
+    <script>
+      // The game file can get lost on a weak connection. Say so, instead of "lighting the stove" forever.
+      (() => {
+        const tell = (text) => {
+          const box = document.getElementById('cho');
+          if (!box) return;
+          box.querySelector('span').textContent = text;
+          if (box.querySelector('button')) return;
+          const again = document.createElement('button');
+          again.textContent = 'Tải lại';
+          again.onclick = () => location.reload();
+          box.append(again);
+        };
+        const lost = (e) =>
+          e.target.tagName === 'SCRIPT' && tell('Không tải được game. Kiểm tra mạng rồi thử lại nhé.');
+        addEventListener('error', lost, true);
+        setTimeout(tell, 20000, 'Lâu hơn mọi khi. Chờ thêm chút hoặc tải lại nhé.');
+      })();
+    </script>
     <script type="module" src="/src/main.ts"></script>
   </body>
 </html>
