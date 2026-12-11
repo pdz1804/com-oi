@@ -23,7 +23,12 @@ const sample = async (name) => {
           else {
             const i = comOi.stage.r.info.render;
             t.sort((a, b) => a - b);
-            done({ fps: Math.round(1000 / (t.reduce((a, b) => a + b, 0) / t.length)), p95: Math.round(t[Math.floor(t.length * 0.95)]), calls: i.calls, triangles: i.triangles });
+            done({
+              fps: Math.round(1000 / (t.reduce((a, b) => a + b, 0) / t.length)),
+              p95: Math.round(t[Math.floor(t.length * 0.95)]),
+              calls: i.calls,
+              triangles: i.triangles,
+            });
           }
         };
         requestAnimationFrame(f);
@@ -31,10 +36,12 @@ const sample = async (name) => {
   );
   console.log(name.padEnd(10), JSON.stringify(r));
 };
-console.log(await page.evaluate(() => {
-  const g = comOi.stage.r.getContext();
-  return g.getParameter(g.getExtension('WEBGL_debug_renderer_info')?.UNMASKED_RENDERER_WEBGL ?? g.RENDERER);
-}));
+console.log(
+  await page.evaluate(() => {
+    const g = comOi.stage.r.getContext();
+    return g.getParameter(g.getExtension('WEBGL_debug_renderer_info')?.UNMASKED_RENDERER_WEBGL ?? g.RENDERER);
+  }),
+);
 await sample('menu');
 await page.click('#vao-bep');
 await page.click('[data-mode=hoc]');

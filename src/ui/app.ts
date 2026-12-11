@@ -3,14 +3,28 @@ import type { Store } from '../engine/store.ts';
 import type { Sound } from './sound.ts';
 
 export interface App {
-  stage: Stage; store: Store; sound: Sound; root: HTMLElement;
+  stage: Stage;
+  store: Store;
+  sound: Sound;
+  root: HTMLElement;
   /** Thay màn hình. Trả về hàm dọn dẹp của màn cũ. */
   show(el: HTMLElement, leave?: () => void): void;
   menu(id?: string): void;
 }
 /** Khung trống cho vật chính 3D: theo dõi vị trí của một phần tử và báo cho sân khấu. */
 export function followFrame(app: App, el: HTMLElement, pad = 0): () => void {
-  const f = () => { const r = el.getBoundingClientRect(); if (r.width && r.height) app.stage.setFrame({ x: r.x + pad, y: r.y + pad, w: r.width - pad * 2, h: r.height - pad * 2 }); };
-  const ro = new ResizeObserver(f); ro.observe(el); ro.observe(document.documentElement); addEventListener('resize', f); requestAnimationFrame(f);
-  return () => { ro.disconnect(); removeEventListener('resize', f); };
+  const f = () => {
+    const r = el.getBoundingClientRect();
+    if (r.width && r.height)
+      app.stage.setFrame({ x: r.x + pad, y: r.y + pad, w: r.width - pad * 2, h: r.height - pad * 2 });
+  };
+  const ro = new ResizeObserver(f);
+  ro.observe(el);
+  ro.observe(document.documentElement);
+  addEventListener('resize', f);
+  requestAnimationFrame(f);
+  return () => {
+    ro.disconnect();
+    removeEventListener('resize', f);
+  };
 }

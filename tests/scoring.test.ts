@@ -4,11 +4,15 @@ import type { Dish, Results } from '../src/data/types.ts';
 import { bandShare, lossOf, nextState, RULES, scoreDish, type Score } from '../src/engine/scoring.ts';
 import { needsOf, Session } from '../src/engine/session.ts';
 
-export const perfect = (d: Dish): Results => d.steps.map((s) => s.checks.map((c) => (c.k === 'pick' ? { missing: [], extra: [] } : c.k === 'act' ? true : c.target)));
+export const perfect = (d: Dish): Results =>
+  d.steps.map((s) =>
+    s.checks.map((c) => (c.k === 'pick' ? { missing: [], extra: [] } : c.k === 'act' ? true : c.target)),
+  );
 const addsUp = (r: Score) => expect(100 - r.lines.reduce((a, l) => a + l.lost, 0)).toBe(r.total);
 
 describe.each(RECIPES.map((d) => [d.id, d] as const))('dữ liệu món %s', (_, d) => {
-  const all = d.steps.flatMap((s) => s.checks), ids = all.flatMap((c) => (c.id ? [c.id] : []));
+  const all = d.steps.flatMap((s) => s.checks),
+    ids = all.flatMap((c) => (c.id ? [c.id] : []));
   it('có tổng 100 điểm, một bước cốt lõi, đủ nguồn', () => {
     expect(all.reduce((a, c) => a + c.pts, 0)).toBe(100);
     expect(all.filter((c) => c.core)).toHaveLength(1);
@@ -17,10 +21,12 @@ describe.each(RECIPES.map((d) => [d.id, d] as const))('dữ liệu món %s', (_,
     expect(new Set(ids).size).toBe(ids.length);
   });
   it('các khoảng chấm lồng nhau đúng', () => {
-    for (const c of all) if (c.k === 'num' || c.k === 'cue') {
-      const [b0, b1] = c.bad, [o0, o1] = c.ok;
-      expect(b0 <= o0 && o0 <= c.target && c.target <= o1 && o1 <= b1, c.what).toBe(true);
-    }
+    for (const c of all)
+      if (c.k === 'num' || c.k === 'cue') {
+        const [b0, b1] = c.bad,
+          [o0, o1] = c.ok;
+        expect(b0 <= o0 && o0 <= c.target && c.target <= o1 && o1 <= b1, c.what).toBe(true);
+      }
     for (const c of all) if (c.k === 'act') expect(c.alts.length).toBeGreaterThan(0);
   });
   it('tên việc không lộ con số', () => {
@@ -34,12 +40,26 @@ describe.each(RECIPES.map((d) => [d.id, d] as const))('dữ liệu món %s', (_,
   it('mỗi mối nguy tự bật khi nấu sai hoặc thiếu kết quả', () => {
     for (const h of d.hazards) {
       expect(h.ids.every((id) => ids.includes(id))).toBe(true);
-      const tries: [string[], unknown][] = [[h.ids, 0], [h.ids, undefined], [h.ids, NaN], [h.ids, Infinity], [h.ids, '30']];
-      if (h.heat) { expect(ids).toContain(h.heat); tries.push([[h.heat], 0], [[h.heat], undefined]); }
+      const tries: [string[], unknown][] = [
+        [h.ids, 0],
+        [h.ids, undefined],
+        [h.ids, NaN],
+        [h.ids, Infinity],
+        [h.ids, '30'],
+      ];
+      if (h.heat) {
+        expect(ids).toContain(h.heat);
+        tries.push([[h.heat], 0], [[h.heat], undefined]);
+      }
       for (const [who, v] of tries) {
         const r = perfect(d);
-        d.steps.forEach((s, i) => s.checks.forEach((c, j) => { if (c.id && who.includes(c.id)) r[i]![j] = v as number; }));
-        const x = scoreDish(d, r); addsUp(x);
+        d.steps.forEach((s, i) =>
+          s.checks.forEach((c, j) => {
+            if (c.id && who.includes(c.id)) r[i]![j] = v as number;
+          }),
+        );
+        const x = scoreDish(d, r);
+        addsUp(x);
         expect(x.safe).toBe(false);
         expect(x.total).toBeLessThanOrEqual(RULES.unsafeCap);
         expect(nextState('chua-nau', 'thi', x)).toBe('da-thu');
@@ -47,26 +67,37 @@ describe.each(RECIPES.map((d) => [d.id, d] as const))('dữ liệu món %s', (_,
     }
   });
   it('dấu hiệu an toàn còn ở mức chưa tới thì luôn là lỗi an toàn', () => {
-    for (const h of d.hazards) for (const c of all) if (c.k === 'cue' && h.ids.length === 1 && h.ids[0] === c.id) expect(h.min, c.what).toBeGreaterThanOrEqual(c.ok[0]);
+    for (const h of d.hazards)
+      for (const c of all)
+        if (c.k === 'cue' && h.ids.length === 1 && h.ids[0] === c.id)
+          expect(h.min, c.what).toBeGreaterThanOrEqual(c.ok[0]);
   });
   it('kết quả trống không bao giờ đạt, phạt quá tay không xuống dưới 0', () => {
     for (const bad of [[], d.steps.map(() => []), d.steps.map((s) => s.checks.map(() => null))]) {
-      const x = scoreDish(d, bad as Results); addsUp(x); expect(x.stars).toBe(0);
+      const x = scoreDish(d, bad as Results);
+      addsUp(x);
+      expect(x.stars).toBe(0);
     }
-    const z = scoreDish(d, [], { wrongOrder: 100, hints: 100, peeks: 100 }); addsUp(z); expect(z.total).toBeGreaterThanOrEqual(0);
+    const z = scoreDish(d, [], { wrongOrder: 100, hints: 100, peeks: 100 });
+    addsUp(z);
+    expect(z.total).toBeGreaterThanOrEqual(0);
   });
   it('luôn có việc làm được cho tới khi xong, theo mọi thứ tự ngẫu nhiên', () => {
     d.steps.forEach((_, i) => expect(needsOf(d, i)).not.toContain(i));
-    let seed = 7; const rnd = () => ((seed = (seed * 16807) % 2147483647) / 2147483647);
+    let seed = 7;
+    const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
     for (let t = 0; t < 30; t++) {
       const s = new Session(d, 'thi');
       for (let k = 0; k < d.steps.length; k++) {
         const ch = s.choices(rnd);
         expect(ch.some((i) => s.canDo(i))).toBe(true);
-        const can = ch.filter((i) => s.canDo(i)), i = can[Math.floor(rnd() * can.length)]!;
-        expect(s.choose(i)).toBe(true); s.finishStep(i, perfect(d)[i]!);
+        const can = ch.filter((i) => s.canDo(i)),
+          i = can[Math.floor(rnd() * can.length)]!;
+        expect(s.choose(i)).toBe(true);
+        s.finishStep(i, perfect(d)[i]!);
       }
-      expect(s.finished).toBe(true); expect(s.score().total).toBe(100);
+      expect(s.finished).toBe(true);
+      expect(s.score().total).toBe(100);
     }
   });
 });
@@ -75,7 +106,9 @@ describe('luật điểm', () => {
   const coffee = RECIPES.find((d) => d.id === 'ca-phe-sua-da')!;
   const gram = coffee.steps.flatMap((s) => s.checks).find((c) => c.k === 'num' && c.what === 'Cà phê')!;
   it('giảm đều từ mép chấp nhận ra giới hạn hỏng', () => {
-    expect([lossOf(gram, 13), lossOf(gram, 15), lossOf(gram, 11), lossOf(gram, 8), lossOf(gram, 20)]).toEqual([0, 0, 7, 18, 18]);
+    expect([lossOf(gram, 13), lossOf(gram, 15), lossOf(gram, 11), lossOf(gram, 8), lossOf(gram, 20)]).toEqual([
+      0, 0, 7, 18, 18,
+    ]);
     expect(bandShare(2, [3, 4], [1, 7])).toBe(0.5);
   });
   it('lửa lệch một nấc còn nửa điểm, mức được chấp nhận thêm thì đủ điểm', () => {
@@ -84,7 +117,15 @@ describe('luật điểm', () => {
   });
   it('phạt sai thứ tự, gợi ý, mở công thức có trần', () => {
     const t = (e: object) => scoreDish(coffee, perfect(coffee), e).total;
-    expect([t({ wrongOrder: 1 }), t({ wrongOrder: 9 }), t({ hints: 1 }), t({ hints: 9 }), t({ peeks: 1 }), t({ peeks: 9 }), t({ wrongOrder: -3 })]).toEqual([95, 80, 98, 90, 95, 85, 100]);
+    expect([
+      t({ wrongOrder: 1 }),
+      t({ wrongOrder: 9 }),
+      t({ hints: 1 }),
+      t({ hints: 9 }),
+      t({ peeks: 1 }),
+      t({ peeks: 9 }),
+      t({ wrongOrder: -3 }),
+    ]).toEqual([95, 80, 98, 90, 95, 85, 100]);
   });
   it('mở công thức hoặc sai thứ tự thì chưa thuộc, và không tụt hạng', () => {
     expect(nextState('chua-nau', 'thi', scoreDish(coffee, perfect(coffee), { peeks: 1 }))).toBe('nau-duoc');
@@ -96,11 +137,24 @@ describe('luật điểm', () => {
 describe('trình tự và an toàn của từng món', () => {
   const by = (id: string) => RECIPES.find((d) => d.id === id)!;
   it('bún chả: gắp ra khi giữa viên chả chưa đủ nhiệt thì không đạt', () => {
-    const d = by('bun-cha'), r = perfect(d); d.steps.forEach((s, i) => s.checks.forEach((c, j) => { if (c.id === 'nhiet') r[i]![j] = 39; }));
-    const x = scoreDish(d, r); expect([x.safe, x.total <= RULES.unsafeCap]).toEqual([false, true]);
+    const d = by('bun-cha'),
+      r = perfect(d);
+    d.steps.forEach((s, i) =>
+      s.checks.forEach((c, j) => {
+        if (c.id === 'nhiet') r[i]![j] = 39;
+      }),
+    );
+    const x = scoreDish(d, r);
+    expect([x.safe, x.total <= RULES.unsafeCap]).toEqual([false, true]);
   });
-  it('gỏi cuốn: nhúng bánh, xếp nhân rồi mới cuốn', () => { const d = by('goi-cuon'), i = d.steps.findIndex((s) => s.label.startsWith('Cuốn')); expect(needsOf(d, i)).toEqual([i - 1]); expect(needsOf(d, i - 1)).toEqual([i - 2]); });
-  it('cà phê trứng: lời nhắc trứng sống có ở bước tách trứng', () => expect(by('ca-phe-trung').steps.filter((s) => s.warn)).toHaveLength(1));
+  it('gỏi cuốn: nhúng bánh, xếp nhân rồi mới cuốn', () => {
+    const d = by('goi-cuon'),
+      i = d.steps.findIndex((s) => s.label.startsWith('Cuốn'));
+    expect(needsOf(d, i)).toEqual([i - 1]);
+    expect(needsOf(d, i - 1)).toEqual([i - 2]);
+  });
+  it('cà phê trứng: lời nhắc trứng sống có ở bước tách trứng', () =>
+    expect(by('ca-phe-trung').steps.filter((s) => s.warn)).toHaveLength(1));
 });
 
 describe('ván nấu', () => {
@@ -112,7 +166,9 @@ describe('ván nấu', () => {
     expect(s.blockers(5)).toEqual([1, 4]);
   });
   it('lưu rồi mở lại giữ nguyên, bản hỏng hoặc khác phiên bản thì bỏ', () => {
-    const s = new Session(d, 'thi'); s.finishStep(0, [{ missing: ['Gừng'], extra: [] }]); s.events.peeks = 1;
+    const s = new Session(d, 'thi');
+    s.finishStep(0, [{ missing: ['Gừng'], extra: [] }]);
+    s.events.peeks = 1;
     const j = JSON.parse(JSON.stringify(s.save()));
     const b = Session.load(d, j)!;
     expect([b.done, b.events, b.running()]).toEqual([[0], s.events, s.running()]);
