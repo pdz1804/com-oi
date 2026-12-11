@@ -165,8 +165,8 @@ Cooks are as welcome as programmers: if a step would fail in a real kitchen, ple
 ## Acknowledgements
 
 The game was designed and planned with the agent skills of [Game-Anything](https://github.com/HKUDS/Game-Anything) by
-HKUDS (MIT). Its game-design references (MDA, product rules) and its accessibility, audio, art-direction and
-screen-flow skills shaped the rules, the controls and the look. No Game-Anything code ships in the game.
+the Game-Anything contributors (MIT). Its game-design references (MDA, product rules) and its accessibility, audio,
+art-direction and screen-flow skills shaped the rules, the controls and the look. No Game-Anything code ships in the game.
 
 ## License
 
