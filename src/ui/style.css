@@ -685,6 +685,11 @@ claude-share {
     opacity: 0;
   }
 }
+@keyframes hien {
+  from {
+    opacity: 0;
+  }
+}
 .bang .dau {
   display: flex;
   align-items: baseline;
@@ -714,6 +719,10 @@ claude-share {
   font-size: 15px;
   color: var(--nhat);
   text-wrap: pretty;
+}
+.huong {
+  display: grid;
+  gap: 10px;
 }
 .nhac-an-toan {
   background: #fbe1dc;
@@ -1937,6 +1946,29 @@ i.thi {
   .bang .chi-dan {
     padding: 7px 12px;
     font-size: 14px;
+  }
+  /* Long guidance and a safety note give way first, so the controls never leave the panel */
+  .bang:not(.phang) {
+    display: flex;
+    flex-direction: column;
+  }
+  .bang:not(.phang) > * {
+    flex: none;
+  }
+  /* The panel is full to the brim: sliding in would push the controls out for a moment */
+  .bang.moi > * {
+    animation-name: hien;
+  }
+  .bang:not(.phang) > :is(.huong, .chi-dan) {
+    flex: 0 1 auto;
+    min-height: 3.4em;
+    gap: 6px;
+    overflow-y: auto;
+    scrollbar-width: thin;
+  }
+  .bang .nhac-an-toan {
+    padding: 6px 12px;
+    font-size: 13px;
   }
   .bang .hang .nut {
     min-height: 46px;

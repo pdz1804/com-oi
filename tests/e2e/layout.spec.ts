@@ -69,4 +69,15 @@ for (const [width, height] of sizes)
         });
         expect([...seen]).toEqual([]);
       });
+
+    test('the step with the longest guidance and a safety note keeps its controls in view', async ({ game }) => {
+      const dish = dishById('bun-bo-hue')!;
+      await start(game, dish.id, 'hoc');
+      const seen = new Set<string>();
+      await play(game, dish, {
+        mode: 'hoc',
+        onCheck: async () => (await overflowing(game)).forEach((text) => seen.add(text)),
+      });
+      expect([...seen]).toEqual([]);
+    });
   });

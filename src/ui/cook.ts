@@ -111,6 +111,8 @@ export function openCook(app: App, run: Session) {
   };
   const put = (...k: (Node | null | false)[]) => {
     panel.replaceChildren(...k.filter((x): x is Node => !!x));
+    // the layout for ingredients listed in the panel, only while they are there
+    panel.classList.toggle('phang', !!panel.querySelector(':scope > .phang-ds'));
     panel.classList.remove('moi');
     void panel.offsetWidth;
     panel.classList.add('moi');
@@ -286,9 +288,16 @@ export function openCook(app: App, run: Session) {
           s.checks.length > 1 && ` · ${n + 1}/${s.checks.length}`,
         ),
     );
+  // One block, so that on a short screen it can scroll as a whole while the controls stay in view
   const guide = (s: Step, c: Check) => [
-    s.warn ? h('p', { class: 'nhac-an-toan' }, s.warn) : null,
-    learn ? h('p', { class: 'chi-dan' }, h('b', {}, `Chuẩn: ${goal(c)}. `), s.how) : null,
+    s.warn || learn
+      ? h(
+          'div',
+          { class: 'huong' },
+          s.warn ? h('p', { class: 'nhac-an-toan' }, s.warn) : null,
+          learn ? h('p', { class: 'chi-dan' }, h('b', {}, `Chuẩn: ${goal(c)}. `), s.how) : null,
+        )
+      : null,
   ];
   const offerHowTo = (s: Step) =>
     setHint(

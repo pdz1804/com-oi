@@ -5,7 +5,7 @@ import { buzz } from '../sound.ts';
 import { shuffle, type Kitchen } from './context.ts';
 
 export function pickIngredients(kitchen: Kitchen, s: Step, c: Pick): Promise<CheckResult> {
-  const { stage, sound, learn, exam, panel, tags, put, press, notify, setHint, onTrayTap, title } = kitchen;
+  const { stage, sound, learn, exam, tags, put, press, notify, setHint, onTrayTap, title } = kitchen;
   const names = shuffle([...c.need, ...c.decoys]),
     on = new Set<string>();
   stage.tray(names);
@@ -52,7 +52,7 @@ export function pickIngredients(kitchen: Kitchen, s: Step, c: Pick): Promise<Che
   if (stage.ok) {
     tags.append(...btns.values());
     stage.onTick = place;
-  } else panel.classList.add('phang');
+  }
   put(
     title(s, c, 0),
     learn
