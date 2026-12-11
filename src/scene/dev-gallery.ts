@@ -51,10 +51,8 @@ const VESSELS: VesselId[] = [
   'glass',
   'cup',
 ];
-const lab = { ...meat, ...sea, ...veg, ...green, ...staples, ...pantry } as unknown as Record<
-  string,
-  (...a: never[]) => THREE.Object3D
->;
+/** Every function that makes one model, by its name in the code. */
+const lab = new Map<string, unknown>(Object.entries({ ...meat, ...sea, ...veg, ...green, ...staples, ...pantry }));
 const items: THREE.Object3D[] =
   what === 'hero'
     ? RECIPES.filter((d) => !query.get('names') || query.get('names')!.split(',').includes(d.id)).map((d) =>
@@ -68,8 +66,9 @@ const items: THREE.Object3D[] =
             .split(';')
             .map((q) => {
               const [f, ...a] = q.split(':');
-              if (!Object.hasOwn(lab, f!)) throw new Error(`No model function called ${f}`);
-              return lab[f!]!(...(a.map((x) => (Number.isNaN(+x) ? x : +x)) as never[]));
+              const make = lab.get(f!);
+              if (typeof make !== 'function') throw new Error(`No model function called ${f}`);
+              return (make as (...options: unknown[]) => THREE.Object3D)(...a.map((x) => (Number.isNaN(+x) ? x : +x)));
             })
         : (query.get('names')?.split(',') ?? PROP_NAMES).map(makeProp);
 
