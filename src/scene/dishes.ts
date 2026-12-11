@@ -136,13 +136,14 @@ const HERO: Record<string, () => THREE.Group> = {
     const r = rng(8);
     pool(b, '#d08a36', 1.02, 0.56, { clear: true });
     for (let i = 0; i < 6; i++) {
-      const a = i * 1.047 + 0.3;
+      // patties fill the near side, belly slices the far side, so each can be told apart
+      const a = [0.1, 0.85, 1.6, 2.35, 3.1, 1.25][i]!;
       put(
         b,
         patty('grilled', (i % 3) + 1),
-        Math.cos(a) * 0.55,
+        Math.cos(a) * (i === 5 ? 0.1 : 0.64),
         0.6 + r() * 0.04,
-        Math.sin(a) * 0.52,
+        Math.sin(a) * (i === 5 ? 0.1 : 0.6) + 0.05,
         r() * 3,
         1.04,
         (r() - 0.5) * 0.5,
@@ -150,7 +151,15 @@ const HERO: Record<string, () => THREE.Group> = {
       );
     }
     for (let i = 0; i < 5; i++)
-      put(b, rasher('grilled', (i % 3) + 1), -0.16 + i * 0.1, 0.74 + i * 0.035, -0.16 + i * 0.12, 0.7 + i * 0.22, 0.92);
+      put(
+        b,
+        rasher('grilled', (i % 3) + 1),
+        -0.34 + i * 0.17,
+        0.64 + i * 0.03,
+        -0.52 + (i % 2) * 0.16,
+        1.15 - i * 0.2,
+        0.78,
+      );
     for (let i = 0; i < 10; i++)
       put(
         b,

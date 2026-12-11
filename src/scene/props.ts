@@ -19,6 +19,7 @@ import {
 } from './food/meat.ts';
 import { enamelDish, PANTRY } from './food/pantry.ts';
 import {
+  anise,
   bun,
   crepe,
   egg,
@@ -155,6 +156,12 @@ const PROPS: Record<string, () => THREE.Group> = {
   Phin: phin,
   'Đá viên': iceCubes,
   'Hồi quế đinh hương': spices,
+  'Hoa hồi': () =>
+    group(
+      at(anise(0.3), -0.2, 0.05, 0.08),
+      at(anise(0.26), 0.24, 0.05, 0.16, 0.4),
+      at(anise(0.24), 0.06, 0.05, -0.28, 0.2),
+    ),
 };
 export function makeProp(name: string): THREE.Group {
   const make = PROPS[name];

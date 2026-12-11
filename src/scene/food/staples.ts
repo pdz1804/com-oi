@@ -32,8 +32,41 @@ interface NestShape {
   r: number;
   R: number;
   h: number;
-  /** 1 = round vermicelli, smaller = flat ribbons. */
+  /** Thickness over width: 1 is round vermicelli, 0.2 a flat ribbon. */
   flat?: number;
+}
+/** One strand. Its section is an ellipse that stays roughly level and twists a little, so wide strands read as ribbon. */
+function strand(path: THREE.Vector3[], wide: number, thin: number, twist: number): THREE.BufferGeometry {
+  const ALONG = 34;
+  const ROUND = 6;
+  const curve = new THREE.CatmullRomCurve3(path);
+  const pos: number[] = [];
+  const idx: number[] = [];
+  const side = V();
+  const up = V();
+  for (let i = 0; i <= ALONG; i++) {
+    const t = i / ALONG;
+    const c = curve.getPoint(t);
+    const ahead = curve.getTangent(t);
+    side.crossVectors(ahead, V(0, 1, 0)).normalize();
+    side.applyAxisAngle(ahead, Math.sin(t * 5 + twist) * 0.5);
+    up.crossVectors(side, ahead);
+    for (let j = 0; j < ROUND; j++) {
+      const a = (j / ROUND) * TAU;
+      const x = Math.cos(a) * wide;
+      const y = Math.sin(a) * thin;
+      pos.push(c.x + side.x * x + up.x * y, c.y + side.y * x + up.y * y, c.z + side.z * x + up.z * y);
+      if (i === ALONG) continue;
+      const here = i * ROUND + j;
+      const next = i * ROUND + ((j + 1) % ROUND);
+      idx.push(here, here + ROUND, next, next, here + ROUND, next + ROUND);
+    }
+  }
+  const g = new THREE.BufferGeometry();
+  g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3));
+  g.setIndex(idx);
+  g.computeVertexNormals();
+  return g;
 }
 /** Cooked noodles fall in bundles: strands in a bundle run side by side, bundles loop over each other. */
 export function noodleNest(key: string, s: NestShape): THREE.Mesh {
@@ -69,8 +102,7 @@ export function noodleNest(key: string, s: NestShape): THREE.Mesh {
           const dome = s.h * Math.sqrt(Math.max(0, 1 - q * q * 0.92));
           pts.push(V(px, s.r + dome * (0.25 + layer * 0.75) + lift + Math.sin(t * 5 + wob) * s.r * 0.8, pz));
         }
-        const t = new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts), 34, s.r, 6);
-        t.deleteAttribute('uv');
+        const t = strand(pts, s.r, s.r * (s.flat ?? 1), wob);
         const pos = t.attributes.position as THREE.BufferAttribute;
         const col = new Float32Array(pos.count * 3);
         for (let i = 0; i < pos.count; i++) {
@@ -86,13 +118,7 @@ export function noodleNest(key: string, s: NestShape): THREE.Mesh {
         parts.push(t);
       }
     }
-    const out = mergeGeometries(parts);
-    if (s.flat) {
-      const pos = out.attributes.position as THREE.BufferAttribute;
-      for (let i = 0; i < pos.count; i++) pos.setY(i, pos.getY(i) * s.flat);
-      out.computeVertexNormals();
-    }
-    return out;
+    return mergeGeometries(parts);
   });
   return mesh(
     g,
@@ -101,7 +127,7 @@ export function noodleNest(key: string, s: NestShape): THREE.Mesh {
 }
 /** Flat pho noodles. */
 export const pho = (R = 0.46, bundles = 9): THREE.Mesh =>
-  noodleNest(`pho${R}${bundles}`, { bundles, strands: 6, r: R * 0.058, R, h: R * 0.42, flat: 0.8 });
+  noodleNest(`pho${R}${bundles}`, { bundles: bundles + 1, strands: 6, r: R * 0.05, R, h: R * 0.4, flat: 0.3 });
 /** Round rice vermicelli. */
 export const bun = (R = 0.44, bundles = 11): THREE.Mesh =>
   noodleNest(`bun${R}${bundles}`, { bundles, strands: 8, r: R * 0.036, R, h: R * 0.5 });

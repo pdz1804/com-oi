@@ -30,7 +30,7 @@ export const SOURCE: Record<string, [string, string, 'liquid' | 'powder' | 'drop
   'Bột bắp': ['Bột bắp', '#fbeaa6', 'powder'],
   'Đường thốt nốt': ['Đường thốt nốt', '#b9782f', 'powder'],
   'Cà phê': ['Cà phê xay', '#3d2012', 'powder'],
-  'Hoa hồi': ['Hồi quế đinh hương', '#7a3b1a', 'drop'],
+  'Hoa hồi': ['Hoa hồi', '#7a3b1a', 'drop'],
   'Lòng đỏ': ['Trứng tiệt trùng', '#f59a12', 'drop'],
   Tỏi: ['Tỏi', '#f6e3b0', 'drop'],
   Ớt: ['Ớt', '#d7261e', 'drop'],

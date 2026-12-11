@@ -643,16 +643,16 @@ export class Stage {
           if (paper) break;
           const k = this.foods.filter((x) => x.o.name === f.o.name).indexOf(f);
           f.s = v.inner * (fx.v === 'soup' ? 1.75 : 1.5);
-          f.home.set(k * 0.24 - (n ? 0 : 0.1), floor(f, f.s), k * 0.2);
+          f.home.set(k * 0.24 - (n ? 0 : 0.1), floor(f, f.s) + (fx.v === 'soup' ? 0.1 : 0), k * 0.2);
           break;
         }
         case 'Nạm thái':
-          f.home.set(-0.34, surf + 0.06, -0.2);
-          f.s = 1.35;
+          f.home.set(-0.34, surf + 0.14, -0.34);
+          f.s = 1.12;
           break;
         case 'Bò tái':
-          f.home.set(0.32, surf + 0.04, 0.16);
-          f.s = 1.35;
+          f.home.set(0.32, surf + 0.14, 0.1);
+          f.s = 1.12;
           break;
       }
     for (const f of this.foods)

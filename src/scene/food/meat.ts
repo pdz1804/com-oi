@@ -102,8 +102,8 @@ export function rasher(k: 'raw' | 'grilled', seed = 1): THREE.Mesh {
     const across = p.z / W + 0.5 + noise(p.x * 3, seed) * 0.05;
     paintBelly(d, p.x * 2.4, across, p.y, k === 'raw' ? 'raw' : 'braised', seed * 2.1);
     if (k === 'grilled') {
-      const bar = Math.abs(((p.x * 5.4 + p.z * 1.6 + 20) % 1) - 0.5);
-      over(d, '#1d0a05', smoothstep(0.17, 0.05, bar) * 0.85);
+      const bar = Math.abs(((p.x * 3.2 + p.z * 1.6 + 20) % 1) - 0.5);
+      over(d, '#1d0a05', smoothstep(0.13, 0.04, bar) * 0.75);
       over(d, '#d98a3e', smoothstep(0.1, 0.6, noise(p.x * 8, seed, p.z * 12)) * 0.5);
       over(d, '#1d0a05', smoothstep(0.36, 0.5, Math.abs(p.z / W)) * 0.45);
     }
@@ -155,7 +155,7 @@ export function beefSlice(k: 'raw' | 'done', seed = 1): THREE.Mesh {
   const h = raw ? 0.2 : 0.16;
   const g = sculpt(
     `beef${k}${seed}`,
-    puck(sliceOutline(seed, w, h), raw ? 0.016 : 0.036, 22, 84, 0.3),
+    puck(sliceOutline(seed, w, h), raw ? 0.016 : 0.02, 22, 84, 0.3),
     (p, _n, d, _u, v) => {
       const rim = v > 1 ? 2 - v : v;
       const fibre = noise(p.x * 46, seed, p.z * 10) * 0.6 + noise(p.x * 90, seed, p.z * 22) * 0.4;
@@ -187,10 +187,11 @@ export function rawBeef(): THREE.Group {
 }
 export function cookedBeef(): THREE.Group {
   const g = group();
-  for (let i = 0; i < 5; i++) {
+  // thin slices fanned out, each resting on the one before
+  for (let i = 0; i < 7; i++) {
     const s = beefSlice('done', (i % 3) + 1);
-    s.position.set(i * 0.11 - 0.22, 0.05 + i * 0.03, i * 0.035 - 0.06);
-    s.rotation.set(0.12, 0.35 + i * 0.05, 0.1);
+    s.position.set(i * 0.095 - 0.29, 0.05 + i * 0.016, Math.sin(i * 1.3) * 0.04);
+    s.rotation.set(0.05, Math.PI / 2 - 0.25 + i * 0.07, 0.3);
     g.add(s);
   }
   return g;
