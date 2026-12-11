@@ -52,13 +52,13 @@ Stars: 60 ★, 75 ★★, 90 ★★★.
 
 ## Progress of a dish
 
-```mermaid
-flowchart LR
-  new["Chưa nấu<br/>0 %"] -->|"any game"| tried["Đã thử<br/>10 %"]
-  tried -->|"Học"| learnt["Đã học<br/>30 %"]
-  learnt -->|"Luyện 75+<br/>or Thi 60+"| able["Nấu được<br/>60 %"]
-  able -->|"Thi 80+,<br/>clean"| mastered["Đã thuộc<br/>100 %"]
-```
+| Status       | Progress | How to get there                          |
+| ------------ | -------- | ----------------------------------------- |
+| **Chưa nấu** | 0 %      |                                           |
+| **Đã thử**   | 10 %     | Finish any game                           |
+| **Đã học**   | 30 %     | Finish a game in Học                      |
+| **Nấu được** | 60 %     | Luyện from 75 points, or Thi from 60      |
+| **Đã thuộc** | 100 %    | Thi from 80 points, and the game is clean |
 
 "Clean" means: the recipe stayed closed, no step out of order, no unsafe food, and at least half the points on the one
 step that makes or breaks the dish. Steps can be skipped (a clean Exam goes straight to _đã thuộc_), and a dish never

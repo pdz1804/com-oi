@@ -24,7 +24,7 @@
   </tr>
   <tr>
     <td align="center"><img src="docs/media/result-desktop.jpg" alt="A score sheet: 91 out of 100 for phở, with every deduction explained" width="420" /><br /><sub>A receipt for every point you lost</sub></td>
-    <td align="center"><img src="docs/media/menu-phone.jpg" alt="Bún chả on a phone" width="136" />&nbsp;<img src="docs/media/cook-phone.jpg" alt="Setting the simmering time of phở broth on a phone" width="136" />&nbsp;<img src="docs/media/result-phone.jpg" alt="A score sheet on a phone" width="136" /><br /><sub>The same game on a phone</sub></td>
+    <td align="center"><img src="docs/media/menu-phone.jpg" alt="Bún chả on a phone" width="104" />&nbsp;<img src="docs/media/cook-phone.jpg" alt="Setting the simmering time of phở broth on a phone" width="104" />&nbsp;<img src="docs/media/result-phone.jpg" alt="A score sheet on a phone" width="104" /><br /><sub>The same game on a phone</sub></td>
   </tr>
 </table>
 

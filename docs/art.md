@@ -7,11 +7,6 @@ built by code when the page opens. The only files loaded are two fonts.
 
 ## Three layers
 
-```mermaid
-flowchart LR
-  SHAPE["1. Sculpt<br/>push and paint<br/>each vertex"] --> SKIN["2. Surface<br/>grain, relief,<br/>light inside soft things"] --> LIGHT["3. Light<br/>a kitchen to reflect"] --> FOOD["Food"]
-```
-
 | Layer   | File                 | What it does                                                                                                                  |
 | ------- | -------------------- | ----------------------------------------------------------------------------------------------------------------------------- |
 | Sculpt  | `scene/sculpt.ts`    | Starts from a dense ball, chunk, limb or blade. A small function moves and colours every vertex: fat in pork, veins on a leaf |

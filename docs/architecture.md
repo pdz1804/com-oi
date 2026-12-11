@@ -96,11 +96,11 @@ screen.
 
 ## Tests
 
-| Layer      | What                                                                                                | Command                     |
-| ---------- | --------------------------------------------------------------------------------------------------- | --------------------------- |
-| Unit       | Every recipe's data, every scoring rule, saved progress, the texts of the score sheet               | `pnpm test`                 |
-| End-to-end | A robot plays through the real interface: all dishes, every hazard, every penalty, six screen sizes | `pnpm test:e2e`             |
-| All modes  | The same with Practice and Learn for every dish                                                     | `ALL_MODES=1 pnpm test:e2e` |
+| Layer      | What                                                                                                  | Command                     |
+| ---------- | ----------------------------------------------------------------------------------------------------- | --------------------------- |
+| Unit       | Every recipe's data, every scoring rule, saved progress, the texts of the score sheet                 | `pnpm test`                 |
+| End-to-end | A robot plays through the real interface: all dishes, every hazard, every penalty, seven screen sizes | `pnpm test:e2e`             |
+| All modes  | The same with Practice and Learn for every dish                                                       | `ALL_MODES=1 pnpm test:e2e` |
 
 On your computer Playwright uses your Chrome and your graphics card. The CI machines have none, so there the game is
 played in its no-WebGL mode, and one test tagged `@3d` runs on software rendering.
