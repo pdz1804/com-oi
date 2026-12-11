@@ -10,17 +10,17 @@ export const perfect = (d: Dish): Results =>
   );
 const addsUp = (r: Score) => expect(100 - r.lines.reduce((a, l) => a + l.lost, 0)).toBe(r.total);
 
-describe.each(RECIPES.map((d) => [d.id, d] as const))('dữ liệu món %s', (_, d) => {
+describe.each(RECIPES.map((d) => [d.id, d] as const))('recipe data of %s', (_, d) => {
   const all = d.steps.flatMap((s) => s.checks),
     ids = all.flatMap((c) => (c.id ? [c.id] : []));
-  it('có tổng 100 điểm, một bước cốt lõi, đủ nguồn', () => {
+  it('adds up to 100 points, has one core check and a source', () => {
     expect(all.reduce((a, c) => a + c.pts, 0)).toBe(100);
     expect(all.filter((c) => c.core)).toHaveLength(1);
     expect(d.source).toMatch(/^https:\/\//);
     expect(d.chef && d.ing.length && d.v).toBeTruthy();
     expect(new Set(ids).size).toBe(ids.length);
   });
-  it('các khoảng chấm lồng nhau đúng', () => {
+  it('has scoring ranges that nest correctly', () => {
     for (const c of all)
       if (c.k === 'num' || c.k === 'cue') {
         const [b0, b1] = c.bad,
@@ -29,15 +29,15 @@ describe.each(RECIPES.map((d) => [d.id, d] as const))('dữ liệu món %s', (_,
       }
     for (const c of all) if (c.k === 'act') expect(c.alts.length).toBeGreaterThan(0);
   });
-  it('tên việc không lộ con số', () => {
+  it('never gives away a number in a job name', () => {
     for (const s of d.steps) expect(s.label, s.label).not.toMatch(/\d/);
   });
-  it('làm đúng hết được 100 và lên Đã thuộc', () => {
+  it('scores 100 and reaches mastery when everything is right', () => {
     const r = scoreDish(d, perfect(d));
     expect([r.total, r.stars, r.lines.length, r.safe]).toEqual([100, 3, 0, true]);
     expect(nextState('chua-nau', 'thi', r)).toBe('da-thuoc');
   });
-  it('mỗi mối nguy tự bật khi nấu sai hoặc thiếu kết quả', () => {
+  it('raises every hazard on a wrong or missing result', () => {
     for (const h of d.hazards) {
       expect(h.ids.every((id) => ids.includes(id))).toBe(true);
       const tries: [string[], unknown][] = [
@@ -66,13 +66,13 @@ describe.each(RECIPES.map((d) => [d.id, d] as const))('dữ liệu món %s', (_,
       }
     }
   });
-  it('dấu hiệu an toàn còn ở mức chưa tới thì luôn là lỗi an toàn', () => {
+  it('treats an underdone safety cue as unsafe, always', () => {
     for (const h of d.hazards)
       for (const c of all)
         if (c.k === 'cue' && h.ids.length === 1 && h.ids[0] === c.id)
           expect(h.min, c.what).toBeGreaterThanOrEqual(c.ok[0]);
   });
-  it('kết quả trống không bao giờ đạt, phạt quá tay không xuống dưới 0', () => {
+  it('never passes an empty result and never drops below 0', () => {
     for (const bad of [[], d.steps.map(() => []), d.steps.map((s) => s.checks.map(() => null))]) {
       const x = scoreDish(d, bad as Results);
       addsUp(x);
@@ -82,7 +82,7 @@ describe.each(RECIPES.map((d) => [d.id, d] as const))('dữ liệu món %s', (_,
     addsUp(z);
     expect(z.total).toBeGreaterThanOrEqual(0);
   });
-  it('luôn có việc làm được cho tới khi xong, theo mọi thứ tự ngẫu nhiên', () => {
+  it('always offers a job that can be done, in any random order', () => {
     d.steps.forEach((_, i) => expect(needsOf(d, i)).not.toContain(i));
     let seed = 7;
     const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
@@ -102,20 +102,20 @@ describe.each(RECIPES.map((d) => [d.id, d] as const))('dữ liệu món %s', (_,
   });
 });
 
-describe('luật điểm', () => {
+describe('scoring rules', () => {
   const coffee = RECIPES.find((d) => d.id === 'ca-phe-sua-da')!;
   const gram = coffee.steps.flatMap((s) => s.checks).find((c) => c.k === 'num' && c.what === 'Cà phê')!;
-  it('giảm đều từ mép chấp nhận ra giới hạn hỏng', () => {
+  it('falls evenly from the accepted edge to the bad limit', () => {
     expect([lossOf(gram, 13), lossOf(gram, 15), lossOf(gram, 11), lossOf(gram, 8), lossOf(gram, 20)]).toEqual([
       0, 0, 7, 18, 18,
     ]);
     expect(bandShare(2, [3, 4], [1, 7])).toBe(0.5);
   });
-  it('lửa lệch một nấc còn nửa điểm, mức được chấp nhận thêm thì đủ điểm', () => {
+  it('gives half the points for heat one level off, all of them for an accepted level', () => {
     const c = { k: 'heat', pts: 6, what: 'Lửa', target: 1, also: [2] } as const;
     expect([1, 2, 0, 3, 4].map((v) => lossOf({ ...c, also: [2] }, v))).toEqual([0, 0, 3, 6, 6]);
   });
-  it('phạt sai thứ tự, gợi ý, mở công thức có trần', () => {
+  it('caps the penalties for wrong order, hints and opening the recipe', () => {
     const t = (e: object) => scoreDish(coffee, perfect(coffee), e).total;
     expect([
       t({ wrongOrder: 1 }),
@@ -127,16 +127,16 @@ describe('luật điểm', () => {
       t({ wrongOrder: -3 }),
     ]).toEqual([95, 80, 98, 90, 95, 85, 100]);
   });
-  it('mở công thức hoặc sai thứ tự thì chưa thuộc, và không tụt hạng', () => {
+  it('blocks mastery after opening the recipe or a wrong order, and never demotes', () => {
     expect(nextState('chua-nau', 'thi', scoreDish(coffee, perfect(coffee), { peeks: 1 }))).toBe('nau-duoc');
     expect(nextState('chua-nau', 'thi', scoreDish(coffee, perfect(coffee), { wrongOrder: 1 }))).toBe('nau-duoc');
     expect(nextState('da-thuoc', 'luyen', scoreDish(coffee, []))).toBe('da-thuoc');
   });
 });
 
-describe('trình tự và an toàn của từng món', () => {
+describe('order and safety of single dishes', () => {
   const by = (id: string) => RECIPES.find((d) => d.id === id)!;
-  it('bún chả: gắp ra khi giữa viên chả chưa đủ nhiệt thì không đạt', () => {
+  it('bun cha: taking the patties off before the centre is hot enough fails', () => {
     const d = by('bun-cha'),
       r = perfect(d);
     d.steps.forEach((s, i) =>
@@ -147,25 +147,44 @@ describe('trình tự và an toàn của từng món', () => {
     const x = scoreDish(d, r);
     expect([x.safe, x.total <= RULES.unsafeCap]).toEqual([false, true]);
   });
-  it('gỏi cuốn: nhúng bánh, xếp nhân rồi mới cuốn', () => {
+  it('goi cuon: dip the paper, lay the filling, then roll', () => {
     const d = by('goi-cuon'),
       i = d.steps.findIndex((s) => s.label.startsWith('Cuốn'));
     expect(needsOf(d, i)).toEqual([i - 1]);
     expect(needsOf(d, i - 1)).toEqual([i - 2]);
   });
-  it('cà phê trứng: lời nhắc trứng sống có ở bước tách trứng', () =>
+  it('ca phe trung: the raw egg warning is on the step that separates the eggs', () =>
     expect(by('ca-phe-trung').steps.filter((s) => s.warn)).toHaveLength(1));
 });
 
-describe('ván nấu', () => {
+describe('a game', () => {
   const d = RECIPES[0]!;
-  it('chọn việc chưa tới lượt thì bị phạt và ván không đổi', () => {
+  it('penalises a job chosen too early and stays the same otherwise', () => {
     const s = new Session(d, 'luyen');
     expect(s.choose(5)).toBe(false);
     expect([s.events.wrongOrder, s.done.length, s.running()]).toEqual([1, 0, 95]);
     expect(s.blockers(5)).toEqual([1, 4]);
   });
-  it('lưu rồi mở lại giữ nguyên, bản hỏng hoặc khác phiên bản thì bỏ', () => {
+  it('offers at most three jobs, always with one that can be done', () => {
+    const s = new Session(d, 'luyen');
+    s.finishStep(0, [{ missing: [], extra: [] }]);
+    while (!s.finished) {
+      const jobs = s.choices();
+      expect(jobs.length).toBeLessThanOrEqual(3);
+      const open = jobs.filter((i) => s.canDo(i));
+      expect(open.length).toBeGreaterThan(0);
+      expect(s.choose(open[0]!)).toBe(true);
+      s.finishStep(open[0]!, perfect(d)[open[0]!]!);
+    }
+    expect([s.score().total, s.events.wrongOrder]).toEqual([100, 0]);
+  });
+  it('practises the chosen steps in order and without penalties', () => {
+    const s = new Session(d, 'hoc', [3, 5]);
+    expect([s.canDo(5), s.choose(5), s.events.wrongOrder, s.available()]).toEqual([false, false, 0, [3]]);
+    s.finishStep(3, []);
+    expect(s.available()).toEqual([5]);
+  });
+  it('survives save and load, and drops a broken or outdated save', () => {
     const s = new Session(d, 'thi');
     s.finishStep(0, [{ missing: ['Gừng'], extra: [] }]);
     s.events.peeks = 1;
