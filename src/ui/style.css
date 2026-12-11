@@ -733,6 +733,14 @@ claude-share {
   justify-content: center;
   gap: 12px;
 }
+/* When the panel has to scroll, its buttons stay in reach. The shadow hides what scrolls below them. */
+.bang > .hang:last-child {
+  position: sticky;
+  bottom: 8px;
+  z-index: 1;
+  background: var(--men);
+  box-shadow: 0 5px 0 var(--men);
+}
 .hang output {
   margin-right: auto;
   font-weight: 600;
@@ -1914,6 +1922,31 @@ i.thi {
     align-self: end;
     padding: 12px 16px;
     gap: 9px;
+  }
+  .bang .dau {
+    flex-direction: column-reverse;
+    align-items: flex-start;
+    gap: 0;
+  }
+  .bang .dau small {
+    font-size: 12px;
+  }
+  .bang h2 {
+    font-size: 19px;
+  }
+  .bang .chi-dan {
+    padding: 7px 12px;
+    font-size: 14px;
+  }
+  .bang .hang .nut {
+    min-height: 46px;
+  }
+  /* Without 3D the ingredients stand in the panel: they scroll, the button below them stays */
+  .bang.phang {
+    grid-template-rows: auto auto minmax(0, 1fr) auto;
+  }
+  .phang-ds {
+    max-height: none;
   }
   .viecs {
     grid-template-columns: 1fr;

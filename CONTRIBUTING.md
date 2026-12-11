@@ -27,13 +27,14 @@ Playwright uses your installed Chrome. Without Chrome, run `pnpm exec playwright
 | `pnpm format`              | Prettier, write                                                        |
 | `pnpm test`                | Unit tests                                                             |
 | `pnpm test:coverage`       | Unit tests with coverage and its thresholds                            |
-| `pnpm test:e2e`            | A robot plays every dish in a real browser, about 9 minutes            |
+| `pnpm test:e2e`            | A robot plays every dish in a real browser, about 10 minutes           |
 | `pnpm check:release-notes` | The current version has release notes                                  |
 | `pnpm check`               | Everything above except `test:e2e`                                     |
 | `pnpm thumbnails`          | Renders the dish pictures of the menu again                            |
 
 Run `pnpm check` before opening a pull request, and `pnpm test:e2e` when gameplay, the scene or the interface changed.
-To repeat one dish: `pnpm test:e2e -g pho-bo`.
+To repeat one dish: `pnpm test:e2e -g pho-bo`. To rehearse what CI runs: `CI=1 E2E_CHANNEL=chrome pnpm test:e2e`, with
+`COM_OI_URL` set to a server that already runs.
 
 ## Git hooks
 

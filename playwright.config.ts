@@ -1,6 +1,10 @@
 import { defineConfig } from '@playwright/test';
 
 const CI = !!process.env.CI;
+/** `CI=1 E2E_CHANNEL=chrome pnpm test:e2e` rehearses the CI run with the Chrome you have installed. */
+const channel = process.env.E2E_CHANNEL;
+/** Test a copy of the game that already runs somewhere, such as the live site. */
+const url = process.env.COM_OI_URL;
 
 /** The test machine on GitHub has no graphics card, so WebGL is drawn by the processor there. */
 const software = ['--use-angle=swiftshader', '--enable-unsafe-swiftshader'];
@@ -21,7 +25,7 @@ export default defineConfig({
   forbidOnly: CI,
   reporter: CI ? [['list'], ['github'], ['html', { open: 'never' }]] : 'list',
   use: {
-    baseURL: process.env.COM_OI_URL ?? 'http://127.0.0.1:5189/',
+    baseURL: url ?? 'http://127.0.0.1:5189/',
     viewport: { width: 390, height: 844 },
     contextOptions: { reducedMotion: 'reduce' },
     actionTimeout: CI ? 60_000 : 20_000,
@@ -30,17 +34,19 @@ export default defineConfig({
   },
   projects: CI
     ? [
-        { name: 'flat', grepInvert: /@3d/, use: { launchOptions: { args: noWebGL } } },
-        { name: 'software-3d', grep: /@3d/, use: { launchOptions: { args: software } } },
+        { name: 'flat', grepInvert: /@3d/, use: { channel, launchOptions: { args: noWebGL } } },
+        { name: 'software-3d', grep: /@3d/, use: { channel, launchOptions: { args: software } } },
       ]
     : [
         { name: '3d', grepInvert: /@flat/, use: { channel: 'chrome', launchOptions: { args: graphicsCard } } },
         { name: 'flat', grep: /@flat/, use: { channel: 'chrome', launchOptions: { args: noWebGL } } },
       ],
-  webServer: {
-    command: 'pnpm build && pnpm preview',
-    url: 'http://127.0.0.1:5189/',
-    reuseExistingServer: !CI,
-    timeout: 120_000,
-  },
+  webServer: url
+    ? undefined
+    : {
+        command: 'pnpm build && pnpm preview',
+        url: 'http://127.0.0.1:5189/',
+        reuseExistingServer: !CI,
+        timeout: 120_000,
+      },
 });

@@ -3,14 +3,18 @@ import { expect, type Page } from '@playwright/test';
 import { RECIPES, dishById } from '../../src/data/recipes.ts';
 import { play, start, test } from './player.ts';
 
-/** Texts of visible controls and headings that cross the edge of the window. Scrolling areas do not count. */
+/**
+ * Texts of visible controls and headings that cross the edge of the window, or of the panel they stand in. Scrolling
+ * areas do not count.
+ */
 const overflowing = (page: Page) =>
   page.evaluate(() =>
     [...document.querySelectorAll<HTMLElement>('button, h1, h2, output, .the')]
       .filter((e) => !e.closest('.dai, .loc, .phieu, dialog, .phang-ds') && getComputedStyle(e).visibility !== 'hidden')
       .filter((e) => {
         const b = e.getBoundingClientRect();
-        return b.width && (b.left < -1 || b.right > innerWidth + 1 || b.top < -1 || b.bottom > innerHeight + 1);
+        const bottom = e.closest('.bang')?.getBoundingClientRect().bottom ?? innerHeight;
+        return b.width && (b.left < -1 || b.right > innerWidth + 1 || b.top < -1 || b.bottom > bottom + 1);
       })
       .map((e) => (e.textContent || e.className).slice(0, 30)),
   );
@@ -47,18 +51,22 @@ for (const [width, height] of sizes)
   test.describe(`${width}x${height}`, () => {
     test.use({ viewport: { width, height } });
 
-    test('everything stays on the screen', async ({ game }) => {
+    test('the menu stays on the screen', async ({ game }) => {
       for (const dish of RECIPES) {
         await game.click(`.mon[data-id="${dish.id}"]`);
         await expect.poll(() => overflowing(game), { message: `menu: ${dish.id}` }).toEqual([]);
         expect(await overlapping(game), `menu: ${dish.id}`).toEqual([]);
       }
-      await start(game, 'banh-xeo', 'luyen');
-      const seen = new Set<string>();
-      await play(game, dishById('banh-xeo')!, {
-        mode: 'luyen',
-        onCheck: async () => (await overflowing(game)).forEach((text) => seen.add(text)),
-      });
-      expect([...seen]).toEqual([]);
     });
+
+    for (const mode of ['hoc', 'luyen'] as const)
+      test(`a whole game in ${mode} mode stays on the screen`, async ({ game }) => {
+        await start(game, 'banh-xeo', mode);
+        const seen = new Set<string>();
+        await play(game, dishById('banh-xeo')!, {
+          mode,
+          onCheck: async () => (await overflowing(game)).forEach((text) => seen.add(text)),
+        });
+        expect([...seen]).toEqual([]);
+      });
   });

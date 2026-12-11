@@ -1,5 +1,5 @@
 // Situations that break easily: food safety, wrong order, hints, saved games, keyboard only, no WebGL, a real finger.
-import { expect } from '@playwright/test';
+import { expect, type Locator, type Page } from '@playwright/test';
 import { RECIPES, dishById } from '../../src/data/recipes.ts';
 import type { Pick } from '../../src/data/types.ts';
 import { play, ready, start, test, total } from './player.ts';
@@ -163,22 +163,39 @@ test('without WebGL the game says so and can still be won @flat', async ({ game 
   await (await total(game)).toHaveText('100');
 });
 
+/** Time on the 3D stage is counted in drawn frames: without a graphics card one frame can take a second. */
+const frames = (page: Page, count: number) =>
+  page.evaluate(async (n) => {
+    for (let i = 0; i < n; i++) await new Promise(requestAnimationFrame);
+  }, count);
+
+/** Wait until an element has stayed in one place for ten frames. */
+const atRest = (element: Locator) =>
+  element.evaluate(async (e) => {
+    let before = '';
+    for (let still = 0; still < 10;) {
+      await new Promise(requestAnimationFrame);
+      const { x, y } = e.getBoundingClientRect();
+      const now = `${x} ${y}`;
+      still = now === before ? still + 1 : 0;
+      before = now;
+    }
+  });
+
 test.describe('on the 3D stage', () => {
-  test.use({ viewport: { width: 1280, height: 800 }, contextOptions: { reducedMotion: 'no-preference' } });
+  // A small window: without a graphics card every pixel costs time.
+  test.use({ viewport: { width: 844, height: 390 }, contextOptions: { reducedMotion: 'no-preference' } });
 
   test('a finger picks the 3D models and pours by holding @3d', async ({ game }) => {
+    test.slow(!!process.env.CI, 'Without a graphics card a game takes minutes.');
     await start(game, sauce.id, 'hoc');
     const tag = (name: string) => game.locator(`.nhan-mon .nhan[data-ten="${name}"]`);
+    await atRest(tag(sauceTray.need.at(-1)!)); // the tray slides in
     for (const name of sauceTray.need) {
-      // The tray slides in: wait until the name tag stays in one place, then tap the model above it.
-      let box = await tag(name).boundingBox();
-      await expect(async () => {
-        const before = box;
-        box = await tag(name).boundingBox();
-        expect(box).toEqual(before);
-      }).toPass();
+      // Tap the model itself, above its name.
+      const box = await tag(name).boundingBox();
       await game.mouse.click(box!.x + box!.width / 2, box!.y - 22);
-      await expect(tag(name)).toHaveAttribute('aria-pressed', 'true');
+      await expect(tag(name)).toHaveAttribute('aria-pressed', 'true', { timeout: 20_000 });
     }
     await game.click('#xong');
 
@@ -186,10 +203,11 @@ test.describe('on the 3D stage', () => {
     const amount = async () => Number(await game.inputValue('.thuoc input'));
     await game.mouse.move(pour.x + 20, pour.y + 20);
     await game.mouse.down();
-    await expect.poll(amount).toBeGreaterThan(0.5);
+    await expect.poll(amount, { timeout: 60_000 }).toBeGreaterThan(0.5);
     await game.mouse.up();
+    await frames(game, 2);
     const poured = await amount();
-    await game.waitForTimeout(400);
+    await frames(game, 10);
     expect(await amount()).toBe(poured);
   });
 });
