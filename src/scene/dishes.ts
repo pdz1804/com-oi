@@ -1,107 +1,538 @@
-// 11 món đã hoàn thành, dùng ở thực đơn, ảnh nhỏ và bảng điểm. Bán kính khoảng 1,4.
+/** The eleven finished dishes, shown on the menu, in thumbnails and on the results screen. About 1.4 units in radius. */
 import * as THREE from 'three';
-import { at, box, cyl, geo, glass, group, liquid, mat, mesh, noiseBump, rng, scatter, sphere, TAU, tex, wet, glaze } from './kit.ts';
-import { anise, bellyMats, chili, citrusHalf, crepe, egg, fishSteak, foamCap, garlic, herbs, leaf, makeProp, noodles, phin, porkCube, ring, shrimp, slice, sprouts, marble } from './props.ts';
+import {
+  chiliCoins,
+  coins,
+  cracklings,
+  garlicBits,
+  onionRings,
+  peanuts,
+  pepperGrains,
+  sticks,
+  strew,
+  wedges,
+} from './food/garnish.ts';
+import { leaves, leafOf, saladPlate, scallions, sprigs } from './food/greens.ts';
+import { beefSlice, patty, porkCube, rasher } from './food/meat.ts';
+import { fishSteak, shrimp } from './food/seafood.ts';
+import { anise, bean, bun, crepe, egg, foamCap, iceCube, oilDrops, phin, pho } from './food/staples.ts';
+import { carrotCoin, chili, garlic, kohlrabiCoin, lime, limeHalf, sprouts } from './food/vegetables.ts';
+import { cyl, flesh, geo, glass, group, liquid, mat, mesh, rng, scatter, sphere, stain, TAU, tex } from './kit.ts';
+import { limb, over, sculpt, ink } from './sculpt.ts';
+import { noise, smoothstep } from './noise.ts';
 import { chopsticks, makeVessel, spoon } from './vessels.ts';
 
-const put = (g: THREE.Object3D, o: THREE.Object3D, x: number, y: number, z: number, ry = 0, s = 1, rx = 0, rz = 0) => { o.position.set(x, y, z); o.rotation.set(rx, ry, rz, 'YXZ'); o.scale.multiplyScalar(s); g.add(o); return o; };
-const pool = (g: THREE.Object3D, c: string, r: number, y: number, o = {}) => { const l = liquid(c, r, o); l.position.y = y; g.add(l); return l; };
-const chiliRings = (g: THREE.Object3D, n: number, R: number, y: number, seed = 2, c = '#d7261e') => { const r = rng(seed); for (let i = 0; i < n; i++) put(g, ring(c, 0.055 + r() * 0.02, 0.03, 0.45), (r() - 0.5) * 2 * R, y + r() * 0.02, (r() - 0.5) * 2 * R, r() * 3, 1, (r() - 0.5) * 0.6); };
-const scallion = (g: THREE.Object3D, n: number, R: number, y: number, seed = 3) => { const r = rng(seed); for (let i = 0; i < n; i++) { const a = r() * TAU, d = Math.sqrt(r()) * R; put(g, ring(i % 4 ? '#4f9d3a' : '#d7eeb0', 0.045 + r() * 0.015, 0.045, 0.5), Math.cos(a) * d, y + r() * 0.03, Math.sin(a) * d, r() * 3, 1, (r() - 0.5) * 1.4); } };
+/** Add `o` to `g` at a position, turned by `ry`, scaled by `s`, then tilted. */
+const put = <T extends THREE.Object3D>(
+  g: THREE.Object3D,
+  o: T,
+  x: number,
+  y: number,
+  z: number,
+  ry = 0,
+  s = 1,
+  rx = 0,
+  rz = 0,
+): T => {
+  o.position.set(x, y, z);
+  o.rotation.set(rx, ry, rz, 'YXZ');
+  o.scale.multiplyScalar(s);
+  g.add(o);
+  return o;
+};
+/**
+ * Liquid in a bowl. Clear broth is two layers: one multiplies whatever lies below, the way stained glass does, and a
+ * faint one on top carries the ripples and the shine. A single see-through disc would look like milk tea instead.
+ */
+const pool = (g: THREE.Object3D, c: string, r: number, y: number, o: { clear?: boolean; opacity?: number } = {}) => {
+  const l = liquid(c, r, { opacity: o.clear ? 0.2 : o.opacity });
+  l.position.y = y;
+  l.renderOrder = 2;
+  g.add(l);
+  if (!o.clear) return;
+  const tint = mesh(
+    geo(`tint${r}`, () => new THREE.CircleGeometry(r, 56).rotateX(-Math.PI / 2)),
+    stain(c),
+    [0, y - 0.004, 0],
+  );
+  tint.castShadow = tint.receiveShadow = false;
+  tint.renderOrder = 1;
+  g.add(tint);
+};
 
 const HERO: Record<string, () => THREE.Group> = {
   'pho-bo'() {
-    const v = makeVessel('soup'), g = v.g; pool(g, '#b9782a', 1.08, 0.62, { opacity: 0.93 });
-    put(g, noodles('phoh', '#fffaf0', 0.036, 40, 0.8, 0.6), 0.02, 0.54, 0.04, 0, 1.14);
-    const tai = wet('#ffffff', { map: marble('tai', '#d8424a', '#ffd9cf', 22), side: THREE.DoubleSide }), nam = wet('#ffffff', { map: marble('namc', '#8a5a42', '#e2c19d', 34) });
-    for (let i = 0; i < 5; i++) put(g, slice('bt', 0.28, 0.19, tai, 0.035, 0.018), -0.42 + i * 0.17, 0.74 + i * 0.012, 0.28 - i * 0.07, 0.5 + i * 0.22, 1.12, 0.12);
-    for (let i = 0; i < 4; i++) put(g, slice('nt', 0.26, 0.15, nam, 0.02, 0.04), 0.1 + i * 0.16, 0.74 + i * 0.014, -0.42 + i * 0.1, -0.4 + i * 0.14, 1.12, 0.1);
-    const r = rng(6); for (let i = 0; i < 7; i++) put(g, ring('#fbf6ea', 0.15 + r() * 0.07, 0.018, 0.87), (r() - 0.5) * 0.9, 0.8 + r() * 0.03, (r() - 0.5) * 0.9, 0, 1, (r() - 0.5) * 0.7, (r() - 0.5) * 0.7);
-    scallion(g, 34, 0.86, 0.75); put(g, herbs('ngo', '#3f9130', 5), -0.1, 0.76, -0.12, 0, 0.7); chiliRings(g, 5, 0.5, 0.8);
-    put(g, chopsticks(), 1.55, 0.02, 0.1, 0.18); put(g, citrusHalf(0.2, '#c9e27a', '#86bd3c', [0, 0, 0]), -1.45, 0, 0.75, 0.5); put(g, anise(0.17), -1.5, 0.04, 0.22);
+    const g = makeVessel('soup').g;
+    pool(g, '#c98a3a', 1.08, 0.62, { clear: true });
+    put(g, pho(0.86, 13), 0, 0.46, 0.04, 0.4);
+    for (let i = 0; i < 6; i++)
+      put(
+        g,
+        beefSlice('raw', (i % 4) + 1),
+        -0.5 + i * 0.17,
+        0.8 + i * 0.012,
+        0.34 - i * 0.06,
+        0.5 + i * 0.3,
+        1.16,
+        0.14,
+        (i % 2) * 0.1,
+      );
+    for (let i = 0; i < 5; i++)
+      put(
+        g,
+        beefSlice('done', (i % 3) + 1),
+        0.02 + i * 0.15,
+        0.82 + i * 0.016,
+        -0.46 + i * 0.07,
+        -0.4 + i * 0.12,
+        1.2,
+        0.14,
+      );
+    g.add(
+      onionRings('onion', 11, strew(0.6, 0.86, { tilt: 0.7 }), 6),
+      scallions(90, 0.8, 0.82, 3, 0.08),
+      chiliCoins(9, 0.6, 0.9, 3),
+      oilDrops(46, 1.02, 0.628, '#f0b24a', 2),
+      pepperGrains(40, strew(0.8, 0.84, { h: 0.05 }), 0.012),
+    );
+    put(g, sprigs('cilantro', 5, 5), -0.14, 0.86, -0.1, 0.7, 0.72);
+    put(g, sprigs('basil', 3, 6), 0.42, 0.86, 0.4, 2.2, 0.72);
+    put(g, chopsticks(), 1.55, 0.02, 0.1, 0.18);
+    put(g, limeHalf(0.2, [0, 0, 0]), -1.45, 0, 0.75, 0.5);
+    put(g, anise(0.17), -1.5, 0.04, 0.22);
     return g;
   },
+
   'banh-xeo'() {
-    const v = makeVessel('plate'), g = v.g;
-    for (let i = 0; i < 6; i++) put(g, makeProp('Rau sống').children[i]!.clone(), -0.75 + i * 0.1, 0.16, -0.62 + (i % 2) * 0.14, i, 1.5, 0.3);
-    const c = crepe(true); put(g, c, 0, 0.12, 0.42, -0.06, 1.28);
-    put(g, sprouts(46, 0.7), 0.05, 0.2, 0.5, 0, 1.1); for (let i = 0; i < 5; i++) put(g, shrimp('#f0713c', 0.58), -0.72 + i * 0.36, 0.2 + (i % 2) * 0.05, 0.56 + Math.sin(i) * 0.06, i * 1.2, 1);
-    for (let i = 0; i < 4; i++) put(g, porkCube('done', 0.17), -0.5 + i * 0.34, 0.2, 0.68, i, 1);
-    const d = makeVessel('dip').g; pool(d, '#d9a04a', 0.78, 0.42, { opacity: 0.9 }); chiliRings(d, 5, 0.4, 0.44); put(g, d, 1.28, 0.0, 0.82, 0, 0.52);
+    const g = makeVessel('plate').g;
+    put(g, saladPlate(), -0.55, 0.12, -0.62, 0.6, 1.35);
+    put(g, saladPlate(), 0.3, 0.1, -0.82, 2.2, 1.05);
+    put(g, crepe(true), 0, 0.12, 0.42, -0.06, 1.28);
+    put(g, sprouts(54, 0.62, 5), 0.05, 0.18, 0.5, 0, 1.1);
+    for (let i = 0; i < 5; i++)
+      put(
+        g,
+        shrimp('cooked', 0.52),
+        -0.76 + i * 0.37,
+        0.19 + (i % 2) * 0.05,
+        0.62 + Math.sin(i) * 0.06,
+        i * 1.3 + 0.4,
+        1,
+        0.1,
+      );
+    for (let i = 0; i < 4; i++) put(g, porkCube('done', 0.2, i + 1), -0.56 + i * 0.36, 0.26, 0.7, i, 1, 0.3);
+    g.add(scallions(26, 0.5, 0.36, 8, 0.05));
+    const d = makeVessel('dip').g;
+    pool(d, '#dc9638', 0.78, 0.42, { clear: true });
+    d.add(chiliCoins(6, 0.45, 0.43, 4), garlicBits(14, strew(0.5, 0.425), 'raw', 4));
+    put(d, sticks('carrot', 8, strew(0.45, 0.43, { tilt: 0.2 })), 0, 0, 0);
+    put(g, d, 1.28, 0, 0.82, 0, 0.52);
     return g;
   },
+
   'bun-cha'() {
-    const g = group(), b = makeVessel('soup').g; pool(b, '#c98a45', 1.02, 0.56, { opacity: 0.88 }); const r = rng(8);
-    const char = wet('#8a4420', { bump: noiseBump(), bumpScale: 2.4, coat: 0.9, rough: 0.3 }), patty = () => group(mesh(makeProp('Chả viên').children[0] instanceof THREE.Mesh ? (makeProp('Chả viên').children[0] as THREE.Mesh).geometry : sphere(), char, [0, 0.1, 0], [0.3, 0.12, 0.3]), ...[-0.1, 0.02, 0.14].map((z) => mesh(box(0.42, 0.012, 0.035, 0.005), mat('#24100a'), [0, 0.222, z])));
-    for (let i = 0; i < 5; i++) put(b, patty(), Math.cos(i * 1.256) * 0.5, 0.5 + r() * 0.04, Math.sin(i * 1.256) * 0.5, r() * 3, 1, (r() - 0.5) * 0.4);
-    const ras = (makeProp('Thịt ba chỉ lát').children[0] as THREE.Mesh).geometry; for (let i = 0; i < 4; i++) put(b, mesh(ras, wet('#ffffff', { map: tex('grilled', 128, 128, (c, w, h) => { [['#8a3d16', 0], ['#e0a866', 0.16], ['#7a3214', 0.4], ['#d99a58', 0.6], ['#6b2a10', 0.76]].forEach(([k, f]) => { c.fillStyle = k as string; c.fillRect(0, (f as number) * h, w, h); }); c.fillStyle = 'rgba(25,10,5,.7)'; for (let x = 10; x < w; x += 36) c.fillRect(x, 0, 9, h); }), coat: 0.9 })), -0.15 + i * 0.13, 0.66 + i * 0.03, -0.16 + i * 0.12, 0.7 + i * 0.2, 0.9);
-    const carrot = wet('#ee7b1a'), kohl = wet('#e9f2cf'); for (let i = 0; i < 9; i++) put(b, mesh(cyl(0.12, 0.12, 0.02, i % 2 ? 6 : 20), i % 2 ? carrot : kohl), (r() - 0.5) * 1.3, 0.6 + r() * 0.06, (r() - 0.5) * 1.3, 0, 1, r() - 0.5, r() - 0.5);
-    chiliRings(b, 7, 0.7, 0.62, 5); put(g, b, -0.5, 0, 0.16, 0, 0.92);
-    const p = makeVessel('plate').g; put(p, noodles('bunh', '#ffffff', 0.021, 64, 0.66), 0, 0.08, 0, 0, 1.15); put(p, makeProp('Rau sống'), -0.45, 0.1, -0.62, 0, 0.85); put(p, herbs('ngoom', '#5fae3a', 6), 0.5, 0.15, -0.56, 0, 1);
-    put(g, p, 0.98, 0, -0.55, 0.5, 0.74); put(g, chopsticks(), 1.22, 0.0, 0.95, 1.3, 0.8);
+    const g = group();
+    const b = makeVessel('soup').g;
+    const r = rng(8);
+    pool(b, '#d08a36', 1.02, 0.56, { clear: true });
+    for (let i = 0; i < 6; i++) {
+      const a = i * 1.047 + 0.3;
+      put(
+        b,
+        patty('grilled', (i % 3) + 1),
+        Math.cos(a) * 0.55,
+        0.6 + r() * 0.04,
+        Math.sin(a) * 0.52,
+        r() * 3,
+        1.04,
+        (r() - 0.5) * 0.5,
+        (r() - 0.5) * 0.3,
+      );
+    }
+    for (let i = 0; i < 5; i++)
+      put(b, rasher('grilled', (i % 3) + 1), -0.16 + i * 0.1, 0.74 + i * 0.035, -0.16 + i * 0.12, 0.7 + i * 0.22, 0.92);
+    for (let i = 0; i < 10; i++)
+      put(
+        b,
+        i % 2 ? carrotCoin() : kohlrabiCoin(),
+        (r() - 0.5) * 1.5,
+        0.58 + r() * 0.05,
+        (r() - 0.5) * 1.5,
+        0,
+        1,
+        (r() - 0.5) * 0.7,
+        (r() - 0.5) * 0.7,
+      );
+    b.add(
+      chiliCoins(9, 0.85, 0.585, 5),
+      garlicBits(24, strew(0.9, 0.57), 'raw', 5),
+      oilDrops(34, 0.96, 0.566, '#f2b65a', 4),
+    );
+    put(g, b, -0.5, 0, 0.16, 0, 0.92);
+    const p = makeVessel('plate').g;
+    put(p, bun(0.74, 13), 0.12, 0.08, 0.1, 0);
+    put(p, saladPlate(), -0.5, 0.1, -0.62, 0, 0.95);
+    put(p, sprigs('mint', 5, 4), 0.5, 0.15, -0.5, 0.4, 1);
+    put(g, p, 0.98, 0, -0.55, 0.5, 0.74);
+    put(g, chopsticks(), 1.22, 0, 0.95, 1.3, 0.8);
     return g;
   },
+
   'thit-kho-trung'() {
-    const v = makeVessel('clay'), g = v.g; pool(g, '#7a3110', 0.92, 0.44, { opacity: 0.95 });
-    ([[0.4, 0.24, 0.3, 0.2], [-0.42, 0.24, 0.3, 0.9], [0.02, 0.24, -0.46, 1.4], [-0.48, 0.22, -0.3, 2], [0.5, 0.22, -0.28, 0.6], [0, 0.34, 0.62, 0.4]] as const).forEach(([x, y, z, r]) => put(g, group(porkCube('braised', 0.43)), x, y, z, r, 1, 0.08, 0.1));
-    const e = (x: number, z: number, r: number) => put(g, group(egg('#c98a4d', 1.12)), x, 0.32, z, r); e(0.03, 0.06, 0.5); e(-0.6, 0.02, 2.2); e(0.44, 0.02, 1.2);
-    put(g, chili('#d7261e', 0.7), 0.1, 0.62, -0.18, 0.5); put(g, chili('#c01b1b', 0.6), -0.2, 0.6, 0.42, 2.2); const r = rng(1); for (let i = 0; i < 26; i++) put(g, mesh(sphere(6), mat('#1f1512')), (r() - 0.5) * 1.3, 0.5 + r() * 0.1, (r() - 0.5) * 1.3, 0, 0.018);
-    scallion(g, 10, 0.6, 0.58, 9); return g;
+    const g = makeVessel('clay').g;
+    pool(g, '#6b2a0c', 0.92, 0.44, { opacity: 0.93 });
+    const cubes = [
+      [0.42, 0.27, 0.32, 0.2],
+      [-0.42, 0.27, 0.32, 0.9],
+      [0.02, 0.27, -0.48, 1.4],
+      [-0.5, 0.25, -0.32, 2],
+      [0.52, 0.25, -0.28, 0.6],
+      [0, 0.36, 0.62, 0.4],
+    ] as const;
+    cubes.forEach(([x, y, z, a], i) =>
+      put(g, group(porkCube('braised', 0.42, i + 1)), x, y, z, a, 1, i % 2 ? 0.12 : 0.85, 0.1),
+    );
+    put(g, group(egg('braised', 1.14, 1)), 0.03, 0.33, 0.08, 0.5);
+    put(g, group(egg('braised', 1.1, 2)), -0.62, 0.31, 0.02, 2.2);
+    put(g, group(egg('braised', 1.12, 3)), 0.46, 0.32, 0.02, 1.2);
+    put(g, chili(0.66, 1), 0.06, 0.68, -0.16, 0.5);
+    put(g, chili(0.56, 2), -0.24, 0.64, 0.42, 2.2);
+    g.add(
+      pepperGrains(46, strew(0.72, 0.6, { h: 0.12 }), 0.016),
+      scallions(34, 0.62, 0.62, 9, 0.1),
+      oilDrops(30, 0.86, 0.447, '#d98a3a', 6),
+    );
+    return g;
   },
+
   'ca-kho-to'() {
-    const v = makeVessel('clay'), g = v.g; pool(g, '#5c230a', 0.92, 0.4, { opacity: 0.96 });
-    put(g, fishSteak('#b5672f', '#4a2614', 1.18), -0.28, 0.32, 0.16, 0.4, 1, 0.1); put(g, fishSteak('#a95c27', '#4a2614', 1.12), 0.36, 0.36, -0.16, 2.4, 1, -0.1, 0.1); put(g, fishSteak('#b5672f', '#4a2614', 0.95), 0.28, 0.46, 0.44, 4.2, 1, 0.16);
-    scallion(g, 30, 0.72, 0.62, 12); put(g, chili('#d7261e', 0.74), -0.34, 0.66, -0.32, 0.9); put(g, chili('#e0452a', 0.6), 0.12, 0.72, 0.1, 2.7);
-    const r = rng(4); for (let i = 0; i < 12; i++) put(g, mesh(box(0.2, 0.018, 0.022, 0.006), wet('#e9c877')), (r() - 0.5) * 1, 0.64 + r() * 0.06, (r() - 0.5) * 1, r() * 3, 1, r() * 0.4); for (let i = 0; i < 30; i++) put(g, mesh(sphere(6), mat('#1a0f0c')), (r() - 0.5) * 1.1, 0.58 + r() * 0.1, (r() - 0.5) * 1.1, 0, 0.016);
+    const g = makeVessel('clay').g;
+    pool(g, '#4f1c07', 0.92, 0.4, { opacity: 0.95 });
+    put(g, fishSteak('caramel', 1.2, 1), -0.28, 0.3, 0.16, 0.4, 1, 0.1);
+    put(g, fishSteak('caramel', 1.12, 2), 0.36, 0.34, -0.18, 2.4, 1, -0.1, 0.1);
+    put(g, fishSteak('caramel', 0.95, 3), 0.28, 0.46, 0.42, 4.2, 1, 0.16);
+    put(g, chili(0.72, 1), -0.34, 0.7, -0.3, 0.9);
+    put(g, chili(0.58, 2), 0.14, 0.78, 0.12, 2.7);
+    g.add(
+      scallions(80, 0.72, 0.64, 12, 0.14),
+      cracklings(16, strew(0.6, 0.68, { h: 0.08 })),
+      pepperGrains(60, strew(0.66, 0.66, { h: 0.12 }), 0.015),
+      garlicBits(18, strew(0.62, 0.66, { h: 0.08 }), 'fried', 3),
+    );
     return g;
   },
+
   'canh-chua-ca'() {
-    const v = makeVessel('soup'), g = v.g; pool(g, '#e08a35', 1.08, 0.6, { opacity: 0.88 });
-    put(g, fishSteak('#fbeee2', '#7b878b', 0.98), -0.3, 0.46, -0.16, 0.5, 1, 0.22); put(g, fishSteak('#fbeee2', '#7b878b', 0.82), 0.26, 0.5, -0.42, 2.8, 1, -0.16);
-    const wedge = geo('wedge', () => new THREE.SphereGeometry(0.24, 20, 14, 0, Math.PI * 0.55)); ([[0.46, 0.12, 0.3], [0.05, 0.5, 2], [-0.62, 0.36, 4]] as const).forEach(([x, z, r]) => put(g, mesh(wedge, glaze('#e2341f', { side: THREE.DoubleSide })), x, 0.64, z, r, 1, 0.4));
-    const pine = geo('pinec', () => new THREE.CylinderGeometry(0.3, 0.3, 0.07, 10, 1, false, 0, Math.PI * 0.55)); ([[0.7, -0.14, 1], [-0.1, 0.16, 3.6], [0.3, 0.6, 5], [-0.75, -0.2, 0.4]] as const).forEach(([x, z, r]) => put(g, mesh(pine, wet('#f7c22c', { bump: noiseBump(), bumpScale: 1.5, side: THREE.DoubleSide })), x, 0.64, z, r, 1, 0.25));
-    const star = geo('okras', () => { const s = new THREE.Shape(); for (let i = 0; i <= 10; i++) { const a = (i / 10) * TAU, q = i % 2 ? 0.075 : 0.1; i ? s.lineTo(Math.cos(a) * q, Math.sin(a) * q) : s.moveTo(q, 0); } const h = new THREE.Path(); h.absarc(0, 0, 0.04, 0, TAU, true); s.holes.push(h); const x = new THREE.ExtrudeGeometry(s, { depth: 0.06, bevelEnabled: false }); x.rotateX(-Math.PI / 2); return x; }); const r = rng(11); for (let i = 0; i < 12; i++) { const a = r() * TAU, d = 0.3 + r() * 0.6; put(g, mesh(star, wet(i % 3 ? '#7db344' : '#95c55a')), Math.cos(a) * d, 0.62 + r() * 0.04, Math.sin(a) * d, r() * 3, 1, (r() - 0.5) * 0.8); }
-    put(g, sprouts(20, 0.55, 3), 0.1, 0.58, 0.1); put(g, herbs('ngoom', '#4f9d3a', 7), 0.02, 0.66, 0.02, 0.4, 0.95); chiliRings(g, 5, 0.6, 0.66, 21); put(g, spoon(), 1.5, 0.02, 0.6, 2.6, 1.3);
+    const g = makeVessel('soup').g;
+    pool(g, '#e8a23a', 1.08, 0.6, { clear: true });
+    put(g, fishSteak('poached', 1.0, 1), -0.3, 0.46, -0.16, 0.5, 1, 0.22);
+    put(g, fishSteak('poached', 0.84, 2), 0.28, 0.5, -0.42, 2.8, 1, -0.16);
+    const tom = [
+      [0.46, 0.12, 0.3],
+      [0.05, 0.52, 2],
+      [-0.64, 0.38, 4],
+      [0.72, 0.42, 5],
+    ] as const;
+    for (const [x, z, a] of tom)
+      put(
+        g,
+        wedges('tomato', 1, (_i, o) => o.rotation.set(0, 0, 0)),
+        x,
+        0.66,
+        z,
+        a,
+        1,
+        0.5,
+        0.3,
+      );
+    const pine = [
+      [0.72, -0.14, 1],
+      [-0.1, 0.18, 3.6],
+      [0.32, 0.62, 5],
+      [-0.78, -0.18, 0.4],
+    ] as const;
+    for (const [x, z, a] of pine)
+      put(
+        g,
+        wedges('pineapple', 1, (_i, o) => o.rotation.set(0, 0, 0)),
+        x,
+        0.67,
+        z,
+        a,
+        1,
+        0.3,
+        0.12,
+      );
+    g.add(
+      coins('okra', 15, strew(0.86, 0.66, { tilt: 1 }), 4),
+      chiliCoins(6, 0.7, 0.7, 21),
+      garlicBits(26, strew(0.8, 0.64), 'fried', 5),
+      oilDrops(44, 1.02, 0.607, '#f6b23f', 7),
+    );
+    put(g, sprouts(24, 0.5, 3), 0.1, 0.6, 0.12);
+    put(g, sprigs('ricepaddy', 7, 3), 0.02, 0.7, -0.02, 0.4, 0.92);
+    put(g, spoon(), 1.5, 0.02, 0.6, 2.6, 1.3);
     return g;
   },
+
   'rau-muong-xao-toi'() {
-    const v = makeVessel('plate'), g = v.g, r = rng(17); pool(g, '#7a7a24', 0.86, 0.11, { opacity: 0.75 });
-    const stemG = geo('rmstem', () => new THREE.TubeGeometry(new THREE.CatmullRomCurve3([new THREE.Vector3(-0.42, 0, 0), new THREE.Vector3(-0.12, 0.05, 0.08), new THREE.Vector3(0.16, 0.03, -0.06), new THREE.Vector3(0.45, 0, 0.03)]), 20, 0.035, 8)); const dome = (q: number) => 0.1 + 0.42 * Math.sqrt(Math.max(0, 1 - q * q));
-    g.add(scatter(stemG, wet('#6ea83a', { coat: 1, rough: 0.25 }), 60, (i, o, q) => { const a = i * 2.4, d = Math.sqrt(i / 60) * 0.86; o.position.set(Math.cos(a) * d, dome(d / 0.95) - 0.03 + q() * 0.05, Math.sin(a) * d); o.rotation.set((q() - 0.5) * 0.5, q() * TAU, (q() - 0.5) * 0.5); }, 5));
-    for (let i = 0; i < 46; i++) { const a = r() * TAU, d = Math.sqrt(r()) * 0.9; put(g, leaf('rmh', 0.42, 0.17, ['#2f7d22', '#3f9130', '#27691f'][i % 3]!, 0.35), Math.cos(a) * d, dome(d / 0.95) + r() * 0.05, Math.sin(a) * d, r() * TAU, 1, (r() - 0.6) * 0.5); }
-    const clove = geo('gchip', () => { const s = new THREE.SphereGeometry(0.05, 10, 8); s.scale(1, 0.5, 1.4); return s; }); g.add(scatter(clove, wet('#f0b84a'), 46, (_i, o, q) => { const a = q() * TAU, d = Math.sqrt(q()) * 0.6; o.position.set(Math.cos(a) * d, dome(d / 0.95) + 0.09, Math.sin(a) * d); o.rotation.set(q(), q() * 6, q()); o.scale.setScalar(0.7 + q() * 0.6); }, 6));
-    for (let i = 0; i < 7; i++) put(g, shrimp('#e8743a', 0.3), (r() - 0.5) * 0.9, 0.62, (r() - 0.5) * 0.9, r() * 6, 1, r()); chiliRings(g, 8, 0.6, 0.6, 14);
+    const g = makeVessel('plate').g;
+    const r = rng(17);
+    pool(g, '#6d6d1c', 0.86, 0.115, { opacity: 0.75 });
+    const dome = (q: number) => 0.08 + 0.4 * Math.sqrt(Math.max(0, 1 - q * q));
+    for (let k = 0; k < 3; k++) {
+      const stem = sculpt(
+        `friedstem${k}`,
+        limb(
+          [
+            [-0.46, 0, 0],
+            [-0.14, 0.05, 0.1 - k * 0.07],
+            [0.18, 0.03, -0.08 + k * 0.06],
+            [0.48, 0, 0.03],
+          ],
+          (t) => 0.034 - t * 0.01,
+          24,
+          9,
+        ),
+        (p, _n, d, u, v) => {
+          d.c.copy(ink('#7fae3e'));
+          over(d, '#b9d678', smoothstep(0.5, 0, u) * 0.7);
+          over(d, '#4f7f22', smoothstep(0.1, 0.5, noise(p.x * 9, v * 8, k)) * 0.5);
+        },
+      );
+      g.add(
+        scatter(
+          stem,
+          flesh({ rough: 0.16, coat: 0.95, soft: 0.6, thin: 0.2, grain: 40, relief: 0.05 }),
+          26,
+          (i, o, q) => {
+            const a = i * 2.4 + k;
+            const d = Math.sqrt((i + 0.4) / 26) * 0.86;
+            o.position.set(Math.cos(a) * d, dome(d / 0.95) - 0.03 + q() * 0.06, Math.sin(a) * d);
+            o.rotation.set((q() - 0.5) * 0.5, q() * TAU, (q() - 0.5) * 0.5);
+          },
+          5 + k,
+        ),
+      );
+    }
+    g.add(
+      leaves(
+        'spinach',
+        84,
+        (_i, o, q) => {
+          const a = q() * TAU;
+          const d = Math.sqrt(q()) * 0.92;
+          o.position.set(Math.cos(a) * d, dome(d / 0.96) + 0.01 + q() * 0.05, Math.sin(a) * d);
+          o.rotation.set((q() - 0.6) * 0.6, q() * TAU, (q() - 0.5) * 0.9);
+          o.scale.set(0.8 + q() * 0.3, 1, 0.8 + q() * 0.4);
+        },
+        3,
+        { rough: 0.15, coat: 0.9, thin: 0.5, mottle: 0.3, tint: '#8fb04a' },
+      ),
+      garlicBits(
+        64,
+        (_i, o, q) => {
+          const a = q() * TAU;
+          const d = Math.sqrt(q()) * 0.66;
+          o.position.set(Math.cos(a) * d, dome(d / 0.95) + 0.085 + q() * 0.02, Math.sin(a) * d);
+          o.rotation.set(q(), q() * 6, q());
+          o.scale.setScalar(0.8 + q() * 0.6);
+        },
+        'fried',
+        6,
+      ),
+    );
+    for (let i = 0; i < 8; i++) {
+      const a = i * 2.4;
+      const d = 0.16 + i * 0.065;
+      put(g, shrimp('dried', 0.36), Math.cos(a) * d, dome(d / 0.95) + 0.06, Math.sin(a) * d, r() * 6, 1, r() * 0.5);
+    }
+    put(g, chiliCoins(10, 0.56, 0, 14), 0, 0.5, 0);
     return g;
   },
+
   'goi-cuon'() {
-    const v = makeVessel('plate'), g = v.g; const tl = leaf('lt', 0.9, 0.6, '#8fd04f', 0.2); put(g, tl, 0.2, 0.12, 0.6, 0.4, 1.2); put(g, leaf('lt', 0.9, 0.6, '#b4e070', 0.2), -0.4, 0.12, 0.5, -0.6, 1.2);
-    const skin = mat('#fff9ee', { rough: 0.12, coat: 1, opacity: 0.46 }), body = geo('rollb', () => new THREE.CapsuleGeometry(0.22, 0.86, 10, 30)), inner = geo('rolli', () => new THREE.CapsuleGeometry(0.17, 0.84, 8, 20));
-    const roll = (s: number) => { const q = group(); q.add(mesh(inner, mat('#ffffff', { map: tex('rollin', 256, 256, (c, w, h, r) => { c.fillStyle = '#fbfaf2'; c.fillRect(0, 0, w, h); for (let i = 0; i < 60; i++) { c.strokeStyle = ['#79b84a', '#4f9d3a', '#ffffff', '#f3efdf', '#e7f3cf'][i % 5]!; c.lineWidth = 3 + r() * 9; c.globalAlpha = 0.75; c.beginPath(); const x = r() * w; c.moveTo(x, 0); c.bezierCurveTo(x + r() * 40 - 20, h / 3, x + r() * 40 - 20, h * 0.66, x, h); c.stroke(); } }), rough: 0.6 }), [0, 0.22, 0], undefined, [0, 0, Math.PI / 2])); for (let i = 0; i < 3; i++) put(q, shrimp('#f36a35', 0.46), -0.34 + i * 0.34, 0.3, 0.03, 0.4 + i * 0.2, 1); const l = leaf('gr', 0.5, 0.08, '#2f8a3b', 0.1); put(q, l, 0.5, 0.36, -0.06, Math.PI / 2 + 0.1); q.add(mesh(body, skin, [0, 0.22, 0], undefined, [0, 0, Math.PI / 2])); (q.children.at(-1) as THREE.Mesh).castShadow = false; q.rotation.y = s; return q; };
-    put(g, roll(0), -0.22, 0.1, -0.36, 0.2, 1.1); put(g, roll(0), -0.2, 0.1, 0.16, 0.16, 1.1); put(g, roll(0), -0.16, 0.1, 0.66, 0.1, 1.1); put(g, roll(0), -0.2, 0.46, -0.08, 0.24, 1.1);
-    const d = makeVessel('dip').g; pool(d, '#4a1f10', 0.8, 0.46); const r = rng(2); for (let i = 0; i < 24; i++) put(d, mesh(box(0.07, 0.05, 0.06, 0.015), mat('#d9a25a')), (r() - 0.5) * 0.7, 0.48, (r() - 0.5) * 0.7, r() * 3); chiliRings(d, 4, 0.35, 0.5); put(g, d, 1.18, 0.02, 0.5, 0, 0.56);
+    const g = makeVessel('plate').g;
+    put(g, leafOf('butter'), 0.2, 0.12, 0.8, 0.4, 1.9);
+    put(g, leafOf('butter'), -0.3, 0.12, 0.72, -0.7, 1.9);
+    put(g, leafOf('lettuce'), 0.75, 0.12, -0.1, -1.4, 1.5);
+    const skin = mat('#fffaf0', { rough: 0.1, coat: 1, opacity: 0.42, soft: 0.6, grain: 9, relief: 0.06 });
+    // what shows through the wrapper: vermicelli, herbs, pork and lettuce, running along the roll
+    const filling = sculpt(
+      'rollfilling',
+      () => new THREE.CapsuleGeometry(0.178, 0.82, 24, 60).rotateZ(Math.PI / 2),
+      (p, n, d) => {
+        const strand = noise(p.x * 3, p.y * 34, p.z * 34);
+        d.c.copy(ink('#f7f4e8'));
+        over(d, '#d8d2ba', smoothstep(0.1, 0.5, strand) * 0.8);
+        const green = smoothstep(0.05, 0.3, noise(p.x * 4.5, n.y * 1.6, n.z * 1.6 + 3));
+        over(d, '#5f9f35', green * 0.9);
+        over(d, '#2f7a2a', green * smoothstep(0, 0.4, noise(p.x * 14, p.y * 14, p.z * 14)) * 0.7);
+        over(d, '#e6c0a4', smoothstep(0.2, 0.36, noise(p.x * 3.6 + 9, n.y * 1.4, n.z * 1.4)) * 0.85);
+        d.push = strand * 0.008;
+      },
+    );
+    const roll = (seed: number) => {
+      const o = group(
+        mesh(filling, flesh({ rough: 0.4, soft: 0.6, coat: 0.2 }), [0, 0.215, 0], undefined, [seed * 1.7, 0, 0]),
+      );
+      for (let i = 0; i < 3; i++) put(o, shrimp('cooked', 0.44), -0.33 + i * 0.33, 0.28, 0.02, 0.5 + i * 0.25);
+      put(o, leafOf('mint'), 0.5, 0.37, 0.02, Math.PI / 2 + 0.1, 1.2);
+      put(o, leafOf('cilantro'), -0.1, 0.385, 0.06, 1.1, 1);
+      const wrapper = mesh(
+        geo('rollskin', () => new THREE.CapsuleGeometry(0.222, 0.86, 16, 44).rotateZ(Math.PI / 2)),
+        skin,
+        [0, 0.215, 0],
+      );
+      wrapper.castShadow = false;
+      o.add(wrapper);
+      return o;
+    };
+    put(g, roll(1), -0.22, 0.1, -0.36, 0.2, 1.1);
+    put(g, roll(2), -0.2, 0.1, 0.16, 0.16, 1.1);
+    put(g, roll(3), -0.16, 0.1, 0.66, 0.1, 1.1);
+    put(g, roll(4), -0.2, 0.46, -0.08, 0.24, 1.1);
+    const d = makeVessel('dip').g;
+    pool(d, '#42190c', 0.8, 0.46);
+    d.add(peanuts(30, strew(0.42, 0.47, { size: [0.7, 1.3] })), chiliCoins(5, 0.35, 0.49, 3));
+    put(g, d, 1.18, 0.02, 0.5, 0, 0.56);
     return g;
   },
+
   'nuoc-mam-cham'() {
-    const g = group(), d = makeVessel('dip').g; pool(d, '#dda24a', 0.86, 0.5, { opacity: 0.86 }); chiliRings(d, 15, 0.52, 0.51, 5); chiliRings(d, 5, 0.5, 0.51, 15, '#f0912a');
-    const r = rng(6); for (let i = 0; i < 30; i++) put(d, mesh(box(0.05, 0.03, 0.05, 0.012), wet('#fff6df')), (r() - 0.5) * 1.1, 0.51, (r() - 0.5) * 1.1, r() * 3); const jul = wet('#f08a24'); for (let i = 0; i < 14; i++) put(d, mesh(box(0.28, 0.025, 0.03, 0.008), jul), (r() - 0.5) * 0.9, 0.52 + r() * 0.02, (r() - 0.5) * 0.9, r() * 3);
-    put(g, d, 0, 0, 0, 0, 1.22); put(g, citrusHalf(0.27, '#c9e27a', '#86bd3c', [0, 0, 0]), -1.2, 0, 0.72, 0.5, 1, 0.3); put(g, makeProp('Chanh').children[0]!.clone(), -1.36, 0.24, 0.12, 0.8, 1.1); put(g, garlic(0.26), 1.26, 0, 0.56, 0.4); put(g, chili('#d7261e', 1), 1.12, 0, 1.05, 0.5); put(g, chili('#e0452a', 0.9), 0.86, 0, 1.24, 0.1);
+    const g = group();
+    const d = makeVessel('dip').g;
+    pool(d, '#dc9436', 0.86, 0.5, { clear: true });
+    d.add(
+      chiliCoins(28, 0.68, 0.51, 5),
+      chiliCoins(10, 0.64, 0.515, 15, 'orange'),
+      garlicBits(44, strew(0.72, 0.505, { tilt: 0.4, size: [0.45, 0.85] }), 'raw', 6),
+      sticks('carrot', 13, strew(0.6, 0.52, { tilt: 0.16 })),
+      oilDrops(16, 0.78, 0.507, '#f3c568', 3),
+    );
+    put(g, d, 0, 0, 0, 0, 1.22);
+    put(g, limeHalf(0.27, [0, 0, 0]), -1.2, 0, 0.72, 0.5, 1, 0.3);
+    put(g, group(lime(0.26)), -1.38, 0, 0.1, 0.8);
+    put(g, garlic(0.26), 1.26, 0, 0.56, 0.4);
+    put(g, chili(1, 1), 1.12, 0, 1.05, 0.5);
+    put(g, chili(0.9, 2), 0.86, 0, 1.24, 0.1);
     return g;
   },
+
   'ca-phe-sua-da'() {
-    const g = group(), v = makeVessel('glass').g;
-    const layers = tex('cfl', 8, 256, (c, w, h) => { const q = c.createLinearGradient(0, 0, 0, h); q.addColorStop(0, '#2c1309'); q.addColorStop(0.45, '#5a2d14'); q.addColorStop(0.72, '#a8703f'); q.addColorStop(0.86, '#efd6a6'); q.addColorStop(1, '#f7e8c6'); c.fillStyle = q; c.fillRect(0, 0, w, h); });
-    v.add(mesh(cyl(0.565, 0.5, 1.08, 48), mat('#ffffff', { map: layers, rough: 0.12, coat: 1 }), [0, 0.64, 0])); const r = rng(7); for (let i = 0; i < 6; i++) put(v, mesh(box(0.34, 0.32, 0.34, 0.07, 4), mat('#e9f7fc', { rough: 0.06, coat: 1, opacity: 0.55 })), (r() - 0.5) * 0.5, 1.2 + r() * 0.14, (r() - 0.5) * 0.5, r() * 3, 0.9, r(), r());
-    put(g, v, -0.28, 0, 0, 0, 1.12); put(g, phin(), 0.98, 0, 0.36, 0.5, 1.05); put(g, mesh(cyl(0.02, 0.02, 1.5, 10), glass('#ffffff', 0.5)), -0.08, 1.1, -0.1, 0, 1, 0, -0.16);
-    const bean = geo('bean', () => { const b = new THREE.SphereGeometry(0.085, 14, 10); b.scale(1, 0.62, 1.4); return b; }); g.add(scatter(bean, mat('#3d2012', { rough: 0.4, coat: 0.4 }), 13, (i, o, q) => { o.position.set(0.5 + q() * 1.0 - 0.2, 0.05, 0.9 + q() * 0.45); o.rotation.set(0, q() * 6, 0.2); if (i > 8) o.position.set(-1.0 - q() * 0.35, 0.05, 0.5 + q() * 0.6); }, 4));
+    const g = group();
+    const v = makeVessel('glass').g;
+    const layers = tex('coffeelayers', 64, 512, (c, w, h, r) => {
+      const q = c.createLinearGradient(0, 0, 0, h);
+      q.addColorStop(0, '#24100a');
+      q.addColorStop(0.42, '#4b2411');
+      q.addColorStop(0.68, '#96602f');
+      q.addColorStop(0.83, '#e6c690');
+      q.addColorStop(0.9, '#f5e3bd');
+      q.addColorStop(1, '#f8ebce');
+      c.fillStyle = q;
+      c.fillRect(0, 0, w, h);
+      // wisps where milk rises into the coffee
+      for (let i = 0; i < 26; i++) {
+        c.globalAlpha = 0.12 + r() * 0.16;
+        c.strokeStyle = '#f0d6a6';
+        c.lineWidth = 1 + r() * 4;
+        const x = r() * w;
+        const y = h * (0.82 - r() * 0.1);
+        c.beginPath();
+        c.moveTo(x, y);
+        c.bezierCurveTo(x + r() * 20 - 10, y - 40, x + r() * 30 - 15, y - 80, x + r() * 30 - 15, y - 90 - r() * 130);
+        c.stroke();
+      }
+      c.globalAlpha = 1;
+    });
+    v.add(
+      mesh(cyl(0.565, 0.5, 1.08, 64), mat('#ffffff', { map: layers, rough: 0.1, coat: 1, soft: 0.5 }), [0, 0.64, 0]),
+    );
+    const r = rng(7);
+    for (let i = 0; i < 6; i++) {
+      const a = i * 1.05;
+      put(
+        v,
+        iceCube(0.34, (i % 3) + 1),
+        Math.cos(a) * 0.27,
+        1.16 + (i % 2) * 0.15,
+        Math.sin(a) * 0.27,
+        r() * 3,
+        0.92,
+        r() * 0.7,
+        r() * 0.7,
+      );
+    }
+    // condensation on the outside of the glass
+    const dew = scatter(
+      sphere(8),
+      mat('#f4fcff', { rough: 0.02, coat: 1, opacity: 0.6 }),
+      120,
+      (_i, o, q) => {
+        const a = q() * TAU;
+        const y = 0.12 + q() * 1.05;
+        const R = 0.522 + y * 0.06;
+        o.position.set(Math.cos(a) * R, y, Math.sin(a) * R);
+        o.rotation.set(0, -a, 0);
+        const s = 0.007 + q() * q() * 0.018;
+        o.scale.set(s * 0.6, s * 1.2, s);
+      },
+      9,
+    );
+    dew.castShadow = false;
+    v.add(dew);
+    put(g, v, -0.28, 0, 0, 0, 1.12);
+    put(g, phin(), 0.98, 0, 0.36, 0.5, 1.05);
+    put(g, mesh(cyl(0.022, 0.022, 1.5, 16), glass('#ffffff', 0.5)), -0.08, 1.1, -0.1, 0, 1, 0, -0.16);
+    g.add(
+      scatter(
+        bean(),
+        flesh({ rough: 0.34, coat: 0.45, soft: 0.1, grain: 20, relief: 0.06 }),
+        18,
+        (i, o, q) => {
+          o.position.set(0.34 + q() * 1.0, 0.05, 0.9 + q() * 0.45);
+          if (i > 11) o.position.set(-1.0 - q() * 0.35, 0.05, 0.5 + q() * 0.6);
+          o.rotation.set(0, q() * 6, i % 3 === 0 ? Math.PI : 0.2);
+        },
+        4,
+      ),
+    );
     return g;
   },
+
   'ca-phe-trung'() {
-    const g = group(), b = makeVessel('soup').g; pool(b, '#cfeaf0', 1.08, 0.5, { opacity: 0.5 }); 
-    const cup = makeVessel('cup').g; for (const x of [...cup.children].slice(-2)) x.removeFromParent();
-    pool(cup, '#2a130a', 0.555, 0.66); put(cup, foamCap(0.56), 0, 0.66, 0, 0, 1); const cr = rng(5); for (let i = 0; i < 60; i++) { const a = cr() * TAU, d = Math.pow(cr(), 1.6) * 0.34; put(cup, mesh(sphere(6), mat('#6b3a1e')), Math.cos(a) * d, 0.79 - d * 0.02, Math.sin(a) * d, 0, 0.006 + cr() * 0.007); }
-    put(g, b, 0, 0, 0, 0, 0.92); put(g, cup, 0, 0.24, 0, 0.5, 1.18); put(g, spoon('#d9dde0'), 1.42, 0.02, 0.5, 2.7, 1.05); put(g, group(egg('#e2b184', 1.25)), -1.34, 0, 0.66, 0.4);
+    const g = group();
+    const b = makeVessel('soup').g;
+    pool(b, '#cfeaf0', 1.08, 0.5, { opacity: 0.5 });
+    const cup = makeVessel('cup').g;
+    for (const x of [...cup.children].slice(-2)) x.removeFromParent(); // the saucer stays in the cupboard
+    pool(cup, '#2a130a', 0.555, 0.66);
+    put(cup, foamCap(0.56), 0, 0.66, 0);
+    cup.add(
+      scatter(
+        sphere(6),
+        mat('#5d2f16', { rough: 0.9 }),
+        170,
+        (_i, o, r) => {
+          const a = r() * TAU;
+          const d = Math.pow(r(), 1.5) * 0.36;
+          o.position.set(Math.cos(a) * d, 0.8 - d * 0.07, Math.sin(a) * d);
+          o.scale.setScalar(0.004 + r() * 0.007);
+        },
+        5,
+      ),
+    );
+    put(g, b, 0, 0, 0, 0, 0.92);
+    put(g, cup, 0, 0.24, 0, 0.5, 1.18);
+    put(g, spoon('#d9dde0'), 1.42, 0.02, 0.5, 2.7, 1.05);
+    put(g, group(egg('shell', 1.25, 1)), -1.34, 0, 0.66, 0.4);
     return g;
   },
 };
-export function makeHero(id: string): THREE.Group { const f = HERO[id]; if (!f) throw new Error(`Thiếu hình món ${id}`); return group(f()); }
-export { at, bellyMats };
+
+export function makeHero(id: string): THREE.Group {
+  const make = HERO[id];
+  if (!make) throw new Error(`No model for dish ${id}`);
+  return group(make());
+}

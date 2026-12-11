@@ -1,22 +1,113 @@
-// Trang phụ khi phát triển: soi mọi nguyên liệu, nồi chảo và món. Không nằm trong bản build.
+/**
+ * Development page: look at every ingredient, vessel or dish under the game's own light. Not part of the build.
+ * dev-gallery.html?show=hero|vessel|prop|names&names=Chanh,Tôm&gap=1.5
+ */
 import '@fontsource/dela-gothic-one/vietnamese-400.css';
 import '@fontsource/dela-gothic-one/latin-400.css';
 import * as THREE from 'three';
-import { RoomEnvironment } from 'three/examples/jsm/environments/RoomEnvironment.js';
 import { RECIPES } from '../data/recipes.ts';
 import type { VesselId } from '../data/types.ts';
 import { makeHero } from './dishes.ts';
+import * as meat from './food/meat.ts';
+import * as green from './food/greens.ts';
+import * as pantry from './food/pantry.ts';
+import * as sea from './food/seafood.ts';
+import * as staples from './food/staples.ts';
+import * as veg from './food/vegetables.ts';
 import { group, mat, mesh } from './kit.ts';
+import { kitchenLight, ROOM_LIGHT } from './light-rig.ts';
 import { makeProp, PROP_NAMES } from './props.ts';
-import { makeVessel } from './vessels.ts';
+import { chopsticks, makeVessel, spoon } from './vessels.ts';
 
-const what = new URLSearchParams(location.search).get('show') ?? 'hero', W = innerWidth, H = innerHeight;
+const query = new URLSearchParams(location.search);
+const what = query.get('show') ?? 'hero';
+const W = innerWidth;
+const H = innerHeight;
 await document.fonts.load('40px "Dela Gothic One"', 'ƯỚẮ');
-const r = new THREE.WebGLRenderer({ antialias: true, preserveDrawingBuffer: true }); r.setSize(W, H); r.shadowMap.enabled = true; r.toneMapping = THREE.NeutralToneMapping; document.body.append(r.domElement);
-const s = new THREE.Scene(); s.background = new THREE.Color('#8fc1bb'); s.environment = new THREE.PMREMGenerator(r).fromScene(new RoomEnvironment(), 0.04).texture; s.environmentIntensity = 0.42;
-const items: THREE.Object3D[] = what === 'hero' ? RECIPES.map((d) => makeHero(d.id)) : what === 'vessel' ? (['pot', 'clay', 'pan', 'grill', 'bowl', 'basin', 'board', 'dip', 'soup', 'plate', 'glass', 'cup'] as VesselId[]).map((v) => makeVessel(v).g) : PROP_NAMES.map(makeProp);
-const gap = what === 'prop' ? 1.5 : 3.7, cols = Math.max(1, Math.round(Math.sqrt(items.length * (W / H) * (what === 'prop' ? 0.75 : 0.8)))), rows = Math.ceil(items.length / cols);
-items.forEach((o, i) => { const g = group(o); g.position.set(((i % cols) - (cols - 1) / 2) * gap, 0, (Math.floor(i / cols) - (rows - 1) / 2) * gap); s.add(g); });
+
+const r = new THREE.WebGLRenderer({ antialias: true, preserveDrawingBuffer: true });
+r.setPixelRatio(devicePixelRatio);
+r.setSize(W, H);
+r.shadowMap.enabled = true;
+r.toneMapping = THREE.NeutralToneMapping;
+document.body.append(r.domElement);
+
+const s = new THREE.Scene();
+s.background = new THREE.Color('#8fc1bb');
+s.environment = kitchenLight(r);
+s.environmentIntensity = ROOM_LIGHT;
+
+const VESSELS: VesselId[] = [
+  'pot',
+  'clay',
+  'pan',
+  'grill',
+  'bowl',
+  'basin',
+  'board',
+  'dip',
+  'soup',
+  'plate',
+  'glass',
+  'cup',
+];
+const lab = { ...meat, ...sea, ...veg, ...green, ...staples, ...pantry } as unknown as Record<
+  string,
+  (...a: never[]) => THREE.Object3D
+>;
+const items: THREE.Object3D[] =
+  what === 'hero'
+    ? RECIPES.filter((d) => !query.get('names') || query.get('names')!.split(',').includes(d.id)).map((d) =>
+        makeHero(d.id),
+      )
+    : what === 'vessel'
+      ? VESSELS.map((v) => makeVessel(v).g).concat(chopsticks(), spoon())
+      : what === 'lab'
+        ? query
+            .get('names')!
+            .split(';')
+            .map((q) => {
+              const [f, ...a] = q.split(':');
+              return lab[f!]!(...(a.map((x) => (Number.isNaN(+x) ? x : +x)) as never[]));
+            })
+        : (query.get('names')?.split(',') ?? PROP_NAMES).map(makeProp);
+
+/** Triangles per model, to find what is too heavy. */
+const cost = items.map((o) => {
+  let n = 0;
+  o.traverse((c) => {
+    if (c instanceof THREE.Mesh)
+      n +=
+        (((c.geometry.index ?? c.geometry.attributes.position).count as number) / 3) *
+        (c instanceof THREE.InstancedMesh ? c.count : 1);
+  });
+  return [o.name, Math.round(n)] as const;
+});
+
+const small = what === 'prop' || what === 'lab';
+const gap = Number(query.get('gap') ?? (small ? 1.4 : 3.7));
+const cols = Math.max(1, Math.round(Math.sqrt(items.length * (W / H) * (small ? 0.75 : 0.8))));
+const rows = Math.ceil(items.length / cols);
+items.forEach((o, i) => {
+  const g = group(o);
+  g.position.set(((i % cols) - (cols - 1) / 2) * gap, 0, (Math.floor(i / cols) - (rows - 1) / 2) * gap);
+  s.add(g);
+});
 s.add(mesh(new THREE.PlaneGeometry(200, 200).rotateX(-Math.PI / 2), mat('#a9d2cc', { rough: 0.9 })));
-const sun = new THREE.DirectionalLight('#fff0d0', 2.1); sun.position.set(-8, 16, 8); sun.castShadow = true; const q = cols * gap; Object.assign(sun.shadow.camera, { left: -q, right: q, top: q, bottom: -q }); sun.shadow.mapSize.set(4096, 4096); sun.shadow.bias = -0.0006; sun.shadow.normalBias = 0.02; s.add(sun);
-const h = rows * gap * 0.36 + 0.2, cam = new THREE.OrthographicCamera((-h * W) / H, (h * W) / H, h, -h, 0.1, 100); cam.position.set(0, 24, 19); cam.lookAt(0, 0, 0); r.render(s, cam); (window as any).ready = true;
+
+const sun = new THREE.DirectionalLight('#ffe9c4', 2.5);
+sun.position.set(8, 14, 7);
+sun.castShadow = true;
+const q = cols * gap * 0.75;
+Object.assign(sun.shadow.camera, { left: -q, right: q, top: q, bottom: -q, near: 1, far: 45 });
+sun.shadow.mapSize.set(4096, 4096);
+sun.shadow.bias = -0.0006;
+sun.shadow.normalBias = 0.02;
+s.add(sun);
+
+const h = rows * gap * 0.36 + 0.2;
+const cam = new THREE.OrthographicCamera((-h * W) / H, (h * W) / H, h, -h, 0.1, 100);
+cam.position.set(0, 24, 19);
+cam.lookAt(0, 0, 0);
+r.render(s, cam);
+Object.assign(window, { cost, ready: true, triangles: r.info.render.triangles });
