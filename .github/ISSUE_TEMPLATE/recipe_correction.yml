@@ -1,0 +1,30 @@
+name: Recipe correction / Sửa công thức
+description: An amount, time, heat or order that would fail in a real kitchen. Viết tiếng Việt cũng được.
+labels: [recipe]
+body:
+  - type: input
+    id: dish
+    attributes:
+      label: Dish and step / Món và bước
+      placeholder: Cá kho tộ, bước ướp cá
+    validations:
+      required: true
+  - type: textarea
+    id: wrong
+    attributes:
+      label: What is wrong, and what should it be? / Sai ở đâu, đúng ra là gì?
+    validations:
+      required: true
+  - type: textarea
+    id: source
+    attributes:
+      label: How do you know? / Dựa vào đâu?
+      description: A link, a book, or your own experience in the kitchen.
+    validations:
+      required: true
+  - type: checkboxes
+    id: safety
+    attributes:
+      label: Food safety / An toàn
+      options:
+        - label: Cooking it the way the game says could make someone ill / Làm theo game có thể gây bệnh

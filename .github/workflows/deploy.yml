@@ -1,0 +1,64 @@
+name: Deploy
+
+# Publishes to GitHub Pages only what already passed CI on main.
+on:
+  workflow_run:
+    workflows: [CI]
+    types: [completed]
+    branches: [main]
+  workflow_dispatch:
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+env:
+  SITE_URL: https://pdz1804.github.io/com-oi/
+
+jobs:
+  deploy:
+    name: GitHub Pages
+    if: github.event_name == 'workflow_dispatch' || (github.event.workflow_run.conclusion == 'success' && github.event.workflow_run.event == 'push')
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.pages.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: ${{ github.event.workflow_run.head_sha || github.sha }}
+      - uses: pnpm/action-setup@v6
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm build
+      - uses: actions/configure-pages@v6
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: web-build
+      - id: pages
+        uses: actions/deploy-pages@v5
+
+      # Compare content, not status codes: the live files must be the ones that were just built.
+      - name: Smoke test
+        run: |
+          set -euo pipefail
+          for attempt in $(seq 1 12); do
+            ok=1
+            for file in index.html assets/com-oi.js assets/index.css mon/pho-bo.webp; do
+              live=$(curl -sf --max-time 30 "$SITE_URL$file?v=$GITHUB_RUN_ID-$attempt" | sha256sum | cut -d' ' -f1 || true)
+              [ "$live" = "$(sha256sum < "web-build/$file" | cut -d' ' -f1)" ] || { ok=0; echo "waiting for $file"; break; }
+            done
+            [ "$ok" = 1 ] && { echo "Live site matches this build"; exit 0; }
+            sleep 10
+          done
+          echo "::error::$SITE_URL does not serve this build"; exit 1
