@@ -2,7 +2,7 @@
 
 # 🍲 Cơm Ơi!
 
-**Học nấu 16 món Việt theo công thức của đầu bếp, ngay trên trình duyệt. Làm sai đâu, trừ điểm đó, và biết vì sao.**
+**Học nấu 17 món Việt theo công thức của đầu bếp, ngay trên trình duyệt. Làm sai đâu, trừ điểm đó, và biết vì sao.**
 
 **Learn to cook 16 Vietnamese dishes from professional recipes, in 3D, in the browser. Every mistake costs points and tells you why.**
 
@@ -91,7 +91,7 @@ motion.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/media/diagrams/overview-dark.svg">
-  <img src="docs/media/diagrams/overview.svg" alt="data/ hands 16 recipes to engine/; engine/ and ui/ exchange choices and points; ui/ sends only commands to scene/, which never sees points; engine/ saves and loads progress in localStorage" width="930">
+  <img src="docs/media/diagrams/overview.svg" alt="data/ hands the recipes to engine/; engine/ and ui/ exchange choices and points; ui/ sends only commands to scene/, which never sees points; engine/ saves and loads progress in localStorage" width="930">
 </picture>
 
 - **The rules know nothing about the screen.** `engine/` is plain TypeScript with no DOM and no three.js, so every rule
@@ -134,7 +134,7 @@ which hold for people and coding agents alike. Adding a dish is mostly data: see
 ```text
 com-oi/
 ├── src/
-│   ├── data/       The 16 recipes and their types
+│   ├── data/       The recipes and their types
 │   ├── engine/     Scoring, one game, saved progress (no DOM, no 3D)
 │   ├── scene/      3D stage: sculpting, material, light, food, vessels, kitchen
 │   └── ui/         Screens, the eight kinds of action, sound, style

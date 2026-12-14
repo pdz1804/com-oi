@@ -1,6 +1,6 @@
 # Recipes and their sources
 
-The first eleven pages were opened and read on 11 December 2026, the five added later on 12 December 2026. On 14
+The first eleven pages were opened and read on 11 December 2026, the five added later on 12 December 2026, and chè chuối on 14 December 2026. On 14
 December 2026 the first eleven were opened again and compared with the game line by line (see
 [Second reading](#second-reading-14-december-2026)). Each dish follows one main source. Amounts are the source's own, converted where needed: 1 cup = 240 ml, 1 tbsp = 15 ml =
 1 mc (_muỗng canh_), 1 tsp = 5 ml = 1 mcf (_muỗng cà phê_), 1 lb = 454 g, 1 oz = 28 g.
@@ -23,6 +23,7 @@ December 2026 the first eleven were opened again and compared with the game line
 | Cơm tấm sườn nướng | Steve Dunn, America's Test Kitchen                                       | [americastestkitchen.com](https://www.americastestkitchen.com/recipes/16852-vietnamese-grilled-lemongrass-pork-chops-with-broken-rice)                                                                                                                                                                                                                                                                  |
 | Bánh cuốn          | Helen Lê                                                                 | [helenrecipes.com](https://helenrecipes.com/recipe-30-banh-cuon-vietnamese-steamed-rice-rollscrepes/)                                                                                                                                                                                                                                                                                                   |
 | Bún đậu mắm tôm    | Helen Lê                                                                 | [helenrecipes.com](https://helenrecipes.com/recipe-55-bun-dau-mam-tom-fermented-shrimp-paste-with-fried-tofu-and-rice-vermicelli/)                                                                                                                                                                                                                                                                      |
+| Chè chuối          | Helen Lê                                                                 | [helenrecipes.com](https://helenrecipes.com/che-chuoi/)                                                                                                                                                                                                                                                                                                                                                 |
 
 ## What the game adds
 
@@ -43,6 +44,7 @@ These are not in the source pages. The game adds them for safety or because a ga
 | Cơm tấm                        | Scallions must be dry before they go into hot oil                                                | Water in hot oil spatters. The page does not mention it                                                                                                                    |
 | Gỏi cuốn                       | Rolls not eaten within 2 hours go in the fridge                                                  | The page says to serve within 2 hours; the fridge is our addition                                                                                                          |
 | Canh chua cá                   | Rice paddy herb (_ngò om_) is the Vietnamese choice                                              | The page uses ground cumin because the herb is hard to find in the US                                                                                                      |
+| Chè chuối                      | Chè with coconut milk not eaten within 2 hours goes in the fridge                                | The FDA two-hour rule for perishable food ([fda.gov](https://www.fda.gov/food/buy-store-serve-safe-food/safe-food-handling)). The page does not mention storage            |
 
 ## Second reading, 14 December 2026
 

@@ -148,7 +148,7 @@ export function openMenu(app: App, id?: string) {
       }),
     );
     chips.replaceChildren(
-      ...(['all', 'Món nước', 'Món mặn', 'Cuốn & chấm', 'Đồ uống'] as const).map((c) =>
+      ...(['all', 'Món nước', 'Món mặn', 'Cuốn & chấm', 'Chè', 'Đồ uống'] as const).map((c) =>
         h(
           'button',
           {

@@ -57,6 +57,7 @@ import {
   yolk,
 } from './food/staples.ts';
 import {
+  banana,
   carrot,
   chili,
   cucumber,
@@ -112,6 +113,8 @@ const PROPS: Record<string, () => THREE.Group> = {
   'Giá đỗ': () => sprouts(48, 0.46),
   Sả: () => group(lemongrass(), tie(0.2, 0.3, 0.1, 0.13)),
   Gừng: ginger,
+  'Chuối chín': () =>
+    group(at(banana(1), 0, 0, -0.16, 0.1), at(banana(2), 0.04, 0, 0.02, -0.08), at(banana(3), 0.1, 0, 0.2, -0.26)),
   'Hành tây': () => group(at(onion(0.95), -0.2, 0, -0.06), at(onionHalf(), 0.3, 0.02, 0.2)),
   'Hành tím': () =>
     group(
