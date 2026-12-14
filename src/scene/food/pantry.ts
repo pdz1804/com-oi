@@ -24,7 +24,7 @@ import {
 import { fbm, noise, ridge, smoothstep } from '../noise.ts';
 import { ball, chunk, over, puck, sculpt, ink } from '../sculpt.ts';
 import { riceMound } from './doughs.ts';
-import { chiliCoins, strew } from './garnish.ts';
+import { chiliCoins, peanuts, sesameSeeds, strew } from './garnish.ts';
 import { annattoSeeds, chiliFlakes, mincedLemongrass } from './larder.ts';
 import { palmSugar, peppercorn } from './staples.ts';
 
@@ -555,6 +555,14 @@ const driedChili = () =>
   heaped('chiliflakes', { c: '#a3180f', light: '#d0401c', dark: '#560c07', grain: 40, relief: 0.4, h: 0.4 }, (p) =>
     chiliFlakes(260, p),
   );
+const sesameDish = () =>
+  heaped('sesame', { c: '#e2c38a', light: '#f4dfae', dark: '#a8814a', grain: 90, relief: 0.3, h: 0.36 }, (p) =>
+    sesameSeeds(420, p),
+  );
+const peanutDish = () =>
+  heaped('peanut', { c: '#c99a5e', light: '#e6c08a', dark: '#8a5c2c', grain: 30, relief: 0.5, h: 0.36 }, (p) =>
+    peanuts(46, p),
+  );
 const lemongrassDish = () =>
   heaped('lemongrass', { c: '#dcd9aa', light: '#f4f1cc', dark: '#a9ad6c', grain: 40, relief: 0.4, h: 0.4 }, (p) =>
     mincedLemongrass(260, p),
@@ -906,6 +914,9 @@ export const PANTRY: Record<string, () => THREE.Group> = {
   'Bột gạo': () => bag({ text: 'BỘT\nGẠO', bg: '#fbf6e9', ink: '#b3261e', accent: '#c62828', mark: 'grain' }),
   'Bột bắp': () => bag({ text: 'BỘT\nBẮP', bg: '#f7df86', ink: '#7a5600', accent: '#a87800', mark: 'grain' }),
   'Bột mì': () => bag({ text: 'BỘT\nMÌ', bg: '#e6d0ab', ink: '#5d4022', accent: '#7a5630', mark: 'grain' }),
+  'Bột báng': () => bag({ text: 'BỘT\nBÁNG', bg: '#f4f6fb', ink: '#1f4fa8', accent: '#3a6fd0', mark: 'grain' }),
+  'Mè rang': sesameDish,
+  'Đậu phộng rang': peanutDish,
   'Bột năng': () => bag({ text: 'BỘT\nNĂNG', bg: '#e4efe6', ink: '#1f5c3a', accent: '#2f8f4e', mark: 'leaf' }),
   'Hạt điều màu': annatto,
   'Ớt khô': driedChili,

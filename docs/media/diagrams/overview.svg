@@ -8,7 +8,7 @@
 <rect x="54" y="54" width="30" height="30" rx="8" fill="#b97f0c"/>
 <path d="M63,60 h8 l5,5 v13 h-13 z M66,69 h7 M66,73 h7" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
 <text x="94" y="75" font-family="SFMono-Regular, Consolas, 'Liberation Mono', Menlo, monospace" font-size="17" font-weight="700" text-anchor="start" fill="#1c2430">data/</text>
-<text x="56" y="106" font-family="'Segoe UI', 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="14" font-weight="400" text-anchor="start" fill="#55606e">16 recipes: amounts,</text>
+<text x="56" y="106" font-family="'Segoe UI', 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="14" font-weight="400" text-anchor="start" fill="#55606e">Recipes: amounts,</text>
 <text x="56" y="126" font-family="'Segoe UI', 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="14" font-weight="400" text-anchor="start" fill="#55606e">times, heat, hazards</text>
 <rect x="56" y="148" width="96.0" height="22" rx="11" fill="#ffffff" stroke="#b97f0c" stroke-width="1"/>
 <text x="104.0" y="163" font-family="'Segoe UI', 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="600" text-anchor="middle" fill="#b97f0c">plain data</text>

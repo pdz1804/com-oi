@@ -1002,3 +1002,55 @@ export function sprouts(n: number, R: number, seed = 8): THREE.Group {
   for (let k = 0; k < 3; k++) g.add(heap(one(k), m, Math.ceil(n / 3), R, 0.22, seed + k));
   return g;
 }
+
+/** A ripe banana, curved, with darker tips and a few brown freckles. */
+export function banana(seed = 1): THREE.Group {
+  const fruit = sculpt(
+    `banana${seed}`,
+    limb(
+      [
+        [-0.46, 0.2, 0],
+        [-0.26, 0.09, 0],
+        [0, 0.05, 0],
+        [0.26, 0.09, 0],
+        [0.44, 0.2, 0],
+      ],
+      (t) => 0.095 * Math.pow(Math.max(0, Math.sin(Math.PI * t)), 0.55),
+      64,
+      20,
+    ),
+    (p, _n, d, u) => {
+      // five flat faces along the peel
+      const a = Math.atan2(p.z, p.y);
+      d.push = -Math.pow(Math.abs(Math.sin(a * 2.5)), 6) * 0.006;
+      d.c.copy(ink('#f2c62e'));
+      over(d, '#e3a91c', smoothstep(0.3, 1, noise(p.x * 3, seed, p.z * 3) + 0.4) * 0.4);
+      over(d, '#5a3a17', Math.max(smoothstep(0.1, 0.02, u), smoothstep(0.9, 0.98, u)) * 0.85);
+      over(d, '#7a4a1c', smoothstep(0.72, 0.8, noise(p.x * 26, p.y * 26 + seed, p.z * 26)) * 0.8);
+    },
+  );
+  return group(mesh(fruit, rind({ rough: 0.42, coat: 0.25, soft: 0.5, relief: 0.03, tint: '#ffe07a' })));
+}
+
+/** A diagonal slice of peeled banana: an oval coin with the faint seed star in the middle. */
+export function bananaSlice(): THREE.Mesh {
+  const g = sculpt(
+    'bananaslice',
+    puck(
+      (a) => (0.12 / Math.hypot(Math.cos(a) / 1.3, Math.sin(a) / 0.85)) * (1 + 0.03 * Math.cos(a * 5)),
+      0.03,
+      18,
+      56,
+      0.35,
+    ),
+    (p, _n, d, _u, v) => {
+      const k = v > 1 ? 2 - v : v;
+      d.c.copy(ink('#f6e7b6'));
+      over(d, '#fbf3d9', smoothstep(0.45, 0.2, k) * 0.6);
+      over(d, '#e3d19c', smoothstep(0.1, 0.02, k) * 0.5);
+      over(d, '#e8cf8e', smoothstep(0.92, 0.99, k) * 0.8);
+      d.push = noise(p.x * 30, 2, p.z * 30) * 0.002;
+    },
+  );
+  return mesh(g, flesh({ rough: 0.3, coat: 0.5, soft: 0.9, relief: 0.04, tint: '#fff1c4' }));
+}

@@ -1,10 +1,11 @@
 /** Things that have been cut: rings, coins, sticks and crumbs, scattered as instanced copies. */
 import * as THREE from 'three';
-import { flesh, group, scatter, TAU, type Place } from '../kit.ts';
+import { flesh, group, mat, scatter, sphere, TAU, type Place } from '../kit.ts';
 import { noise, smoothstep } from '../noise.ts';
 import { ball, chunk, over, puck, sculpt, ink } from '../sculpt.ts';
 import { peanut, peppercorn } from './staples.ts';
 import {
+  bananaSlice,
   carrotCoin,
   cucumberCoin,
   kohlrabiCoin,
@@ -164,5 +165,38 @@ export const cracklings = (n: number, place: Place, seed = 7): THREE.InstancedMe
     juicy({ rough: 0.3 }),
     n,
     place,
+    seed,
+  );
+
+export const bananaSlices = (n: number, place: Place, seed = 5): THREE.InstancedMesh =>
+  of(bananaSlice(), n, place, seed);
+
+/**
+ * Small tapioca pearls (bột báng): chalky white while dry, clear like glass once they have soaked in the hot coconut
+ * milk.
+ */
+export const tapiocaPearls = (n: number, place: Place, soaked: boolean, seed = 6): THREE.InstancedMesh =>
+  scatter(
+    sphere(10),
+    soaked ? mat('#c9cfc6', { rough: 0.04, coat: 1, opacity: 0.8 }) : mat('#fbfaf4', { rough: 0.85 }),
+    n,
+    (i, o, r) => {
+      place(i, o, r);
+      o.scale.setScalar(0.034 * (0.85 + r() * 0.3));
+    },
+    seed,
+  );
+
+/** Roasted sesame: tiny flat teardrops, from ivory to toasted gold. */
+export const sesameSeeds = (n: number, place: Place, seed = 7): THREE.InstancedMesh =>
+  scatter(
+    sphere(6),
+    mat('#e2bf7c', { rough: 0.45, coat: 0.3 }),
+    n,
+    (i, o, r) => {
+      place(i, o, r);
+      o.scale.set(0.011, 0.004, 0.017);
+      o.rotation.y = r() * TAU;
+    },
     seed,
   );

@@ -1,6 +1,17 @@
 /** What an ingredient looks like once it is in the pot: peeled, sliced, or down to a single piece. */
 import * as THREE from 'three';
-import { coins, garlicBits, onionRings, sticks, strew, wedges } from './food/garnish.ts';
+import {
+  bananaSlices,
+  coins,
+  garlicBits,
+  onionRings,
+  peanuts,
+  sesameSeeds,
+  sticks,
+  strew,
+  tapiocaPearls,
+  wedges,
+} from './food/garnish.ts';
 import { hockRound, porkChop, shoulder } from './food/cuts.ts';
 import { thickBun } from './food/doughs.ts';
 import { leaves, scallions } from './food/greens.ts';
@@ -30,6 +41,11 @@ const PREPARED: Record<string, () => THREE.Object3D> = {
   'Cà rốt': () => group(coins('carrot', 13, strew(0.46, 0.04, { h: 0.18, tilt: 1.2, size: [1, 1.35] }))),
   'Su hào': () => group(coins('kohlrabi', 13, strew(0.46, 0.04, { h: 0.18, tilt: 1.2, size: [1, 1.3] }))),
   'Dưa leo': () => group(coins('cucumber', 12, strew(0.44, 0.04, { h: 0.12, tilt: 1, size: [1, 1.3] }))),
+  'Chuối chín': () => group(bananaSlices(16, strew(0.46, 0.05, { h: 0.08, tilt: 0.5, size: [0.95, 1.1] }))),
+  'Bột báng': () => group(tapiocaPearls(160, strew(0.5, 0.02, { h: 0.03 }), false)),
+  'Bột báng nở': () => group(tapiocaPearls(160, strew(0.5, 0.03, { h: 0.06 }), true)),
+  'Đậu phộng rang': () => group(peanuts(26, strew(0.34, 0.08, { h: 0.02, tilt: 1.2, size: [0.8, 1.1] }))),
+  'Mè rang': () => group(sesameSeeds(220, strew(0.36, 0.09, { h: 0.02 }))),
   'Cá khứa': () => single('Cá khứa'),
   'Trứng luộc': () => single('Trứng luộc'),
   'Rau muống': choppedSpinach,

@@ -1,6 +1,7 @@
 /** The finished dishes, shown on the menu, in thumbnails and on the results screen. About 1.4 units in radius. */
 import * as THREE from 'three';
 import {
+  bananaSlices,
   chiliCoins,
   coins,
   cracklings,
@@ -12,6 +13,8 @@ import {
   strew,
   tomatoSlices,
   wedges,
+  sesameSeeds,
+  tapiocaPearls,
 } from './food/garnish.ts';
 import { leaves, leafOf, saladPlate, scallions, sprigs } from './food/greens.ts';
 import { beefSlice, boiledSlices, patty, porkCube, rasher } from './food/meat.ts';
@@ -20,7 +23,7 @@ import { loaf, loafOpen, pressedBun, riceMound, steamedRolls, thickBun, tofuPile
 import { chiliFlakes, cucumberSticks, friedShallots, pickles } from './food/larder.ts';
 import { fishSteak, shrimp } from './food/seafood.ts';
 import { anise, bean, bun, crepe, egg, foamCap, iceCube, oilDrops, phin, pho } from './food/staples.ts';
-import { carrotCoin, chili, garlic, kohlrabiCoin, lime, limeHalf, sprouts } from './food/vegetables.ts';
+import { banana, carrotCoin, chili, garlic, kohlrabiCoin, lime, limeHalf, sprouts } from './food/vegetables.ts';
 import { cyl, flesh, geo, glass, group, liquid, mat, mesh, rng, scatter, sphere, stain, TAU, tex } from './kit.ts';
 import { limb, over, sculpt, ink } from './sculpt.ts';
 import { noise, smoothstep } from './noise.ts';
@@ -623,6 +626,21 @@ const HERO: Record<string, () => THREE.Group> = {
     put(g, cup, 0, 0.24, 0, 0.5, 1.18);
     put(g, spoon('#d9dde0'), 1.42, 0.02, 0.5, 2.7, 1.05);
     put(g, group(egg('shell', 1.25, 1)), -1.34, 0, 0.66, 0.4);
+    return g;
+  },
+  'che-chuoi'() {
+    const g = group();
+    const b = makeVessel('soup').g;
+    pool(b, '#f3ead2', 1.08, 0.5, { opacity: 0.84 });
+    b.add(
+      tapiocaPearls(150, strew(0.92, 0.47, { h: 0.045 }), true),
+      bananaSlices(13, strew(0.72, 0.51, { h: 0.03, tilt: 0.25, size: [1.05, 1.2] })),
+      peanuts(16, strew(0.38, 0.56, { tilt: 1.2, size: [0.7, 1] })),
+      sesameSeeds(150, strew(0.46, 0.56, { h: 0.02 })),
+    );
+    put(g, b, 0, 0, 0, 0, 1.12);
+    put(g, banana(2), 1.28, 0, 0.74, 0.7, 1.05);
+    put(g, spoon('#d9dde0'), -1.42, 0.02, 0.5, 0.4, 1.05);
     return g;
   },
 };

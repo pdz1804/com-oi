@@ -110,7 +110,7 @@ export interface Hazard {
   min: number;
   msg: string;
 }
-export type Cat = 'Món nước' | 'Món mặn' | 'Cuốn & chấm' | 'Đồ uống';
+export type Cat = 'Món nước' | 'Món mặn' | 'Cuốn & chấm' | 'Đồ uống' | 'Chè';
 export interface Dish {
   id: string;
   name: string;
