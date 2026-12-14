@@ -1,7 +1,8 @@
 # Recipes and their sources
 
-The first eleven pages were opened and read on 11 December 2026, the five added later on 12 December 2026. Each
-dish follows one main source. Amounts are the source's own, converted where needed: 1 cup = 240 ml, 1 tbsp = 15 ml =
+The first eleven pages were opened and read on 11 December 2026, the five added later on 12 December 2026. On 14
+December 2026 the first eleven were opened again and compared with the game line by line (see
+[Second reading](#second-reading-14-december-2026)). Each dish follows one main source. Amounts are the source's own, converted where needed: 1 cup = 240 ml, 1 tbsp = 15 ml =
 1 mc (_muỗng canh_), 1 tsp = 5 ml = 1 mcf (_muỗng cà phê_), 1 lb = 454 g, 1 oz = 28 g.
 
 | Dish               | Cook                                                                     | Page                                                                                                                                                                                                                                                                                                                                                                                                    |
@@ -27,18 +28,41 @@ dish follows one main source. Amounts are the source's own, converted where need
 
 These are not in the source pages. The game adds them for safety or because a game needs a number.
 
-| Dish                        | Added                                                                                            | Why                                                                                                                                                                        |
-| --------------------------- | ------------------------------------------------------------------------------------------------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| All                         | The ranges that count as "fine" and "ruined" around each target                                  | Game tuning. A good cook may choose differently                                                                                                                            |
-| Bún chả                     | Check the middle of a patty with a thermometer: 71 °C                                            | The USDA limit for ground meat, 160 °F ([foodsafety.gov](https://www.foodsafety.gov/print/pdf/node/10)). The page only describes the colour of both sides                  |
-| Bún chả, cá kho tộ          | Marinating longer than 2 hours belongs in the fridge; 30 to 240 minutes accepted                 | The bún chả page says 30 minutes, or a few hours in the fridge. The 2 hour mark, and using it for the fish too, is our choice                                              |
-| Cà phê trứng                | Use pasteurised eggs                                                                             | The yolks are not cooked. The page does not mention it                                                                                                                     |
-| Bánh mì                     | Grilled pork reaches 63 °C in the middle, then rests at least 3 minutes                          | The USDA limit for whole cuts of pork, 145 °F with a 3 minute rest ([foodsafety.gov](https://www.foodsafety.gov/print/pdf/node/10)). The page checks doneness with a knife |
-| Bánh cuốn                   | A safety note: ground pork is safe at 71 °C, worth checking with a thermometer if you have one   | The USDA limit for ground meat, as for bún chả. The game still judges the filling by colour, as the page does ("until no longer pink")                                     |
-| Bún bò Huế, cơm tấm         | Cooked meat or rice not eaten within 2 hours goes in the fridge; a raw marinade is never a sauce | Common food safety advice, not on the pages                                                                                                                                |
-| Bún bò Huế, bún đậu mắm tôm | Shellfish allergy note on mắm ruốc and mắm tôm                                                   | Both are made from tiny shrimp. The pages do not mention it                                                                                                                |
-| Bún đậu mắm tôm             | Serves 3 to 4; tested with a wooden chopstick in the oil; the bún is shown as pressed bún lá     | The page gives no servings and no oil test. Bún lá is how the dish is served in Hà Nội; the page only says vermicelli                                                      |
-| Canh chua cá                | Rice paddy herb (_ngò om_) is the Vietnamese choice                                              | The page uses ground cumin because the herb is hard to find in the US                                                                                                      |
+| Dish                           | Added                                                                                            | Why                                                                                                                                                                        |
+| ------------------------------ | ------------------------------------------------------------------------------------------------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| All                            | The ranges that count as "fine" and "ruined" around each target                                  | Game tuning. A good cook may choose differently                                                                                                                            |
+| Bún chả                        | Check the middle of a patty with a thermometer: 71 °C                                            | The USDA limit for ground meat, 160 °F ([foodsafety.gov](https://www.foodsafety.gov/print/pdf/node/10)). The page only describes the colour of both sides                  |
+| Bún chả, cá kho tộ             | Marinating longer than 2 hours belongs in the fridge; 30 to 240 minutes accepted                 | The bún chả page says 30 minutes, or a few hours in the fridge. The 2 hour mark, and using it for the fish too, is our choice                                              |
+| Cà phê trứng                   | Use pasteurised eggs                                                                             | The yolks are not cooked. The page does not mention it                                                                                                                     |
+| Bánh mì                        | Grilled pork reaches 63 °C in the middle, then rests at least 3 minutes                          | The USDA limit for whole cuts of pork, 145 °F with a 3 minute rest ([foodsafety.gov](https://www.foodsafety.gov/print/pdf/node/10)). The page checks doneness with a knife |
+| Bánh cuốn                      | A safety note: ground pork is safe at 71 °C, worth checking with a thermometer if you have one   | The USDA limit for ground meat, as for bún chả. The game still judges the filling by colour, as the page does ("until no longer pink")                                     |
+| Bún bò Huế, cơm tấm            | Cooked meat or rice not eaten within 2 hours goes in the fridge; a raw marinade is never a sauce | Common food safety advice, not on the pages                                                                                                                                |
+| Bún bò Huế, bún đậu mắm tôm    | Shellfish allergy note on mắm ruốc and mắm tôm                                                   | Both are made from tiny shrimp. The pages do not mention it                                                                                                                |
+| Bún đậu mắm tôm                | Serves 3 to 4; tested with a wooden chopstick in the oil; the bún is shown as pressed bún lá     | The page gives no servings and no oil test. Bún lá is how the dish is served in Hà Nội; the page only says vermicelli                                                      |
+| Bún bò Huế, cơm tấm, bánh cuốn | Wash hands and board after touching raw meat, before cutting anything eaten raw                  | Common food safety advice, not on the pages                                                                                                                                |
+| Cơm tấm                        | Scallions must be dry before they go into hot oil                                                | Water in hot oil spatters. The page does not mention it                                                                                                                    |
+| Gỏi cuốn                       | Rolls not eaten within 2 hours go in the fridge                                                  | The page says to serve within 2 hours; the fridge is our addition                                                                                                          |
+| Canh chua cá                   | Rice paddy herb (_ngò om_) is the Vietnamese choice                                              | The page uses ground cumin because the herb is hard to find in the US                                                                                                      |
+
+## Second reading, 14 December 2026
+
+Every number, time, heat and step order in the game was compared with the source page again. Ten of the eleven pages
+opened; Saveur (canh chua cá) now refuses automated readers, so that dish still rests on the 11 December reading. Each
+dish was then compared with two recipes by other cooks.
+
+| Dish           | Differed from the source                                                                                     | Fixed to                                                          |
+| -------------- | ------------------------------------------------------------------------------------------------------------ | ----------------------------------------------------------------- |
+| Thịt kho trứng | Shallot (_hành tím_) where the page uses red onion; the halved onion and the 20 minute ice bath were missing | Red onion, minced and halved, as the page has it; both steps back |
+| Bánh xèo       | 4½ cups of bean sprouts. The page lists 3 cups but uses ¾ cup for each of 6 crêpes                           | ¾ cup a crêpe, with the page's own total shown next to it         |
+| Bún chả        | 5-6 servings, one sugar line, a caramel made from "1 tbsp" sugar the page never gives, no garlic             | 6-8 servings, both sugar lines, no invented amount, garlic listed |
+| Bún chả        | Pickles without their rest; garlic and chili cooked into the sauce                                           | Rest at least 1 hour; garlic and chili added at the table         |
+| Gỏi cuốn       | Sides folded before rolling                                                                                  | Roll to the middle, fold the sides, roll on, as the page does     |
+
+The other cooks agree on the method of every dish: blanched bones and a long uncovered simmer for phở, a hot covered
+then uncovered pan for bánh xèo, a marinade of at least 30 minutes and a low simmer for cá kho tộ, high heat for rau
+muống. They disagree on seasoning ratios, as home cooks do. Nước chấm ranges from about 1 : 1 fish sauce to sugar with
+little water to far more water, and bún chả's dipping sauce from 1 : 1 : 5 to 1 : 2 : 2. The game keeps its source's
+numbers and does not claim that one ratio is the right one.
 
 ## Help wanted
 
